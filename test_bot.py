@@ -61,6 +61,14 @@ class Tiers(unittest.TestCase):
         self.assertEqual(bot.classify({**base, "h1": 25}), 4)  # the original tiers win ties
         self.assertEqual(bot.classify({**base, "age_hours": 5, "buys": 20}), 3)
 
+    def test_graduated(self):
+        base = metrics(liquidity=20e3, volume24=None, volume1=25e3, h1=10, h6=None, h24=None,
+                       buys=125, sells=100, age_hours=2, graduated_hours=3)
+        self.check(base, 6, [{"h1": 900}, {"graduated_hours": 0.1}, {"age_hours": 90}], [
+            {"graduated_hours": 3.1}, {"graduated_hours": None}, {"liquidity": 19_999}, {"volume1": 24_999},
+            {"volume1": None}, {"h1": 9.9}, {"buys": 124}, {"buys": 99, "sells": 10}])
+        self.assertEqual(bot.classify({**base, "liquidity": 75e3, "h1": 25, "buys": 200}), 3)
+
     def test_danger_limits(self):
         entry = {"liquidity": 100e3}
         self.assertIsNone(bot.danger_reason(entry, metrics(h1=-24.9, liquidity=60_001)))
@@ -79,9 +87,9 @@ class Tiers(unittest.TestCase):
             self.assertNotEqual(bot.classify(metrics(**{key: None})), 1, key)
 
     def test_alert_rules(self):
-        allowed = {(t, p) for t in (1, 2, 3, 4, 5) for p in (None, 1, 2, 3, 4, 5) if bot.should_alert(t, p)}
-        self.assertEqual(allowed, {(1, None), (2, None), (3, None), (4, None), (5, None),
-                                   (1, 2), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)})
+        allowed = {(t, p) for t in range(1, 7) for p in (None, *range(1, 7)) if bot.should_alert(t, p)}
+        self.assertEqual(allowed, {(1, None), (2, None), (3, None), (4, None), (5, None), (6, None),
+                                   (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (2, 6)})
 
 
 class Parsing(unittest.TestCase):
@@ -102,6 +110,25 @@ class Parsing(unittest.TestCase):
         self.assertAlmostEqual(bot.summarize("solana", pairs(2), now)["age_hours"], 2, places=3)
         self.assertIsNone(bot.summarize("solana", pairs(2), now, complete=False)["age_hours"])
         self.assertAlmostEqual(bot.summarize("solana", pairs(200), now, complete=False)["age_hours"], 200, places=3)
+
+    def test_graduation_time(self):
+        now = time.time()
+        make = lambda dex, hours, address="A": {"dexId": dex, "baseToken": {"address": address},
+                                                "pairCreatedAt": now * 1000 - hours * HOUR_MS}
+        hours = lambda *pairs, chain="solana": bot.graduated_hours(chain, list(pairs), now)
+        self.assertAlmostEqual(hours(make("pumpfun", 50), make("pumpswap", 2), make("meteora", 1)), 2, places=3)
+        self.assertAlmostEqual(hours(make("flapsh", 5), make("pancakeswap", 1), chain="bnb"), 1, places=3)
+        self.assertAlmostEqual(hours(make("pumpswap", 1, "XYZpump")), 1, places=3)
+        self.assertIsNone(hours(make("pumpfun", 1)))  # still on the launchpad
+        self.assertIsNone(hours(make("raydium", 1)))  # never on a launchpad
+        self.assertIsNone(hours(make("uniswap", 1, "0xpump"), chain="base"))
+
+    def test_bogus_creation_dates_are_ignored(self):
+        now = time.time()
+        pairs = [{"baseToken": {"address": "A"}, "pairCreatedAt": 1000},
+                 {"baseToken": {"address": "A"}, "pairCreatedAt": now * 1000 - 18 * HOUR_MS}]
+        self.assertAlmostEqual(bot.summarize("solana", pairs, now)["age_hours"], 18, places=3)
+        self.assertIsNone(bot.summarize("solana", pairs[:1], now)["age_hours"])
 
     def test_message_neutralises_hostile_symbols(self):
         message = bot.build_message(metrics(symbol="@everyone\n**[x](http://bad)**" + "z" * 500), 4)
@@ -161,7 +188,7 @@ class EndToEnd(unittest.TestCase):
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
         self.api.batch = self.api.full = {}
-        threading.Thread(target=self.api.serve_forever, daemon=True).start()
+        threading.Thread(target=self.api.serve_forever, args=(0.02,), daemon=True).start()
         self.addCleanup(self.api.server_close)
         self.addCleanup(self.api.shutdown)
         folder = tempfile.TemporaryDirectory()
@@ -293,6 +320,25 @@ class EndToEnd(unittest.TestCase):
         self.state.write_text(json.dumps(old), encoding="utf-8")
         self.run_bot()
         self.assertEqual(self.api.posts, [])
+
+    def test_graduated_alert_then_danger(self):
+        def coin(h1):
+            pool = pair(self.A, h1=h1, liquidity=32e3, age_hours=2, dexId="pancakeswap", volume={"h24": 9e5, "h1": 1e5},
+                        txns={"h1": {"buys": 200, "sells": 100}})
+            return pair(self.A, liquidity=None, age_hours=30, dexId="flapsh"), pool
+        self.serve(*coin(200))
+        self.api.broken = {"token-pairs"}
+        self.run_bot()
+        self.assertEqual(self.api.posts, [])  # graduation time needs the full list
+        self.api.broken = set()
+        self.run_bot()
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 1)
+        self.assertIn("GRADUATED (HIGH RISK)", self.api.posts[0]["content"])
+        self.assertIn("2.0 hours ago", self.api.posts[0]["embeds"][0]["fields"][0]["value"])
+        self.serve(*coin(-70))
+        self.run_bot()
+        self.assertIn("DANGER", self.api.posts[1]["content"])
 
     def test_upgrade_re_arms_danger(self):
         for h1 in (12, -30, 40, -30):

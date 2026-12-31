@@ -32,8 +32,9 @@ FOMO_CHAINS = {"solana", "base", "bnb", "ethereum", "monad"}
 
 COIN_LISTS = ("token-boosts/latest", "token-boosts/top", "token-profiles/latest", "community-takeovers/latest")
 
-# Tiers are checked in number order. BREAKOUT is 5 so the original four keep their order.
+# Tiers are checked in number order. Later additions come after the original four.
 DANGER = 0
+GRADUATED = 6
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
     1: ("🟢 SAFE TREND", 0x2ECC71),
@@ -41,8 +42,15 @@ TIERS = {
     3: ("🔭 EARLY SCOUT", 0x3498DB),
     4: ("👀 HEADS UP", 0xF1C40F),
     5: ("⚡ BREAKOUT", 0x9B59B6),
+    GRADUATED: ("🎓 GRADUATED (HIGH RISK)", 0xE67E22),
 }
-SEND_ORDER = (DANGER, 1, 2, 3, 5, 4)  # most important first
+SEND_ORDER = (DANGER, 1, 2, 3, 5, 4, GRADUATED)  # most important first
+
+# A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
+LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
+LAUNCHPAD_SUFFIXES = ("pump", "bonk")  # Solana address endings, for when the launchpad pair is not listed
+GRADUATED_HOURS = 3
+OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
 DANGER_H1 = -25         # percent price change in 1 hour
@@ -186,6 +194,22 @@ def fetch_pairs(tokens):
     return grouped, complete
 
 
+def created_ms(pair):
+    created = num(dig(pair, "pairCreatedAt"))
+    return created if created and created >= OLDEST_VALID_MS else None
+
+
+def graduated_hours(chain, pairs, now):
+    """Hours since the token's first normal pool opened, or None if it did not graduate."""
+    pools = [p for p in pairs if dig(p, "dexId") not in LAUNCHPADS]
+    from_launchpad = len(pools) < len(pairs) or (
+        chain == "solana" and pairs[0]["baseToken"]["address"].endswith(LAUNCHPAD_SUFFIXES))
+    opened = [c for c in map(created_ms, pools) if c]
+    if not from_launchpad or not opened:
+        return None
+    return (now - min(opened) / 1000) / 3600
+
+
 def summarize(chain, pairs, now, complete=True):
     """Metrics from the most liquid pair; age from the oldest known pair.
 
@@ -193,7 +217,7 @@ def summarize(chain, pairs, now, complete=True):
     is old but not that it is new, so a young age is treated as unknown.
     """
     best = max(pairs, key=lambda p: num(dig(p, "liquidity", "usd")) or 0)
-    created = [c for c in (num(dig(p, "pairCreatedAt")) for p in pairs) if c]
+    created = [c for c in map(created_ms, pairs) if c]
     age_hours = (now - min(created) / 1000) / 3600 if created else None
     if not complete and age_hours is not None and age_hours < 24:
         age_hours = None
@@ -203,19 +227,21 @@ def summarize(chain, pairs, now, complete=True):
         "symbol": str(dig(best, "baseToken", "symbol") or "UNKNOWN"),
         "liquidity": num(dig(best, "liquidity", "usd")),
         "volume24": num(dig(best, "volume", "h24")),
+        "volume1": num(dig(best, "volume", "h1")),
         "h1": num(dig(best, "priceChange", "h1")),
         "h6": num(dig(best, "priceChange", "h6")),
         "h24": num(dig(best, "priceChange", "h24")),
         "buys": num(dig(best, "txns", "h1", "buys")),
         "sells": num(dig(best, "txns", "h1", "sells")),
         "age_hours": age_hours,
+        "graduated_hours": graduated_hours(chain, pairs, now) if complete else None,
     }
 
 
 # ---------- Tiers ----------
 
 def classify(t):
-    """Return the first matching tier (1-5) or None. Missing data never passes a check."""
+    """Return the first matching tier (1-6) or None. Missing data never passes a check."""
     def at_least(key, low):
         return t[key] is not None and t[key] >= low
 
@@ -244,12 +270,22 @@ def classify(t):
     if (at_least("liquidity", 100_000) and at_least("volume24", 250_000)
             and between("h1", 25, 120) and traded and buys >= 1.5 * sells):
         return 5
+    if (t.get("graduated_hours") is not None and t["graduated_hours"] <= GRADUATED_HOURS
+            and at_least("liquidity", 20_000) and at_least("volume1", 25_000) and at_least("h1", 10)
+            and traded and buys >= 100 and buys >= 1.25 * sells):
+        return GRADUATED
     return None
 
 
 def should_alert(tier, previous_tier):
     """New coins always alert; known coins only on a climb to tier 1 or 2."""
     return previous_tier is None or (tier in (1, 2) and tier < previous_tier)
+
+
+def graduated_note(t):
+    return (f"Left its launchpad {age_text(t['graduated_hours'])} ago, "
+            f"with {money(t['volume1'])} traded in the last hour.\n"
+            "⚠️ Most new graduates crash within hours. You could lose everything you put in.")
 
 
 def is_watched(entry, now):
@@ -414,7 +450,8 @@ def main():
         matched += 1
         previous = dig(entry, "tier")
         if should_alert(tier, previous):
-            alerts.append((tier, key, token, build_message(token, tier, upgraded=previous is not None)))
+            note = graduated_note(token) if tier == GRADUATED else None
+            alerts.append((tier, key, token, build_message(token, tier, previous is not None, note)))
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
 
     sent, failed = 0, 0
