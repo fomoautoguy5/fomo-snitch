@@ -135,12 +135,47 @@ class Parsing(unittest.TestCase):
             self.assertEqual(bot.price_text(value), text)
 
     def test_every_alert_has_quick_tips(self):
+        empty = dict(price=None, h1=None, liquidity=None, buys=None, sells=None)
         for tier in bot.TIERS:
-            for price in (0.00002, None):
-                text = bot.build_message(metrics(price=price), tier)["embeds"][0]["description"]
-                self.assertLessEqual(len(text.splitlines()), 3)
-                self.assertTrue(all(len(line) <= 65 for line in text.splitlines()), text)
-                self.assertEqual("$0.00004000" in text and "$0.00001500" in text, bool(price) and tier != bot.DANGER)
+            for changes in ({"price": 0.00002}, {}, empty):
+                text = bot.build_message(metrics(**changes), tier)["embeds"][0]["description"]
+                self.assertLessEqual(len(text.splitlines()), 4)
+                self.assertTrue(all(len(line) <= 60 for line in text.splitlines()), text)
+                self.assertEqual("Target" in text and "Cut loss" in text, "price" in changes and changes["price"] is not None
+                                 and tier != bot.DANGER)
+
+    def test_exit_levels_follow_the_coins_own_move(self):
+        # Up 100% in an hour: a full reversal is -50%, so cut at half of that and target twice the risk.
+        self.assertEqual(bot.exit_levels(metrics(price=2, h1=100)), (50, -25))
+        text = bot.coin_tips(metrics(price=2, h1=100), 2)
+        self.assertIn("Target: $3.000 (+50%)", text)
+        self.assertIn("Cut loss: $1.500 (-25%)", text)
+        self.assertEqual(bot.exit_levels(metrics(price=2, h1=5)), (10, -5))  # floor
+        cuts = [bot.exit_levels(metrics(price=1, h1=h))[1] for h in (12, 25, 60, 330, 100_000)]
+        self.assertEqual(cuts, sorted(cuts, reverse=True))
+        self.assertGreaterEqual(cuts[-1], -50)
+        for changes in ({"price": None}, {"price": 1, "h1": None}, {"price": 1, "h1": -10}):
+            self.assertIsNone(bot.exit_levels(metrics(**changes)))
+
+    def test_slippage_matches_a_simulated_pool(self):
+        liquidity = 34_114.44
+        tokens, dollars = 1_000_000.0, liquidity / 2
+        spot = dollars / tokens
+        size = liquidity / 2 * 0.05 / 0.95
+        sold = size / spot
+        received = dollars - tokens * dollars / (tokens + sold)
+        self.assertAlmostEqual(received / size, 0.95, places=6)
+        self.assertIn(bot.money(size), bot.slippage_tip(metrics(liquidity=liquidity)))
+        self.assertIn("Almost no liquidity", bot.slippage_tip(metrics(liquidity=1000)))
+
+    def test_pressure(self):
+        for changes, want in (({"buys5": 30, "sells5": 10}, "🟢 Buyers winning: 30 buys / 10 sells (5m)"),
+                              ({"buys5": 10, "sells5": 30}, "🔴 Sellers winning: 10 buys / 30 sells (5m)"),
+                              ({"buys": 300, "sells": 100, "buys5": 22, "sells5": 20}, "🟡 Buying slowing: 22 buys / 20 sells (5m)"),
+                              ({"buys5": 514, "sells5": 510}, "🟡 About even: 514 buys / 510 sells (5m)"),
+                              ({"buys": 20, "buys5": 1, "sells5": 3}, "🟢 Buyers winning: 20 buys / 10 sells (1h)"),
+                              ({"buys": 0, "sells": 0}, None)):
+            self.assertEqual(bot.pressure_tip(metrics(**changes)), want)
 
     def test_message_neutralises_hostile_symbols(self):
         message = bot.build_message(metrics(symbol="@everyone\n**[x](http://bad)**" + "z" * 500), 4)

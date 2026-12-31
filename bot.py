@@ -235,6 +235,8 @@ def summarize(chain, pairs, now, complete=True):
         "h24": num(dig(best, "priceChange", "h24")),
         "buys": num(dig(best, "txns", "h1", "buys")),
         "sells": num(dig(best, "txns", "h1", "sells")),
+        "buys5": num(dig(best, "txns", "m5", "buys")),
+        "sells5": num(dig(best, "txns", "m5", "sells")),
         "age_hours": age_hours,
         "graduated_hours": graduated_hours(chain, pairs, now) if complete else None,
     }
@@ -368,19 +370,60 @@ def price_text(value):
     return f"${value:,.{decimals}f}"
 
 
-STEADY_TIP = "👀 Fading if sells pass buys"
-SPIKE_TIP = "⚠️ Already spiked, can drop fast"
-NEW_COIN_TIP = "⚠️ Can crash in minutes, check live price"
-SELL_TIPS = {1: STEADY_TIP, 2: SPIKE_TIP, 3: NEW_COIN_TIP, 4: STEADY_TIP, 5: SPIKE_TIP, GRADUATED: NEW_COIN_TIP}
+def pressure_tip(t):
+    """Who is winning now: the last 5 minutes if there are enough trades, else the last hour."""
+    buys, sells, label = t.get("buys5"), t.get("sells5"), "5m"
+    if buys is None or sells is None or buys + sells < 10:
+        buys, sells, label = t["buys"], t["sells"], "1h"
+    if buys is None or sells is None or buys + sells == 0:
+        return None
+    trades = f"{buys:.0f} buys / {sells:.0f} sells ({label})"
+    share = buys / (buys + sells)
+    hour_share = t["buys"] / (t["buys"] + t["sells"]) if t["buys"] and t["sells"] is not None else 0
+    if share < 0.45:
+        return f"🔴 Sellers winning: {trades}"
+    if label == "5m" and share < hour_share - 0.05:
+        return f"🟡 Buying slowing: {trades}"
+    if share < 0.55:
+        return f"🟡 About even: {trades}"
+    return f"🟢 Buyers winning: {trades}"
 
 
-def sell_tips(t, tier):
-    """Tips short enough to read at a glance. Price markers are arithmetic, not predictions."""
-    if tier == DANGER:
-        return "**⚠️ Low liquidity = you may get less than the price shown**"
-    price = t.get("price")
-    markers = f"\n**💰 2x: {price_text(price * 2)}**\n**✂️ -25%: {price_text(price * 0.75)}**" if price else ""
-    return f"**{SELL_TIPS[tier]}**{markers}"
+def exit_levels(t):
+    """Return (target %, cut-loss %) scaled to the coin's own 1h move, or None.
+
+    Cut loss is halfway back to the price an hour ago (at least 5% away, so normal
+    wobble does not reach it). Target is twice that distance.
+    """
+    if not t.get("price") or t["h1"] is None or t["h1"] <= 0:
+        return None
+    full_drop = 1 - 1 / (1 + t["h1"] / 100)  # the fall if the whole 1h move reverses
+    risk = max(full_drop / 2, 0.05)
+    return risk * 200, -risk * 100
+
+
+def slippage_tip(t):
+    """Sale size that loses about 5% to slippage in a standard 50/50 pool.
+
+    Selling x into a pool holding q dollars on the other side loses x / (q + x).
+    """
+    if t["liquidity"] is None:
+        return None
+    size = t["liquidity"] / 2 * 0.05 / 0.95
+    if size < 50:
+        return "🚱 Almost no liquidity, may be hard to sell"
+    return f"💧 Selling ~{money(size)}+ loses 5%+ to slippage"
+
+
+def coin_tips(t, tier):
+    """Short tips worked out from this coin's own numbers."""
+    lines = [pressure_tip(t)]
+    levels = None if tier == DANGER else exit_levels(t)
+    if levels:
+        for name, change in zip(("💰 Target", "✂️ Cut loss"), levels):
+            lines.append(f"{name}: {price_text(t['price'] * (1 + change / 100))} ({change:+.0f}%)")
+    lines.append(slippage_tip(t))
+    return "\n".join(f"**{line}**" for line in lines if line)
 
 
 def count(value):
@@ -404,7 +447,7 @@ def build_message(t, tier, upgraded=False, reason=None):
             "title": heading,
             "url": link,
             "color": color,
-            "description": "\n".join(filter(None, [reason, sell_tips(t, tier)])),
+            "description": "\n".join(filter(None, [reason, coin_tips(t, tier)])),
             "fields": [
                 field("Token", symbol),
                 field("Chain", t["chain"]),
@@ -417,7 +460,7 @@ def build_message(t, tier, upgraded=False, reason=None):
                 field("Contract address", f"`{t['address']}`", False),
                 field("Open in fomo", link, False),
             ],
-            "footer": {"text": "General info, not advice"},
+            "footer": {"text": "Formula based on this coin's numbers, not advice"},
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }],
     }
@@ -428,7 +471,7 @@ def send_test(webhook):
     example = {
         "chain": "solana", "address": "So11111111111111111111111111111111111111112", "symbol": "EXAMPLE", "price": 0.00002046,
         "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
-        "buys": 20, "sells": 10, "age_hours": 72,
+        "buys": 20, "sells": 10, "buys5": 9, "sells5": 4, "age_hours": 72,
     }
     message = build_message(example, 4)
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
