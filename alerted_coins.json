@@ -1,1 +1,9 @@
-{}
+{
+  "solana:DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": {
+    "alerted_at": "2026-12-31T22:28:00+00:00",
+    "liquidity": 34114.44,
+    "symbol": "Optimi",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  }
+}
