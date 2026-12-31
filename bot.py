@@ -9,6 +9,7 @@ Alerts only: no wallet, no trading, no AI calls. Standard library only.
 
 import http.client
 import json
+import math
 import os
 import re
 import sys
@@ -225,6 +226,7 @@ def summarize(chain, pairs, now, complete=True):
         "chain": chain,
         "address": best["baseToken"]["address"],
         "symbol": str(dig(best, "baseToken", "symbol") or "UNKNOWN"),
+        "price": num(dig(best, "priceUsd")),
         "liquidity": num(dig(best, "liquidity", "usd")),
         "volume24": num(dig(best, "volume", "h24")),
         "volume1": num(dig(best, "volume", "h1")),
@@ -360,6 +362,37 @@ def age_text(hours):
     return f"{hours:.1f} hours" if hours < 48 else f"{hours / 24:,.0f} days"
 
 
+def price_text(value):
+    """Plain decimal with 4 significant digits, e.g. $0.00002046."""
+    if not value or value <= 0:
+        return "n/a"
+    decimals = max(2, 3 - math.floor(math.log10(value)))
+    return f"${value:,.{decimals}f}"
+
+
+STEADY_TIP = "Momentum may be fading if the 1h change turns negative while sells pass buys."
+SPIKE_TIP = "It has already jumped a lot this hour, and fast spikes often drop back just as fast."
+NEW_COIN_TIP = "New coins can crash in minutes and this alert may be late, so check the live price first."
+SELL_TIPS = {1: STEADY_TIP, 2: SPIKE_TIP, 3: NEW_COIN_TIP, 4: STEADY_TIP, 5: SPIKE_TIP, GRADUATED: NEW_COIN_TIP}
+
+
+def sell_tips(t, tier):
+    """General exit pointers. The price markers are plain arithmetic, not predictions."""
+    if tier == DANGER:
+        return ("• If you hold it, check the liquidity first. When it is low, selling can pay far less than the price shown.\n"
+                "• Some falling coins bounce, but many never recover.\n"
+                "• Buying more to lower your average price also raises what you can lose.")
+    lines = [f"• {SELL_TIPS[tier]}",
+             "• Pick your exit prices before buying. A common approach is selling part at 2x to get "
+             "your money back, and setting a price where you cut losses."]
+    price = t.get("price")
+    if price:
+        lines.append(f"• From this alert's price of {price_text(price)}: 2x is {price_text(price * 2)}, "
+                     f"down 25% is {price_text(price * 0.75)}.")
+    lines.append("• Warning signs: sells passing buys, liquidity dropping, or a 🔴 DANGER alert.")
+    return "\n".join(lines)
+
+
 def count(value):
     return "n/a" if value is None else f"{value:.0f}"
 
@@ -390,6 +423,7 @@ def build_message(t, tier, upgraded=False, reason=None):
                 field("6h change", percent(t["h6"])),
                 field("1h buys / sells", f"{count(t['buys'])} / {count(t['sells'])}"),
                 field("Age", age_text(t["age_hours"])),
+                field("Selling tips (general info, not advice)", sell_tips(t, tier), False),
                 field("Contract address", f"`{t['address']}`", False),
                 field("Open in fomo", link, False),
             ],
@@ -401,7 +435,7 @@ def build_message(t, tier, upgraded=False, reason=None):
 def send_test(webhook):
     """Send an example alert, so the test covers the same layout as a real one."""
     example = {
-        "chain": "solana", "address": "So11111111111111111111111111111111111111112", "symbol": "EXAMPLE",
+        "chain": "solana", "address": "So11111111111111111111111111111111111111112", "symbol": "EXAMPLE", "price": 0.00002046,
         "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
         "buys": 20, "sells": 10, "age_hours": 72,
     }

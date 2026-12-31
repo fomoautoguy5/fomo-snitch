@@ -130,6 +130,18 @@ class Parsing(unittest.TestCase):
         self.assertAlmostEqual(bot.summarize("solana", pairs, now)["age_hours"], 18, places=3)
         self.assertIsNone(bot.summarize("solana", pairs[:1], now)["age_hours"])
 
+    def test_price_text(self):
+        for value, text in ((0.00002046, "$0.00002046"), (1.5, "$1.500"), (64321.123, "$64,321.12"), (None, "n/a"), (0, "n/a")):
+            self.assertEqual(bot.price_text(value), text)
+
+    def test_every_alert_has_selling_tips(self):
+        for tier in bot.TIERS:
+            for price in (0.00002, None):
+                fields = bot.build_message(metrics(price=price), tier)["embeds"][0]["fields"]
+                tips = next(f["value"] for f in fields if f["name"].startswith("Selling tips"))
+                self.assertLess(len(tips), 1024)  # Discord's limit
+                self.assertEqual("2x is $0.00004000, down 25% is $0.00001500" in tips, bool(price) and tier != bot.DANGER)
+
     def test_message_neutralises_hostile_symbols(self):
         message = bot.build_message(metrics(symbol="@everyone\n**[x](http://bad)**" + "z" * 500), 4)
         self.assertEqual(message["allowed_mentions"], {"parse": []})
