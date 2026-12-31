@@ -4,9 +4,10 @@ Alerts only: no wallet, no trading, no AI calls. Standard library only.
 
     python bot.py             scan and send alerts to DISCORD_WEBHOOK
     python bot.py --dry-run   scan and print; sends and saves nothing
-    python bot.py --test      send one test message to DISCORD_WEBHOOK
+    python bot.py --test      send one clearly labelled example alert to DISCORD_WEBHOOK
 """
 
+import http.client
 import json
 import os
 import re
@@ -14,12 +15,15 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.dexscreener.com"
 STATE_FILE = Path(__file__).resolve().parent / "alerted_coins.json"
 BATCH_SIZE = 30
+LOOKUP_WORKERS = 5
+LOOKUP_BUDGET = 90  # seconds; stops a slow API from using up the whole run
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; token-alerts/1.0)", "Accept": "application/json"}
 
 DEX_TO_FOMO = {"bsc": "bnb"}
@@ -37,7 +41,7 @@ TIERS = {
 
 # ---------- HTTP ----------
 
-def request_json(url, payload=None, attempts=4):
+def request_json(url, payload=None, attempts=4, timeout=15):
     """GET (or POST when payload is given) with retries on 429, 5xx and network errors."""
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     headers = dict(HEADERS)
@@ -47,7 +51,7 @@ def request_json(url, payload=None, attempts=4):
         wait = 2 ** (attempt + 1)
         try:
             req = urllib.request.Request(url, data=data, headers=headers)
-            with urllib.request.urlopen(req, timeout=20) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read()
                 return json.loads(body) if body else None
         except urllib.error.HTTPError as err:
@@ -57,10 +61,10 @@ def request_json(url, payload=None, attempts=4):
                 wait = max(wait, float(err.headers.get("Retry-After") or 0))
             except ValueError:
                 pass
-        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError):
+        except (OSError, http.client.HTTPException, json.JSONDecodeError):
             if attempt == attempts - 1:
                 raise
-        time.sleep(min(wait, 60))
+        time.sleep(min(wait, 30))
 
 
 # ---------- Safe parsing ----------
@@ -69,7 +73,7 @@ def num(value):
     """Return a finite float, or None when missing or invalid."""
     try:
         result = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     return result if abs(result) != float("inf") and result == result else None
 
@@ -113,54 +117,76 @@ def fetch_active_tokens():
     return tokens
 
 
-def fetch_pairs(tokens):
-    """Return {token_key: [pair, ...]}, keeping pairs where our token is the base token.
+def own_pairs(rows, chain, wanted):
+    """Yield (token_key, pair) for valid pairs whose base token is one we asked for.
 
     Price change and buy/sell counts describe the base token, so a pair where
     our token is only the quote side would give another coin's numbers.
     """
-    grouped, batches, failures = {}, 0, 0
+    for pair in rows if isinstance(rows, list) else []:
+        address = dig(pair, "baseToken", "address")
+        if isinstance(address, str) and token_key(chain, address) in wanted:
+            yield token_key(chain, address), pair
+
+
+def fetch_pairs(tokens):
+    """Return ({token_key: [pair, ...]}, {token_keys whose full pair list loaded})."""
+    grouped, addresses_by_key = {}, {}
     for chain, addresses in tokens.items():
-        wanted = {token_key(chain, a) for a in addresses}
-        dex_chain = FOMO_TO_DEX.get(chain, chain)
+        wanted = {token_key(chain, a): a for a in addresses}
+        addresses_by_key.update(wanted)
         for i in range(0, len(addresses), BATCH_SIZE):
-            batches += 1
             batch = ",".join(addresses[i:i + BATCH_SIZE])
             try:
-                pairs = request_json(f"{API}/tokens/v1/{dex_chain}/{batch}")
+                rows = request_json(f"{API}/tokens/v1/{FOMO_TO_DEX.get(chain, chain)}/{batch}")
             except Exception as err:
-                failures += 1
                 print(f"WARNING: a {chain} token batch failed: {err}")
                 continue
-            for pair in pairs if isinstance(pairs, list) else []:
-                address = dig(pair, "baseToken", "address")
-                if isinstance(address, str) and token_key(chain, address) in wanted:
-                    grouped.setdefault(token_key(chain, address), []).append(pair)
-    if batches and failures == batches:
-        raise RuntimeError("every DexScreener token request failed")
+            for key, pair in own_pairs(rows, chain, wanted):
+                grouped.setdefault(key, []).append(pair)
 
     # The batch endpoint returns one pair per token, and not always the most liquid
     # or the oldest. Load each token's full list so liquidity and age are right.
-    for key, batch_pairs in grouped.items():
+    deadline = time.monotonic() + LOOKUP_BUDGET
+
+    def lookup(item):
+        key, address = item
         chain = key.split(":", 1)[0]
-        address = batch_pairs[0]["baseToken"]["address"]
-        time.sleep(0.2)  # stay under DexScreener's 300 requests per minute
+        if time.monotonic() > deadline:
+            return key, None
         try:
-            rows = request_json(f"{API}/token-pairs/v1/{FOMO_TO_DEX.get(chain, chain)}/{address}")
-        except Exception as err:
-            print(f"WARNING: full pair list failed for {key}, using batch data: {err}")
-            continue
-        for pair in rows if isinstance(rows, list) else []:
-            other = dig(pair, "baseToken", "address")
-            if isinstance(other, str) and token_key(chain, other) == key:
-                batch_pairs.append(pair)
-    return grouped
+            rows = request_json(f"{API}/token-pairs/v1/{FOMO_TO_DEX.get(chain, chain)}/{address}",
+                                attempts=2, timeout=10)
+        except Exception:
+            return key, None
+        return key, [pair for _, pair in own_pairs(rows, chain, {key})]
+
+    complete, failed = set(), 0
+    with ThreadPoolExecutor(LOOKUP_WORKERS) as pool:
+        for key, pairs in pool.map(lookup, addresses_by_key.items()):
+            if pairs:
+                grouped[key] = pairs
+                complete.add(key)
+            elif pairs is None:
+                failed += 1
+    if failed:
+        print(f"WARNING: full pair list failed for {failed} of {len(addresses_by_key)} tokens")
+    if failed and not grouped:
+        raise RuntimeError("every DexScreener token request failed")
+    return grouped, complete
 
 
-def summarize(chain, pairs, now):
-    """Metrics from the most liquid pair; age from the oldest known pair."""
+def summarize(chain, pairs, now, complete=True):
+    """Metrics from the most liquid pair; age from the oldest known pair.
+
+    With an incomplete pair list the age is only a minimum: it can prove a token
+    is old but not that it is new, so a young age is treated as unknown.
+    """
     best = max(pairs, key=lambda p: num(dig(p, "liquidity", "usd")) or 0)
     created = [c for c in (num(dig(p, "pairCreatedAt")) for p in pairs) if c]
+    age_hours = (now - min(created) / 1000) / 3600 if created else None
+    if not complete and age_hours is not None and age_hours < 24:
+        age_hours = None
     return {
         "chain": chain,
         "address": best["baseToken"]["address"],
@@ -172,7 +198,7 @@ def summarize(chain, pairs, now):
         "h24": num(dig(best, "priceChange", "h24")),
         "buys": num(dig(best, "txns", "h1", "buys")),
         "sells": num(dig(best, "txns", "h1", "sells")),
-        "age_hours": (now - min(created) / 1000) / 3600 if created else None,
+        "age_hours": age_hours,
     }
 
 
@@ -246,6 +272,12 @@ def percent(value):
     return "n/a" if value is None else f"{value:+.1f}%"
 
 
+def age_text(hours):
+    if hours is None:
+        return "n/a"
+    return f"{hours:.1f} hours" if hours < 48 else f"{hours / 24:,.0f} days"
+
+
 def build_message(t, tier, upgraded=False):
     badge, color = TIERS[tier]
     # Symbols are chosen by strangers, so strip line breaks and escape markdown.
@@ -270,12 +302,27 @@ def build_message(t, tier, upgraded=False):
                 field("24h volume", money(t["volume24"])),
                 field("1h change", percent(t["h1"])),
                 field("6h change", percent(t["h6"])),
+                field("1h buys / sells", f"{t['buys']:.0f} / {t['sells']:.0f}"),
+                field("Age", age_text(t["age_hours"])),
                 field("Contract address", f"`{t['address']}`", False),
                 field("Open in fomo", link, False),
             ],
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }],
     }
+
+
+def send_test(webhook):
+    """Send an example alert, so the test covers the same layout as a real one."""
+    example = {
+        "chain": "solana", "address": "So11111111111111111111111111111111111111112", "symbol": "EXAMPLE",
+        "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
+        "buys": 20, "sells": 10, "age_hours": 72,
+    }
+    message = build_message(example, 4)
+    message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
+    message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
+    request_json(webhook, message)
 
 
 # ---------- Main ----------
@@ -290,22 +337,25 @@ def main():
         return 1
 
     if "--test" in sys.argv:
-        request_json(webhook, {"content": "✅ fomo-snitch is connected. This is a test message, not a coin alert."})
+        send_test(webhook)
         print("Test message sent")
         return 0
 
     state = load_state()
     tokens = fetch_active_tokens()
-    grouped = fetch_pairs(tokens)
+    grouped, complete = fetch_pairs(tokens)
     print("Active tokens: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
 
-    now, matched, sent, failed = time.time(), 0, 0, 0
+    now, matches = time.time(), []
     for key, pairs in grouped.items():
-        token = summarize(key.split(":", 1)[0], pairs, now)
+        token = summarize(key.split(":", 1)[0], pairs, now, key in complete)
         tier = classify(token)
-        if tier is None:
-            continue
-        matched += 1
+        if tier is not None:
+            matches.append((tier, key, token))
+    matches.sort(key=lambda match: match[:2])  # strongest tier first
+
+    sent, failed = 0, 0
+    for tier, key, token in matches:
         previous = dig(state, key, "tier")
         if not should_alert(tier, previous):
             continue
@@ -318,8 +368,13 @@ def main():
         except Exception as err:
             # Not saved, so the next run tries this coin again.
             failed += 1
-            print(f"ERROR: Discord alert failed for {key}: {type(err).__name__} {getattr(err, 'code', '')}")
-            continue
+            code = getattr(err, "code", None)
+            print(f"ERROR: Discord alert failed for {key}: {type(err).__name__} {code or ''}")
+            if code == 400:
+                continue  # only this message was rejected
+            if code in (401, 403, 404):
+                print("ERROR: Discord refused the webhook. Update the DISCORD_WEBHOOK secret.")
+            break  # Discord is unreachable, so leave the rest for the next run
         state[key] = {
             "symbol": token["symbol"],
             "tier": tier,
@@ -330,7 +385,7 @@ def main():
         sent += 1
         time.sleep(0.5)
 
-    print(f"Checked {len(grouped)} tokens, {matched} matched a tier, {sent} alerts sent, {failed} failed")
+    print(f"Checked {len(grouped)} tokens, {len(matches)} matched a tier, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
 
 
