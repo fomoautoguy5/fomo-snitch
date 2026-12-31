@@ -54,6 +54,21 @@ class Tiers(unittest.TestCase):
         self.check(base, 4, [{"h1": 25}], [
             {"liquidity": 99_999}, {"volume24": 249_999}, {"h1": 9.9}, {"h1": 25.1}, {"buys": 10}])
 
+    def test_breakout(self):
+        base = metrics(liquidity=100e3, volume24=250e3, h1=40, h6=None, h24=None, buys=15, age_hours=72)
+        self.check(base, 5, [{"h1": 120}, {"h1": 25.1}, {"age_hours": None}], [
+            {"liquidity": 99_999}, {"volume24": 249_999}, {"h1": 24.9}, {"h1": 120.1}, {"buys": 14}])
+        self.assertEqual(bot.classify({**base, "h1": 25}), 4)  # the original tiers win ties
+        self.assertEqual(bot.classify({**base, "age_hours": 5, "buys": 20}), 3)
+
+    def test_danger_limits(self):
+        entry = {"liquidity": 100e3}
+        self.assertIsNone(bot.danger_reason(entry, metrics(h1=-24.9, liquidity=60_001)))
+        self.assertIn("25%", bot.danger_reason(entry, metrics(h1=-25)))
+        self.assertIn("40%", bot.danger_reason(entry, metrics(liquidity=60e3)))
+        self.assertIn("100%", bot.danger_reason(entry, metrics(liquidity=0)))
+        self.assertIsNone(bot.danger_reason({}, metrics(h1=None, liquidity=None)))
+
     def test_order_when_several_tiers_match(self):
         self.assertEqual(bot.classify(metrics(h1=25, buys=20)), 1)
         self.assertEqual(bot.classify(metrics(h1=25, buys=20, age_hours=2)), 2)
@@ -64,8 +79,9 @@ class Tiers(unittest.TestCase):
             self.assertNotEqual(bot.classify(metrics(**{key: None})), 1, key)
 
     def test_alert_rules(self):
-        allowed = {(t, p) for t in (1, 2, 3, 4) for p in (None, 1, 2, 3, 4) if bot.should_alert(t, p)}
-        self.assertEqual(allowed, {(1, None), (2, None), (3, None), (4, None), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)})
+        allowed = {(t, p) for t in (1, 2, 3, 4, 5) for p in (None, 1, 2, 3, 4, 5) if bot.should_alert(t, p)}
+        self.assertEqual(allowed, {(1, None), (2, None), (3, None), (4, None), (5, None),
+                                   (1, 2), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)})
 
 
 class Parsing(unittest.TestCase):
@@ -108,11 +124,13 @@ class FakeApi(BaseHTTPRequestHandler):
     def do_GET(self):
         s = self.server
         s.paths.append(self.path)
-        kind = next(k for k in ("token-boosts", "token-pairs", "tokens") if k in self.path)
+        kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
         if kind == "token-boosts":
             return self.reply(200, s.boosts)
+        if kind in ("token-profiles", "community-takeovers"):
+            return self.reply(200, s.extra.get(kind, []))
         chain, addresses = self.path.split("/v1/")[1].split("/")
         source = s.full if kind == "token-pairs" else s.batch
         self.reply(200, [p for a in addresses.split(",") for p in source.get(f"{chain}/{a}", [])])
@@ -140,7 +158,7 @@ class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
         self.api.paths, self.api.posts, self.api.attempts = [], [], 0
-        self.api.broken, self.api.discord = set(), 204
+        self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
         self.api.batch = self.api.full = {}
         threading.Thread(target=self.api.serve_forever, daemon=True).start()
@@ -211,7 +229,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(self.api.posts), 1)
 
     def test_total_outage_is_an_error(self):
-        for broken in ({"token-boosts"}, {"tokens", "token-pairs"}):
+        for broken in ({"token-boosts", "token-profiles", "community-takeovers"}, {"tokens", "token-pairs"}):
             self.api.broken = broken
             with self.assertRaises(RuntimeError):
                 self.run_bot()
@@ -224,6 +242,64 @@ class EndToEnd(unittest.TestCase):
         batches = [p for p in self.api.paths if p.startswith("/tokens/")]
         self.assertEqual([len(p.split(",")) for p in batches], [30, 30, 5])
         self.assertFalse(any("sui" in p or "evil" in p for p in self.api.paths))
+
+    def test_new_lists_are_used_and_survive_each_other(self):
+        self.api.boosts = []
+        self.api.extra = {"token-profiles": [{"chainId": "solana", "tokenAddress": "Prof"}],
+                          "community-takeovers": [{"chainId": "ethereum", "tokenAddress": "0xAA"},
+                                                  {"chainId": "xrpl", "tokenAddress": "Nope"}]}
+        self.api.batch = self.api.full = {"solana/Prof": [pair("Prof")], "ethereum/0xAA": [pair("0xAA")]}
+        self.api.broken = {"token-boosts"}
+        self.assertEqual(self.run_bot(), 0)
+        self.assertEqual(len(self.api.posts), 2)
+
+    def saved(self):
+        return json.loads(self.state.read_text(encoding="utf-8"))[f"bnb:{self.A.lower()}"]
+
+    def test_danger_once_even_after_leaving_the_lists(self):
+        self.serve(pair(self.A, h1=12, liquidity=300e3))
+        self.run_bot()
+        self.api.boosts = []
+        self.api.batch = self.api.full = {f"bsc/{self.A.lower()}": [pair(self.A, h1=-10, liquidity=200e3)]}
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 1)  # a normal dip is not danger
+        crash = pair(self.A, h1=-60, liquidity=30e3, txns=None)
+        self.api.batch = self.api.full = {f"bsc/{self.A.lower()}": [crash]}
+        self.api.discord = 500
+        self.run_bot()
+        self.assertNotIn("danger_at", self.saved())  # failed sends are retried
+        self.api.discord = 204
+        self.run_bot()
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 2)
+        self.assertIn("DANGER", self.api.posts[1]["content"])
+        reason = self.api.posts[1]["embeds"][0]["fields"][0]["value"]
+        self.assertIn("60%", reason)
+        self.assertIn("90%", reason)
+        self.assertEqual(self.saved()["tier"], 4)
+
+    def test_no_false_danger_from_an_incomplete_list(self):
+        self.serve(pair(self.A, liquidity=5e6))
+        self.run_bot()
+        self.serve(pair(self.A, liquidity=100e3))
+        self.api.broken = {"token-pairs"}
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 1)
+
+    def test_no_danger_without_an_alert_or_after_a_week(self):
+        self.serve(pair(self.A, h1=-60))
+        self.run_bot()
+        old = {f"bnb:{self.A.lower()}": {"tier": 4, "liquidity": 9e6, "alerted_at": "2020-01-01T00:00:00+00:00"}}
+        self.state.write_text(json.dumps(old), encoding="utf-8")
+        self.run_bot()
+        self.assertEqual(self.api.posts, [])
+
+    def test_upgrade_re_arms_danger(self):
+        for h1 in (12, -30, 40, -30):
+            self.serve(pair(self.A, h1=h1))
+            self.run_bot()
+        self.assertEqual([p["content"].split(":")[0] for p in self.api.posts],
+                         ["👀 HEADS UP", "🔴 DANGER", "🚀 FULL SIGNAL (UPGRADE)", "🔴 DANGER"])
 
     def two_tokens(self):
         self.api.boosts = [{"chainId": "solana", "tokenAddress": a} for a in ("Weak", "Strong")]

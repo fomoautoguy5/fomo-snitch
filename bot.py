@@ -30,13 +30,23 @@ DEX_TO_FOMO = {"bsc": "bnb"}
 FOMO_TO_DEX = {"bnb": "bsc"}
 FOMO_CHAINS = {"solana", "base", "bnb", "ethereum", "monad"}
 
-# Lower number = stronger tier.
+COIN_LISTS = ("token-boosts/latest", "token-boosts/top", "token-profiles/latest", "community-takeovers/latest")
+
+# Tiers are checked in number order. BREAKOUT is 5 so the original four keep their order.
+DANGER = 0
 TIERS = {
+    DANGER: ("🔴 DANGER", 0x992D22),
     1: ("🟢 SAFE TREND", 0x2ECC71),
     2: ("🚀 FULL SIGNAL", 0xE74C3C),
     3: ("🔭 EARLY SCOUT", 0x3498DB),
     4: ("👀 HEADS UP", 0xF1C40F),
+    5: ("⚡ BREAKOUT", 0x9B59B6),
 }
+SEND_ORDER = (DANGER, 1, 2, 3, 5, 4)  # most important first
+
+WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
+DANGER_H1 = -25         # percent price change in 1 hour
+DANGER_LIQUIDITY = 0.6  # 60% or less of the liquidity at the alert (a 40% loss)
 
 
 # ---------- HTTP ----------
@@ -94,14 +104,14 @@ def token_key(chain, address):
 # ---------- DexScreener ----------
 
 def fetch_active_tokens():
-    """Return {fomo_chain: [address, ...]} from the latest and top boost lists."""
+    """Return {fomo_chain: [address, ...]} from every DexScreener coin list."""
     tokens, seen, failures = {}, set(), 0
-    for name in ("latest", "top"):
+    for name in COIN_LISTS:
         try:
-            rows = request_json(f"{API}/token-boosts/{name}/v1")
+            rows = request_json(f"{API}/{name}/v1")
         except Exception as err:
             failures += 1
-            print(f"WARNING: {name} boosts failed: {err}")
+            print(f"WARNING: {name} list failed: {err}")
             continue
         for row in rows if isinstance(rows, list) else []:
             dex_chain, address = dig(row, "chainId"), dig(row, "tokenAddress")
@@ -112,8 +122,8 @@ def fetch_active_tokens():
                 continue
             seen.add(token_key(chain, address))
             tokens.setdefault(chain, []).append(address)
-    if failures == 2:
-        raise RuntimeError("both DexScreener boost lists failed")
+    if failures == len(COIN_LISTS):
+        raise RuntimeError("every DexScreener coin list failed")
     return tokens
 
 
@@ -205,7 +215,7 @@ def summarize(chain, pairs, now, complete=True):
 # ---------- Tiers ----------
 
 def classify(t):
-    """Return the first matching tier (1-4) or None. Missing data never passes a check."""
+    """Return the first matching tier (1-5) or None. Missing data never passes a check."""
     def at_least(key, low):
         return t[key] is not None and t[key] >= low
 
@@ -231,12 +241,48 @@ def classify(t):
     if (at_least("liquidity", 100_000) and at_least("volume24", 250_000)
             and between("h1", 10, 25) and traded and buys > sells):
         return 4
+    if (at_least("liquidity", 100_000) and at_least("volume24", 250_000)
+            and between("h1", 25, 120) and traded and buys >= 1.5 * sells):
+        return 5
     return None
 
 
 def should_alert(tier, previous_tier):
     """New coins always alert; known coins only on a climb to tier 1 or 2."""
     return previous_tier is None or (tier in (1, 2) and tier < previous_tier)
+
+
+def is_watched(entry, now):
+    """True while an alerted coin is recent and has not had its DANGER alert."""
+    if not isinstance(entry, dict) or entry.get("danger_at"):
+        return False
+    try:
+        alerted = datetime.fromisoformat(entry["alerted_at"]).timestamp()
+    except (KeyError, TypeError, ValueError):
+        return False
+    return now - alerted < WATCH_DAYS * 86400
+
+
+def add_watched(tokens, state, now):
+    """Add watched coins that have dropped off the lists, so DANGER can still see them."""
+    for key, entry in state.items():
+        chain, _, address = key.partition(":")
+        if chain not in FOMO_CHAINS or not address or not is_watched(entry, now):
+            continue
+        if key not in {token_key(chain, a) for a in tokens.get(chain, [])}:
+            tokens.setdefault(chain, []).append(address)
+
+
+def danger_reason(entry, t):
+    """Say what went wrong since the alert, or return None."""
+    reasons = []
+    if t["h1"] is not None and t["h1"] <= DANGER_H1:
+        reasons.append(f"Price is down {-t['h1']:.0f}% in 1 hour")
+    before = num(entry.get("liquidity"))
+    if before and t["liquidity"] is not None and t["liquidity"] <= before * DANGER_LIQUIDITY:
+        reasons.append(f"Liquidity fell {(1 - t['liquidity'] / before) * 100:.0f}% since the alert "
+                       f"({money(before)} to {money(t['liquidity'])})")
+    return "\n".join(reasons) or None
 
 
 # ---------- State ----------
@@ -278,7 +324,11 @@ def age_text(hours):
     return f"{hours:.1f} hours" if hours < 48 else f"{hours / 24:,.0f} days"
 
 
-def build_message(t, tier, upgraded=False):
+def count(value):
+    return "n/a" if value is None else f"{value:.0f}"
+
+
+def build_message(t, tier, upgraded=False, reason=None):
     badge, color = TIERS[tier]
     # Symbols are chosen by strangers, so strip line breaks and escape markdown.
     symbol = re.sub(r"([\\*_~`|>\[\]()<#@:])", r"\\\1", " ".join(t["symbol"].split())[:40])
@@ -295,14 +345,14 @@ def build_message(t, tier, upgraded=False):
             "title": heading,
             "url": link,
             "color": color,
-            "fields": [
+            "fields": ([field("What happened", reason, False)] if reason else []) + [
                 field("Token", symbol),
                 field("Chain", t["chain"]),
                 field("Liquidity", money(t["liquidity"])),
                 field("24h volume", money(t["volume24"])),
                 field("1h change", percent(t["h1"])),
                 field("6h change", percent(t["h6"])),
-                field("1h buys / sells", f"{t['buys']:.0f} / {t['sells']:.0f}"),
+                field("1h buys / sells", f"{count(t['buys'])} / {count(t['sells'])}"),
                 field("Age", age_text(t["age_hours"])),
                 field("Contract address", f"`{t['address']}`", False),
                 field("Open in fomo", link, False),
@@ -343,23 +393,32 @@ def main():
 
     state = load_state()
     tokens = fetch_active_tokens()
+    now = time.time()
+    add_watched(tokens, state, now)
     grouped, complete = fetch_pairs(tokens)
-    print("Active tokens: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
+    print("Tokens to check: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
 
-    now, matches = time.time(), []
+    now, matched, alerts = time.time(), 0, []
     for key, pairs in grouped.items():
         token = summarize(key.split(":", 1)[0], pairs, now, key in complete)
+        entry = state.get(key)
+        # An incomplete pair list may show a smaller pool, which would look like lost liquidity.
+        if key in complete and is_watched(entry, now):
+            reason = danger_reason(entry, token)
+            if reason:
+                alerts.append((DANGER, key, token, build_message(token, DANGER, reason=reason)))
+                continue
         tier = classify(token)
-        if tier is not None:
-            matches.append((tier, key, token))
-    matches.sort(key=lambda match: match[:2])  # strongest tier first
+        if tier is None:
+            continue
+        matched += 1
+        previous = dig(entry, "tier")
+        if should_alert(tier, previous):
+            alerts.append((tier, key, token, build_message(token, tier, upgraded=previous is not None)))
+    alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
 
     sent, failed = 0, 0
-    for tier, key, token in matches:
-        previous = dig(state, key, "tier")
-        if not should_alert(tier, previous):
-            continue
-        message = build_message(token, tier, upgraded=previous is not None)
+    for tier, key, token, message in alerts:
         if dry_run:
             print(json.dumps(message, indent=2, ensure_ascii=False))
             continue
@@ -375,17 +434,22 @@ def main():
             if code in (401, 403, 404):
                 print("ERROR: Discord refused the webhook. Update the DISCORD_WEBHOOK secret.")
             break  # Discord is unreachable, so leave the rest for the next run
-        state[key] = {
-            "symbol": token["symbol"],
-            "tier": tier,
-            "tier_name": TIERS[tier][0].split(" ", 1)[1],
-            "alerted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        }
+        sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if tier == DANGER:
+            state[key]["danger_at"] = sent_at
+        else:
+            state[key] = {
+                "symbol": token["symbol"],
+                "tier": tier,
+                "tier_name": TIERS[tier][0].split(" ", 1)[1],
+                "liquidity": token["liquidity"],
+                "alerted_at": sent_at,
+            }
         save_state(state)
         sent += 1
         time.sleep(0.5)
 
-    print(f"Checked {len(grouped)} tokens, {len(matches)} matched a tier, {sent} alerts sent, {failed} failed")
+    print(f"Checked {len(grouped)} tokens, {matched} matched a tier, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
 
 
