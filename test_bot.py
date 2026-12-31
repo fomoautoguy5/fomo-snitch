@@ -134,13 +134,13 @@ class Parsing(unittest.TestCase):
         for value, text in ((0.00002046, "$0.00002046"), (1.5, "$1.500"), (64321.123, "$64,321.12"), (None, "n/a"), (0, "n/a")):
             self.assertEqual(bot.price_text(value), text)
 
-    def test_every_alert_has_selling_tips(self):
+    def test_every_alert_has_quick_tips(self):
         for tier in bot.TIERS:
             for price in (0.00002, None):
-                fields = bot.build_message(metrics(price=price), tier)["embeds"][0]["fields"]
-                tips = next(f["value"] for f in fields if f["name"].startswith("Selling tips"))
-                self.assertLess(len(tips), 1024)  # Discord's limit
-                self.assertEqual("2x is $0.00004000, down 25% is $0.00001500" in tips, bool(price) and tier != bot.DANGER)
+                text = bot.build_message(metrics(price=price), tier)["embeds"][0]["description"]
+                self.assertLessEqual(len(text.splitlines()), 3)
+                self.assertTrue(all(len(line) <= 65 for line in text.splitlines()), text)
+                self.assertEqual("$0.00004000" in text and "$0.00001500" in text, bool(price) and tier != bot.DANGER)
 
     def test_message_neutralises_hostile_symbols(self):
         message = bot.build_message(metrics(symbol="@everyone\n**[x](http://bad)**" + "z" * 500), 4)
@@ -312,7 +312,7 @@ class EndToEnd(unittest.TestCase):
         self.run_bot()
         self.assertEqual(len(self.api.posts), 2)
         self.assertIn("DANGER", self.api.posts[1]["content"])
-        reason = self.api.posts[1]["embeds"][0]["fields"][0]["value"]
+        reason = self.api.posts[1]["embeds"][0]["description"]
         self.assertIn("60%", reason)
         self.assertIn("90%", reason)
         self.assertEqual(self.saved()["tier"], 4)
@@ -347,7 +347,7 @@ class EndToEnd(unittest.TestCase):
         self.run_bot()
         self.assertEqual(len(self.api.posts), 1)
         self.assertIn("GRADUATED (HIGH RISK)", self.api.posts[0]["content"])
-        self.assertIn("2.0 hours ago", self.api.posts[0]["embeds"][0]["fields"][0]["value"])
+        self.assertIn("2.0 hours ago", self.api.posts[0]["embeds"][0]["description"])
         self.serve(*coin(-70))
         self.run_bot()
         self.assertIn("DANGER", self.api.posts[1]["content"])

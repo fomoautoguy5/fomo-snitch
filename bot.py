@@ -285,9 +285,7 @@ def should_alert(tier, previous_tier):
 
 
 def graduated_note(t):
-    return (f"Left its launchpad {age_text(t['graduated_hours'])} ago, "
-            f"with {money(t['volume1'])} traded in the last hour.\n"
-            "⚠️ Most new graduates crash within hours. You could lose everything you put in.")
+    return f"🎓 Graduated {age_text(t['graduated_hours'])} ago, {money(t['volume1'])} traded in 1h"
 
 
 def is_watched(entry, now):
@@ -315,11 +313,11 @@ def danger_reason(entry, t):
     """Say what went wrong since the alert, or return None."""
     reasons = []
     if t["h1"] is not None and t["h1"] <= DANGER_H1:
-        reasons.append(f"Price is down {-t['h1']:.0f}% in 1 hour")
+        reasons.append(f"📉 Price -{-t['h1']:.0f}% in 1h")
     before = num(entry.get("liquidity"))
     if before and t["liquidity"] is not None and t["liquidity"] <= before * DANGER_LIQUIDITY:
-        reasons.append(f"Liquidity fell {(1 - t['liquidity'] / before) * 100:.0f}% since the alert "
-                       f"({money(before)} to {money(t['liquidity'])})")
+        reasons.append(f"💧 Liquidity -{(1 - t['liquidity'] / before) * 100:.0f}% "
+                       f"({money(before)} → {money(t['liquidity'])})")
     return "\n".join(reasons) or None
 
 
@@ -370,27 +368,19 @@ def price_text(value):
     return f"${value:,.{decimals}f}"
 
 
-STEADY_TIP = "Momentum may be fading if the 1h change turns negative while sells pass buys."
-SPIKE_TIP = "It has already jumped a lot this hour, and fast spikes often drop back just as fast."
-NEW_COIN_TIP = "New coins can crash in minutes and this alert may be late, so check the live price first."
+STEADY_TIP = "👀 Fading if sells pass buys"
+SPIKE_TIP = "⚠️ Already spiked, can drop fast"
+NEW_COIN_TIP = "⚠️ Can crash in minutes, check live price"
 SELL_TIPS = {1: STEADY_TIP, 2: SPIKE_TIP, 3: NEW_COIN_TIP, 4: STEADY_TIP, 5: SPIKE_TIP, GRADUATED: NEW_COIN_TIP}
 
 
 def sell_tips(t, tier):
-    """General exit pointers. The price markers are plain arithmetic, not predictions."""
+    """Tips short enough to read at a glance. Price markers are arithmetic, not predictions."""
     if tier == DANGER:
-        return ("• If you hold it, check the liquidity first. When it is low, selling can pay far less than the price shown.\n"
-                "• Some falling coins bounce, but many never recover.\n"
-                "• Buying more to lower your average price also raises what you can lose.")
-    lines = [f"• {SELL_TIPS[tier]}",
-             "• Pick your exit prices before buying. A common approach is selling part at 2x to get "
-             "your money back, and setting a price where you cut losses."]
+        return "**⚠️ Low liquidity = you may get less than the price shown**"
     price = t.get("price")
-    if price:
-        lines.append(f"• From this alert's price of {price_text(price)}: 2x is {price_text(price * 2)}, "
-                     f"down 25% is {price_text(price * 0.75)}.")
-    lines.append("• Warning signs: sells passing buys, liquidity dropping, or a 🔴 DANGER alert.")
-    return "\n".join(lines)
+    markers = f"\n**💰 2x: {price_text(price * 2)}**\n**✂️ -25%: {price_text(price * 0.75)}**" if price else ""
+    return f"**{SELL_TIPS[tier]}**{markers}"
 
 
 def count(value):
@@ -414,7 +404,8 @@ def build_message(t, tier, upgraded=False, reason=None):
             "title": heading,
             "url": link,
             "color": color,
-            "fields": ([field("What happened", reason, False)] if reason else []) + [
+            "description": "\n".join(filter(None, [reason, sell_tips(t, tier)])),
+            "fields": [
                 field("Token", symbol),
                 field("Chain", t["chain"]),
                 field("Liquidity", money(t["liquidity"])),
@@ -423,10 +414,10 @@ def build_message(t, tier, upgraded=False, reason=None):
                 field("6h change", percent(t["h6"])),
                 field("1h buys / sells", f"{count(t['buys'])} / {count(t['sells'])}"),
                 field("Age", age_text(t["age_hours"])),
-                field("Selling tips (general info, not advice)", sell_tips(t, tier), False),
                 field("Contract address", f"`{t['address']}`", False),
                 field("Open in fomo", link, False),
             ],
+            "footer": {"text": "General info, not advice"},
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }],
     }
