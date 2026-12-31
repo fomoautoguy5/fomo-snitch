@@ -1,0 +1,58 @@
+name: fomo-snitch
+
+on:
+  schedule:
+    # Every 10 minutes, offset from :00 because GitHub is busiest then.
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_message:
+        description: Also send a test message to Discord
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Runs never overlap, so two runs cannot alert on the same coin.
+concurrency:
+  group: fomo-snitch
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Branch tip, not the triggering commit, so a queued run sees the newest state.
+          ref: ${{ github.ref_name }}
+
+      - name: Send test message
+        if: ${{ inputs.test_message }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 bot.py --test
+
+      - name: Scan and alert
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 bot.py
+
+      - name: Save alerted coins
+        if: ${{ always() }}
+        run: |
+          git add alerted_coins.json
+          if git diff --cached --quiet; then
+            echo "No new alerts to save"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update alerted coins [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
