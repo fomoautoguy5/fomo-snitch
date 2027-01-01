@@ -39,6 +39,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4YwZvUz8P1nKaPdbYqn73zNBpDZYbGqHnEiySa7Apump": {
+    "alerted_at": "2027-01-01T08:12:21+00:00",
+    "liquidity": null,
+    "price": 1.494e-05,
+    "stats": {
+      "age_hours": 0.17622601919704015,
+      "buys": 1029.0,
+      "h1": 538.0,
+      "on_launchpad": true,
+      "sells": 747.0,
+      "volume1": 43270.93
+    },
+    "symbol": "ANTICANCER",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
     "alerted_at": "2027-01-01T08:09:34+00:00",
     "liquidity": null,
