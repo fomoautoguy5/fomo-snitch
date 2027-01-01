@@ -1445,6 +1445,22 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:6HZ3vt7GmC2GisutZCDA6YKoKjZGHF27vqoQgCY9TMnu": {
+    "alerted_at": "2027-01-01T22:07:16+00:00",
+    "liquidity": null,
+    "price": 1.259e-05,
+    "stats": {
+      "age_hours": 0.17158314135339525,
+      "buys": 789.0,
+      "h1": 256.0,
+      "on_launchpad": true,
+      "sells": 590.0,
+      "volume1": 42539.94
+    },
+    "symbol": "5Chan",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:6TFbzPGvBxxD466daYxBusVutVbkR4uZQ9wkiJ5yMmHS": {
     "alerted_at": "2027-01-01T08:47:30+00:00",
     "liquidity": 19849.56,
@@ -2991,6 +3007,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BifQAmaWqigJEXmrGdz43a59QXZNVCvXsmPQxJiXpump": {
+    "alerted_at": "2027-01-01T22:08:19+00:00",
+    "liquidity": 21816.77,
+    "price": 0.0001208,
+    "stats": {
+      "age_hours": 0.14829748604032728,
+      "buys": 145.0,
+      "h1": 91.65,
+      "on_launchpad": false,
+      "sells": 136.0,
+      "volume1": 158960.26
+    },
+    "symbol": "LP",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:Bo34KYjx5D5Xnq3EBaS3YSX7t2RzHGfLUzi6o6kwpump": {
     "alerted_at": "2027-01-01T14:21:19+00:00",
     "danger_at": "2027-01-01T14:38:26+00:00",
@@ -3177,6 +3209,22 @@
     "symbol": "NFT",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:CExYSP82e9D4NnogT15BK4HTUDi6Ut7ArZYAT7Jipump": {
+    "alerted_at": "2027-01-01T22:08:20+00:00",
+    "liquidity": 10128.5,
+    "price": 2.919e-05,
+    "stats": {
+      "age_hours": 0.1319085971514384,
+      "buys": 247.0,
+      "h1": 9.37,
+      "on_launchpad": false,
+      "sells": 220.0,
+      "volume1": 14127.8
+    },
+    "symbol": "5Chan",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:CGEaSbV9JYaRiEAogSNy17wrYXCKthYaJVqaovwTpump": {
     "alerted_at": "2027-01-01T19:25:21+00:00",
