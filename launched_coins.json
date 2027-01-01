@@ -119,6 +119,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:29T8YceV4TNDPA92UjSULafzohdXmTCaQ6vW5hpvpump": {
+    "alerted_at": "2027-01-01T21:26:23+00:00",
+    "liquidity": null,
+    "price": 9.056e-06,
+    "stats": {
+      "age_hours": 0.4442446953720517,
+      "buys": 441.0,
+      "h1": 341.0,
+      "on_launchpad": true,
+      "sells": 302.0,
+      "volume1": 25417.32
+    },
+    "symbol": "LAND",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2VsiGUfuvp4xg3yoQfGUugDqErB9MJfN1Lef93xgpump": {
     "alerted_at": "2027-01-01T15:22:23+00:00",
     "liquidity": null,
