@@ -6,5 +6,21 @@
     "symbol": "CYC\ud83d\udc8e",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:4CrXXoikBTsCu1kiXEcvvNjnNJ8MGtHJ2KTSSgA6pump": {
+    "alerted_at": "2027-01-01T06:24:20+00:00",
+    "liquidity": null,
+    "price": 8.497e-06,
+    "stats": {
+      "age_hours": 0.22957284245226117,
+      "buys": 544.0,
+      "h1": 375.0,
+      "on_launchpad": true,
+      "sells": 353.0,
+      "volume1": 25593.63
+    },
+    "symbol": "Orsu",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
