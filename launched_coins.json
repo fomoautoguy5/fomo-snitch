@@ -263,6 +263,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:FVo8ePXPcDxw9LG9QQrBcbVQqaGrGedEdJVq83VZpump": {
+    "alerted_at": "2027-01-01T09:55:26+00:00",
+    "liquidity": null,
+    "price": 9.981e-06,
+    "stats": {
+      "age_hours": 0.1668654066986508,
+      "buys": 717.0,
+      "h1": 450.0,
+      "on_launchpad": true,
+      "sells": 492.0,
+      "volume1": 34540.33
+    },
+    "symbol": "EtherFolld",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
     "alerted_at": "2027-01-01T07:45:20+00:00",
     "liquidity": null,
