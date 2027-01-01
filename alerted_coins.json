@@ -3251,6 +3251,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:GERTpHnXxTofvzyL89fyoXxyVUaZwPf1zctxN2i7pump": {
+    "alerted_at": "2027-01-01T17:46:21+00:00",
+    "liquidity": 20757.67,
+    "price": 1.488e-05,
+    "stats": {
+      "age_hours": 0.09039803895685408,
+      "buys": 932.0,
+      "h1": 93.69,
+      "on_launchpad": false,
+      "sells": 371.0,
+      "volume1": 80864.59
+    },
+    "symbol": "Razzy",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T17:46:21+00:00"
+  },
   "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
     "alerted_at": "2027-01-01T07:45:20+00:00",
     "danger_at": "2027-01-01T08:36:16+00:00",
