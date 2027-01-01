@@ -4485,6 +4485,22 @@
     "tier": 11,
     "tier_name": "MEGA SPIKE"
   },
+  "solana:Ezg5RYGFCTYryrwd4nmKngLjQcyvGFbgccSVLFUypump": {
+    "alerted_at": "2027-01-01T23:52:06+00:00",
+    "liquidity": 9056.31,
+    "price": 2.369e-05,
+    "stats": {
+      "age_hours": 0.4130568953355153,
+      "buys": 1090.0,
+      "h1": 2.47,
+      "on_launchpad": false,
+      "sells": 893.0,
+      "volume1": 63620.79
+    },
+    "symbol": "FFD",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:F5ewjPSkUEWJ1MZsikzEcsvwjaxrEUtzvUDQ8Mdtpump": {
     "alerted_at": "2027-01-01T16:56:19+00:00",
     "danger_at": "2027-01-01T17:32:34+00:00",
