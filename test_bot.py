@@ -192,7 +192,7 @@ class Parsing(unittest.TestCase):
                 self.assertLessEqual(len(tips), 4)
                 self.assertTrue(all(len(line) <= 60 for line in tips), text)
                 self.assertEqual("Target" in text and "Cut loss" in text, "price" in changes and changes["price"] is not None
-                                 and tier != bot.DANGER)
+                                 and tier not in (bot.DANGER, bot.DONT_BUY))
 
     def test_exit_levels_follow_the_coins_own_move(self):
         # Up 100% in an hour: a full reversal is -50%, so cut at half of that and target twice the risk.
@@ -702,6 +702,20 @@ class EndToEnd(unittest.TestCase):
             self.run_bot()
             return [p["content"].split(":")[0] for p in self.api.posts]
         self.api.burned = 0  # rigged: liquidity can be pulled out
+        self.assertEqual(at(1, 15, 1700), ["⛔ DON'T BUY"])
+        post = self.api.posts[0]
+        self.assertNotIn("@everyone", post["content"])
+        self.assertEqual(post["allowed_mentions"], {"parse": []})
+        text = post["embeds"][0]["description"]
+        self.assertIn("The owner can pull the money out at any time", text)
+        self.assertNotIn("Target", text)
+        self.assertNotIn("buys /", text)
+        self.assertNotIn("PASSED", text)
+        self.assertEqual(len(at(1, 15, 1700)), 1)  # once per coin
+        self.assertEqual(len(at(0.1, -60, -90)), 1)  # and no updates about it
+        self.state.unlink()
+        self.api.posts.clear()
+        self.api.burned = None  # only unsure, so no warning and no alert
         self.assertEqual(at(1, 15, 1700), [])
         self.assertIn("No MEGA SPIKE", self.log)
         self.api.burned = 1000
@@ -720,6 +734,33 @@ class EndToEnd(unittest.TestCase):
         saved = json.loads(self.state.read_text(encoding="utf-8"))[key]
         self.assertEqual({k: saved[k] for k in entry}, entry)
         self.assertEqual(saved["mega_at"], saved["spike_at"])
+
+    def test_dont_buy_when_a_tier_alert_was_blocked(self):
+        coin = lambda dex, liquidity: pair("Fake", liquidity=liquidity, age_hours=1, dexId=dex, priceChange={"m5": 20, "h1": 900},
+                                           volume={"h24": 9e5, "h1": 1e5, "m5": 2e4},
+                                           txns={"h1": {"buys": 200, "sells": 100}, "m5": {"buys": 50, "sells": 20}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Fake"}]
+        self.api.batch = self.api.full = {"solana/Fake": [coin("pumpswap", 25e3), coin("meteoradbc", 0)]}
+        self.run_bot()
+        self.run_bot()
+        self.assertEqual([p["content"].split(":")[0] for p in self.api.posts], ["⛔ DON'T BUY"])
+
+    def test_dont_buy_limits(self):
+        now = time.time()
+        ago = lambda minutes: datetime.fromtimestamp(now - minutes * 60, timezone.utc).isoformat()
+        alert = lambda name, volume, tier=bot.DONT_BUY: (tier, name, metrics(symbol=name, volume1=volume), {})
+        names = lambda alerts, state: [a[1] for a in bot.limit_dont_buy(alerts, state, now)]
+        many = [alert(n, v) for n, v in (("A", 1), ("B", 5), ("C", 3), ("D", 4), ("b", 9))]
+        self.assertEqual(names(many, {}), ["b", "D", "C"])
+        self.assertEqual(names([*many, alert("X", 0, 6)], {"k": {"symbol": "$B", "warned_at": ago(30)}}), ["X", "D", "C"])
+        self.assertEqual(names(many, {"k": {"symbol": "D", "warned_at": ago(23 * 60)}}), ["b", "C", "A"])
+        self.assertEqual(names(many, {str(i): {"symbol": str(i), "warned_at": ago(5)} for i in range(3)}), [])
+        token = metrics(m5=60, h1=400, volume1=50e3)
+        self.assertIsNone(bot.dont_buy("k", token, ([], ["Hidden owner"]), None))
+        self.assertIsNone(bot.dont_buy("k", token, None, None))
+        self.assertIsNone(bot.dont_buy("k", {**token, "volume1": 49_999}, (["Bad"], []), True))
+        self.assertIsNotNone(bot.dont_buy("k", token, (["Bad"], []), True))
+        self.assertIsNotNone(bot.dont_buy("k", token, None, False))
 
     def chain_of_a(self):
         return next(iter(json.loads(self.state.read_text(encoding="utf-8")))).split(":")[0]
@@ -756,13 +797,13 @@ class EndToEnd(unittest.TestCase):
         with mock.patch.dict("os.environ", secrets):
             self.assertEqual({t: where(t, 7 if t in bot.FOLLOW_UPS else None) for t in bot.TIERS}, {
                 1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED",
-                0: "UPDATES", 8: "UPDATES", 9: "UPDATES", 10: "UPDATES", 11: "UPDATES"})
+                0: "UPDATES", 8: "UPDATES", 9: "UPDATES", 10: "UPDATES", 11: "UPDATES", 12: "UPDATES"})
             self.run_bot("--test")
             sent = {hook: post["content"].split("gets:** ")[1] for hook, post in zip(self.api.hooks, self.api.posts, strict=True)}
             self.assertEqual(sent, {
                 "/hook": "🟢 SAFE TREND, 🚀 FULL SIGNAL", "/CLIMBING": "🔭 EARLY SCOUT, ⚡ BREAKOUT, 👀 HEADS UP",
                 "/GRADUATED": "🎓 GRADUATED (HIGH RISK)", "/LAUNCHED": "🆕 JUST LAUNCHED (EXTREME RISK)",
-                "/UPDATES": "🔴 DANGER, 🌋 MEGA SPIKE, 🔥 SPIKING NOW, 📈 UP SINCE ALERT, 💪 GOOD SIGNS"})
+                "/UPDATES": "🔴 DANGER, ⛔ DON'T BUY, 🌋 MEGA SPIKE, 🔥 SPIKING NOW, 📈 UP SINCE ALERT, 💪 GOOD SIGNS"})
         workflow = (Path(bot.__file__).parent / ".github/workflows/schedule.yml").read_text(encoding="utf-8")
         for name in {"DISCORD_WEBHOOK", *secrets}:
             self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 3, name)

@@ -61,8 +61,9 @@ GRADUATED = 6
 PROFIT = 8
 SPIKE = 9
 GOOD_SIGNS = 10
-MEGA_SPIKE = 11  # the only update that can also be about a coin that was never alerted
-FOLLOW_UPS = (DANGER, PROFIT, SPIKE, GOOD_SIGNS, MEGA_SPIKE)
+MEGA_SPIKE = 11  # this and DONT_BUY can also be about a coin that was never alerted
+DONT_BUY = 12    # a huge spike that fails the scam check
+FOLLOW_UPS = (DANGER, PROFIT, SPIKE, GOOD_SIGNS, MEGA_SPIKE, DONT_BUY)
 LAUNCHED = 7  # found by the separate --new scan, never by classify()
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
@@ -76,6 +77,7 @@ TIERS = {
     SPIKE: ("🔥 SPIKING NOW", 0xFF4500),
     GOOD_SIGNS: ("💪 GOOD SIGNS", 0x57F287),
     MEGA_SPIKE: ("🌋 MEGA SPIKE", 0xFF00AA),
+    DONT_BUY: ("⛔ DON'T BUY", 0x000001),  # 0 would mean "no colour" to Discord
     LAUNCHED: ("🆕 JUST LAUNCHED (EXTREME RISK)", 0x95A5A6),
 }
 MEANINGS = {  # top of each alert: (why it fired, what to check)
@@ -91,6 +93,8 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
         "An early nudge, not a strong signal. Watch if it keeps climbing first."),
     5: ("Jumped 25%+ in 1h with more buys than sells.",
         "Big jumps often pull back. Check if it's still rising or already falling."),
+    DONT_BUY: ("This coin is pumping hard, but it failed the scam check.",
+               "The chart may be fake. If you hold it, check right now if you can still sell."),
     MEGA_SPIKE: ("Exploding right now: up 50%+ in 5 minutes or 300%+ in an hour.",
                  "If you hold it, think about taking some profit. Most spikes this big crash hard."),
     SPIKE: ("A coin you were alerted about is shooting up right now.",
@@ -114,9 +118,10 @@ CHANNELS = {  # optional secret for each kind of alert
     PROFIT: "DISCORD_WEBHOOK_UPDATES",
     SPIKE: "DISCORD_WEBHOOK_UPDATES",
     MEGA_SPIKE: "DISCORD_WEBHOOK_UPDATES",
+    DONT_BUY: "DISCORD_WEBHOOK_UPDATES",
     GOOD_SIGNS: "DISCORD_WEBHOOK_UPDATES",
 }
-SEND_ORDER = (DANGER, MEGA_SPIKE, SPIKE, PROFIT, 1, 2, GRADUATED, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
+SEND_ORDER = (DANGER, DONT_BUY, MEGA_SPIKE, SPIKE, PROFIT, 1, 2, GRADUATED, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -130,6 +135,7 @@ NEW_MAX_ALERTS = 2      # per scan, most traded first
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
 SPIKE_EVERY = 60        # minutes between SPIKE alerts for one coin
 SPIKE_WAIT = 10         # minutes after the first alert, which already says the coin is moving
+DONT_BUY_PER_HOUR = 3   # and one per coin name per day, because rigged coins are everywhere
 GOOD_WAIT = 30          # minutes a coin must hold up before GOOD SIGNS; sent once per alert
 MILESTONES = (2, 5, 10)  # times the alert price; each is sent once
 
@@ -428,8 +434,8 @@ def graduated_note(t):
 
 
 def is_watched(entry, now):
-    """True while an alerted coin is recent and has not had its DANGER alert."""
-    if not isinstance(entry, dict) or entry.get("danger_at"):
+    """True while an alerted coin is recent and has not had its DANGER alert. DON'T BUY coins were never suggested."""
+    if not isinstance(entry, dict) or entry.get("danger_at") or entry.get("tier") == DONT_BUY:
         return False
     try:
         alerted = datetime.fromisoformat(entry["alerted_at"]).timestamp()
@@ -542,21 +548,49 @@ def is_spiking(entry, t, now):
 
 def is_mega_spike(entry, t):
     """Up 50%+ in 5 minutes or 300%+ in an hour, and still being bought. Sent once per coin."""
-    if dig(entry, "mega_at") or None in (t["m5"], t["h1"], t["volume5"], t["volume1"], t["liquidity"], t["buys5"], t["sells5"]):
+    if dig(entry, "mega_at") or dig(entry, "warned_at") or None in (t["m5"], t["h1"], t["volume5"], t["volume1"], t["liquidity"], t["buys5"], t["sells5"]):
         return False
     return ((t["m5"] >= 50 or t["h1"] >= 300) and t["m5"] > 0 and t["liquidity"] >= 15_000
             and t["volume1"] >= 25_000 and t["volume5"] >= 5_000
             and t["buys5"] >= 30 and t["sells5"] >= 5 and t["buys5"] >= t["sells5"])
 
 
+def dont_buy(key, t, flags, locked):
+    """Return a DON'T BUY alert when something bad was really found, or None when the check is only unsure."""
+    serious, minor = flags or ([], [])
+    if locked is False and "Liquidity not locked" not in minor:
+        minor = [*minor, "Liquidity not locked"]
+    if not (serious or locked is False) or (t["volume1"] or 0) < 50_000:
+        return None
+    note = f"⛔ Up {t['m5']:.0f}% in 5 minutes and {t['h1']:.0f}% in 1h"
+    message = build_message(t, DONT_BUY, reason=note, warning=scam_line((serious + minor, [])))
+    message["content"] = message["content"].removesuffix(" @everyone")
+    return DONT_BUY, key, t, {**message, "allowed_mentions": {"parse": []}}
+
+
+def limit_dont_buy(alerts, state, now):
+    """Keep only the most traded DON'T BUY alerts, within the hourly and per-name limits."""
+    warned = [e for e in state.values() if minutes_since(e, "warned_at", now) < 24 * 60]
+    names = {name_key(e.get("symbol")) for e in warned}
+    left = DONT_BUY_PER_HOUR - sum(minutes_since(e, "warned_at", now) < 60 for e in warned)
+    kept = [a for a in alerts if a[0] != DONT_BUY]
+    for alert in sorted((a for a in alerts if a[0] == DONT_BUY), key=lambda a: -a[2]["volume1"]):
+        name = name_key(alert[2]["symbol"])
+        if left > 0 and name not in names:
+            names.add(name)
+            left -= 1
+            kept.append(alert)
+    return kept
+
+
 def mega_spike(key, entry, t, scanned_pairs):
-    """Return a MEGA SPIKE alert, or None. Huge rises are often rigged, so the scam check must be clear."""
+    """Return a MEGA SPIKE alert if the scam check is clear, a DON'T BUY alert if it failed, or None."""
     if not is_mega_spike(entry, t):
         return None
     flags, locked, blocked = check_coin(t, MEGA_SPIKE)
     if blocked or flags is None or flags[0]:
         print(f"No MEGA SPIKE for {key}: {blocked or 'scam check not clear'}")
-        return None
+        return dont_buy(key, t, flags, locked)
     note = f"🌋 Up {t['m5']:.0f}% in 5 minutes and {t['h1']:.0f}% in 1h"
     if num(dig(entry, "price")) and t["price"]:
         note += f"\n📊 {since_alert(entry, t)}"
@@ -792,7 +826,7 @@ def flag_rank(flag):
 def crash_warnings(t, tier):
     """Warnings from the coin's own numbers, for coins that could drop fast even if they are not a scam."""
     lines = []
-    if tier not in (DANGER, SPIKE, MEGA_SPIKE):  # those already say it
+    if tier not in (DANGER, SPIKE, MEGA_SPIKE, DONT_BUY):  # those already say it
         if (t.get("m5") or 0) >= 30:
             lines.append(f"🎢 Already up {t['m5']:.0f}% in 5 minutes. It could drop right back")
         elif (t["h1"] or 0) >= 100:
@@ -898,6 +932,8 @@ def slippage_tip(t):
 
 def coin_tips(t, tier):
     """Short tips worked out from this coin's own numbers."""
+    if tier == DONT_BUY:
+        return None  # the trades may be fake, so "buyers winning" would mislead
     lines = [pressure_tip(t)]
     levels = None if tier == DANGER else exit_levels(t)
     if levels:
@@ -1022,6 +1058,8 @@ def deliver(alerts, state, webhook, dry_run, path=None):
         sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if tier == DANGER:
             state[key]["danger_at"] = sent_at
+        elif tier == DONT_BUY and key in state:
+            state[key]["warned_at"] = sent_at
         elif tier == MEGA_SPIKE and key in state:
             state[key]["mega_at"] = state[key]["spike_at"] = sent_at  # so SPIKING NOW does not repeat it
         elif tier == SPIKE:
@@ -1041,6 +1079,8 @@ def deliver(alerts, state, webhook, dry_run, path=None):
                 "stats": {name: token[name] for name in ("age_hours", "volume1", "h1", "buys", "sells", "on_launchpad")},
                 "alerted_at": sent_at,
             }
+            if tier == DONT_BUY:
+                state[key]["warned_at"] = sent_at
             if tier == MEGA_SPIKE:
                 state[key]["mega_at"] = state[key]["spike_at"] = sent_at
         save_state(state, path)
@@ -1195,6 +1235,9 @@ def main():
             flags, locked, blocked = check_coin(token, tier)
             if blocked:
                 print(f"Blocked {key}: {blocked}")
+                update = dont_buy(key, token, flags, locked) if is_mega_spike(entry, token) else None
+                if update:
+                    alerts.append(update)
                 continue
             note = graduated_note(token) if tier == GRADUATED else None
             warning = warnings(token, scanned_pairs, flags, locked)
@@ -1210,6 +1253,7 @@ def main():
             update = mega_spike(key, None, token, scanned_pairs)
             if update:
                 alerts.append(update)
+    alerts = limit_dont_buy(alerts, state, now)
     # Highlighted graduates go before the other graduates.
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), not alert[3]["content"].startswith("# "), alert[1]))
 
