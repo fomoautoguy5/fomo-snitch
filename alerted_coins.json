@@ -2335,6 +2335,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:9iihhrTNWT553g91s5WmQwHxCuPoHVj9hfXLScVwpump": {
+    "alerted_at": "2027-01-01T21:33:17+00:00",
+    "liquidity": 11367.52,
+    "price": 3.644e-05,
+    "stats": {
+      "age_hours": 0.038899812234772575,
+      "buys": 258.0,
+      "h1": 40.7,
+      "on_launchpad": false,
+      "sells": 322.0,
+      "volume1": 15087.41
+    },
+    "symbol": "FART",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
     "alerted_at": "2027-01-01T01:26:02+00:00",
     "danger_at": "2027-01-01T01:43:01+00:00",
@@ -2516,6 +2532,23 @@
     "symbol": "Marty",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:AUMPsvJS19zoFf7TGs3P8FW8JXENPv8Nc2pUXsfauUMi": {
+    "alerted_at": "2027-01-01T21:33:16+00:00",
+    "liquidity": 19071.03,
+    "price": 0.0001351,
+    "stats": {
+      "age_hours": 0.13167759001255036,
+      "buys": 1461.0,
+      "h1": 312.0,
+      "on_launchpad": false,
+      "sells": 1111.0,
+      "volume1": 105281.29
+    },
+    "symbol": "FOMO",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T21:33:16+00:00"
   },
   "solana:AW8h9emmB9mAQtF1nv3wMxKcFXh9gHWyKxkHN7kBUDL5": {
     "alerted_at": "2027-01-01T13:48:30+00:00",
