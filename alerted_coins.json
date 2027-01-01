@@ -318,6 +318,23 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:13AMgiEp8d3DQXi7Wycvfw44P8jgzGwEduziYQs4SEwF": {
+    "alerted_at": "2027-01-01T18:47:26+00:00",
+    "liquidity": 17793.41,
+    "price": 1.106e-05,
+    "stats": {
+      "age_hours": 0.0753753246863683,
+      "buys": 608.0,
+      "h1": 56.68,
+      "on_launchpad": false,
+      "sells": 160.0,
+      "volume1": 53717.14
+    },
+    "symbol": "VIRAL",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T18:47:26+00:00"
+  },
   "solana:14ti4EjdJigtYh6zHZWFkxYHBjyY7uqqaznok26ppump": {
     "alerted_at": "2027-01-01T12:06:43+00:00",
     "liquidity": 187659.7,
@@ -1941,6 +1958,7 @@
   },
   "solana:9wJShPDB98zouHH1w4XbHTaeoXUupQeBrqD4ELKspump": {
     "alerted_at": "2027-01-01T17:59:17+00:00",
+    "danger_at": "2027-01-01T18:47:25+00:00",
     "liquidity": null,
     "price": 1.448e-05,
     "stats": {
