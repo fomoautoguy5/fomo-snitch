@@ -135,6 +135,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9J5uzuAMawcBgeHqeSkkXFEBkY89FfuEv6TBGEwgpump": {
+    "alerted_at": "2027-01-01T09:49:15+00:00",
+    "liquidity": null,
+    "price": 9.291e-06,
+    "stats": {
+      "age_hours": 0.17656586170196534,
+      "buys": 1030.0,
+      "h1": 90.61,
+      "on_launchpad": true,
+      "sells": 902.0,
+      "volume1": 46603.11
+    },
+    "symbol": "Goober",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:9ucJhm3158SbqLLwPzAzP3nDEYCvD68UUNLQMEqxpump": {
     "alerted_at": "2027-01-01T09:25:19+00:00",
     "liquidity": null,
