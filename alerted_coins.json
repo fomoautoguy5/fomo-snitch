@@ -2621,6 +2621,7 @@
   },
   "solana:AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump": {
     "alerted_at": "2027-01-01T11:34:20+00:00",
+    "danger_at": "2027-01-01T21:36:17+00:00",
     "liquidity": 11162.24,
     "mega_at": "2027-01-01T12:25:24+00:00",
     "milestone": 10,
@@ -2635,6 +2636,22 @@
       "volume1": 20629.83
     },
     "symbol": "Opium",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:AgfXc7wo22vpZwVocpLQ51oMscndopp1wj42wLajpump": {
+    "alerted_at": "2027-01-01T21:36:18+00:00",
+    "liquidity": 13675.58,
+    "price": 5.098e-05,
+    "stats": {
+      "age_hours": 0.062348198228412206,
+      "buys": 304.0,
+      "h1": 105.0,
+      "on_launchpad": false,
+      "sells": 236.0,
+      "volume1": 12466.93
+    },
+    "symbol": "MITCH",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
