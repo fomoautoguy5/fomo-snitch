@@ -48,15 +48,14 @@ GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": 
 def trending_lists(now):
     """Five lists per scan, because GeckoTerminal blocks a sixth quick request.
 
-    Solana and BNB are in every scan. Base, Ethereum and Monad take turns sitting one out.
-    The 5 minute list catches Solana coins within minutes of graduating.
+    The 5 minute lists come first because they catch Solana coins within minutes of graduating.
+    Base, Ethereum and Monad take turns, one per minute.
     """
-    turns = ["base", "ethereum", "monad"]
-    turns.pop(int(now // 300) % 3)
-    return [("solana", "1h"), ("solana", "5m"), ("bnb", "1h"), *((chain, "1h") for chain in turns)]
+    turn = ("base", "ethereum", "monad")[int(now // 60) % 3]
+    return [("solana", "5m"), ("solana", "5m&page=2"), ("solana", "1h"), ("bnb", "1h"), (turn, "1h")]
 
 
-# Tiers are checked in number order. Later additions come after the original four.
+# Tiers are checked in number order, except GRADUATED, which comes right after 1 and 2.
 DANGER = 0
 GRADUATED = 6
 PROFIT = 8
@@ -101,7 +100,7 @@ CHANNELS = {  # optional secret for each kind of alert
     DANGER: "DISCORD_WEBHOOK_UPDATES",
     PROFIT: "DISCORD_WEBHOOK_UPDATES",
 }
-SEND_ORDER = (DANGER, PROFIT, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most important first
+SEND_ORDER = (DANGER, PROFIT, 1, 2, GRADUATED, 3, 5, 4, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -365,6 +364,11 @@ def classify(t):
             and between("h1", 25, 120) and t["h6"] is not None and t["h6"] > 0
             and traded and buys >= 1.5 * sells):
         return 2
+    # Checked before tiers 3-5, so a fresh graduate always gets its own alert and channel.
+    if (t.get("graduated_hours") is not None and t["graduated_hours"] <= GRADUATED_HOURS
+            and at_least("liquidity", 10_000) and at_least("volume1", 10_000) and at_least("h1", 5)
+            and traded and buys >= 50 and buys >= 0.9 * sells):
+        return GRADUATED
     if (age is not None and age < 24
             and at_least("liquidity", 40_000) and at_least("h1", 25)
             and traded and buys >= 1.5 * sells):
@@ -375,10 +379,6 @@ def classify(t):
     if (at_least("liquidity", 50_000) and at_least("volume24", 100_000)
             and between("h1", 25, 200) and traded and buys >= 1.15 * sells):
         return 5
-    if (t.get("graduated_hours") is not None and t["graduated_hours"] <= GRADUATED_HOURS
-            and at_least("liquidity", 10_000) and at_least("volume1", 10_000) and at_least("h1", 5)
-            and traded and buys >= 50 and buys >= 0.9 * sells):
-        return GRADUATED
     return None
 
 
@@ -1041,7 +1041,8 @@ def main():
             if tier == GRADUATED and is_clean(flags, locked, warning):
                 message = highlight(message)
             alerts.append((tier, key, token, message))
-    alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
+    # Highlighted graduates go before the other graduates.
+    alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), not alert[3]["content"].startswith("# "), alert[1]))
 
     sent, failed = deliver(alerts, state, webhook, dry_run)
     print(f"Checked {len(grouped)} tokens, {matched} matched a tier, {sent} alerts sent, {failed} failed")

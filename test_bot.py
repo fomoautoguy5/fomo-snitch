@@ -68,7 +68,11 @@ class Tiers(unittest.TestCase):
         self.check(base, 6, [{"h1": 900}, {"graduated_hours": 0.1}, {"age_hours": 90}], [
             {"graduated_hours": 6.1}, {"graduated_hours": None}, {"liquidity": 9_999}, {"volume1": 9_999},
             {"volume1": None}, {"h1": 4.9}, {"buys": 89}, {"buys": 49, "sells": 10}])
-        self.assertEqual(bot.classify({**base, "liquidity": 75e3, "h1": 25, "buys": 200}), 3)
+        # Wins over tiers 3-5, but not over the two strongest.
+        for changes, without in (({"h1": 25, "buys": 200}, 3), ({"h1": 12, "buys": 110, "volume24": 2e5}, 4), ({"h1": 30, "buys": 120, "volume24": 2e5}, 5)):
+            coin = {**base, "liquidity": 75e3, **changes}
+            self.assertEqual((bot.classify(coin), bot.classify({**coin, "graduated_hours": None})), (6, without))
+        self.assertEqual(bot.classify(metrics(h1=25, buys=200, sells=100, age_hours=2, volume1=1e5, graduated_hours=1)), 2)
 
     def test_danger_limits(self):
         entry = {"liquidity": 100e3}
@@ -134,9 +138,9 @@ class Parsing(unittest.TestCase):
         self.assertIsNone(bot.summarize("solana", pairs[:1], now)["age_hours"])
 
     def test_trending_lists_take_turns_within_the_limit(self):
-        scans = [[chain for chain, _ in bot.trending_lists(i * 300)] for i in range(3)]
-        self.assertTrue(all(len(s) == 5 and s[:3] == ["solana", "solana", "bnb"] for s in scans))
-        self.assertEqual([sum(c in s for s in scans) for c in ("base", "ethereum", "monad")], [2, 2, 2])
+        scans = [[chain for chain, _ in bot.trending_lists(i * 60)] for i in range(3)]
+        self.assertTrue(all(len(s) == 5 and s[:4] == ["solana", "solana", "solana", "bnb"] for s in scans))
+        self.assertEqual([sum(c in s for s in scans) for c in ("base", "ethereum", "monad")], [1, 1, 1])
 
     def test_price_text(self):
         for value, text in ((0.00002046, "$0.00002046"), (1.5, "$1.500"), (64321.123, "$64,321.12"), (None, "n/a"), (0, "n/a")):
@@ -569,6 +573,18 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(post["embeds"][0]["color"], 0xFFD700 if clean else bot.TIERS[6][1])
             self.assertEqual(post["embeds"][0]["title"].startswith("🌟"), clean)
         self.assertEqual(len(self.api.posts), 2)
+
+    def test_clean_graduates_are_sent_first(self):
+        coin = lambda name, dex, liquidity: pair(name, h1=50, liquidity=liquidity, age_hours=1, dexId=dex, volume={"h24": 9e5, "h1": 1e5},
+                                                 txns={"h1": {"buys": 200, "sells": 100}})
+        names = ("Aaa", "Bbb", "Ccc")
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": n} for n in names]
+        self.api.batch = self.api.full = {f"solana/{n}": [coin(n, "pumpswap", 50e3)] + ([coin(n, "pumpfun", 0)] if n != "Aaa" else []) for n in names}
+        checks = {"Aaa": ([], []), "Bbb": ([], ["Mutable metadata"]), "Ccc": ([], [])}
+        with mock.patch.object(bot, "scam_check", lambda t: checks[t["address"]]):
+            self.run_bot()
+        order = [p["embeds"][0]["url"].rsplit("/", 1)[-1] for p in self.api.posts]
+        self.assertEqual(order, ["Ccc", "Bbb", "Aaa"])  # clean graduate, other graduate, EARLY SCOUT
 
     def test_sell_simulation_is_combined_with_goplus(self):
         token = metrics(chain="bnb", address=self.A)
