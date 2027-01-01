@@ -279,6 +279,7 @@
   },
   "solana:FLvjhR2FJvj76i1TPtFPHh6yr8zPiB3xUGLgKYDvpump": {
     "alerted_at": "2027-01-01T03:25:18+00:00",
+    "danger_at": "2027-01-01T03:30:18+00:00",
     "liquidity": 12329.13,
     "price": 4.035e-05,
     "symbol": "Primed",
