@@ -3633,6 +3633,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:Fk4TqrPYkcGbdChK5HWFY8X5xEd7UZbz5j6REkadpump": {
+    "alerted_at": "2027-01-01T19:34:10+00:00",
+    "liquidity": 10264.91,
+    "price": 2.946e-05,
+    "stats": {
+      "age_hours": 0.2929434727960163,
+      "buys": 1682.0,
+      "h1": 11.29,
+      "on_launchpad": false,
+      "sells": 1202.0,
+      "volume1": 64538.79
+    },
+    "symbol": "SRO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:FnJoNmHnsxEmwbV3uyevwedrTvEeSo7ntDLYcSnjM3oA": {
     "alerted_at": "2027-01-01T19:14:43+00:00",
     "danger_at": "2027-01-01T19:23:29+00:00",
