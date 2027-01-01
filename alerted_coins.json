@@ -599,6 +599,7 @@
   },
   "solana:8dwQYGt8wErWkgPyHxpEZFj7Rb2RUW56vw25tT8dpump": {
     "alerted_at": "2027-01-01T08:52:40+00:00",
+    "danger_at": "2027-01-01T09:26:25+00:00",
     "liquidity": null,
     "price": 1.051e-05,
     "stats": {
@@ -678,6 +679,22 @@
     "danger_at": "2027-01-01T01:43:01+00:00",
     "liquidity": 95236.94,
     "symbol": "NASA bill",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:9ucJhm3158SbqLLwPzAzP3nDEYCvD68UUNLQMEqxpump": {
+    "alerted_at": "2027-01-01T09:25:19+00:00",
+    "liquidity": null,
+    "price": 4.77e-06,
+    "stats": {
+      "age_hours": 0.16991889523135292,
+      "buys": 980.0,
+      "h1": 109.0,
+      "on_launchpad": true,
+      "sells": 850.0,
+      "volume1": 40764.72
+    },
+    "symbol": "Slammer",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
