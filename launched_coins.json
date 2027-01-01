@@ -246,5 +246,21 @@
     "symbol": "FART",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:zk6u1c1cSEKYTUK91F4UE7bYwvqLtsYrNzBUuMMpump": {
+    "alerted_at": "2027-01-01T09:02:22+00:00",
+    "liquidity": null,
+    "price": 5.329e-06,
+    "stats": {
+      "age_hours": 0.45476089669598474,
+      "buys": 463.0,
+      "h1": 104.0,
+      "on_launchpad": true,
+      "sells": 373.0,
+      "volume1": 25212.58
+    },
+    "symbol": "LAYERAGENT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
