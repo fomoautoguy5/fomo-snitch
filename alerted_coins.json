@@ -2347,6 +2347,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:BHsARKkC9e8R2o18Kk1AXs644mEbQ1BAb7xF5L7hfcrv": {
+    "alerted_at": "2027-01-01T19:06:28+00:00",
+    "liquidity": 11960.68,
+    "price": 3.867e-05,
+    "stats": {
+      "age_hours": 0.10440611547893948,
+      "buys": 337.0,
+      "h1": 60.47,
+      "on_launchpad": false,
+      "sells": 395.0,
+      "volume1": 17340.55
+    },
+    "symbol": "LeanBadge",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:BLqW57QXi1cWCx7M3pP8hTYFZq6mWaL95d6rSTgTjUFz": {
     "alerted_at": "2027-01-01T14:27:24+00:00",
     "danger_at": "2027-01-01T14:30:24+00:00",
