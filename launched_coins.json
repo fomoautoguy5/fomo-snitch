@@ -391,6 +391,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:HQ9BYgEGgpEQuagVRqJ13jS1rMSLPyitFtQBW5AQpump": {
+    "alerted_at": "2027-01-01T10:19:28+00:00",
+    "liquidity": null,
+    "price": 1.458e-05,
+    "stats": {
+      "age_hours": 0.17226990150080787,
+      "buys": 571.0,
+      "h1": 656.0,
+      "on_launchpad": true,
+      "sells": 408.0,
+      "volume1": 27765.32
+    },
+    "symbol": "fablevers\u200be",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:e7t6zV15HLXkz5mYFUPD96wfbPaESDNWBuux3asP1Mt": {
     "alerted_at": "2027-01-01T08:42:22+00:00",
     "liquidity": null,
