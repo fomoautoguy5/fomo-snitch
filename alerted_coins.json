@@ -299,6 +299,7 @@
   },
   "solana:AiCxxV2u9XrBo5GBS1SkvQ44S4ieXTkPbdmjNdZBTjrh": {
     "alerted_at": "2027-01-01T04:26:27+00:00",
+    "danger_at": "2027-01-01T04:56:15+00:00",
     "liquidity": 40742.63,
     "price": 4.011e-05,
     "symbol": "DIABLO",
