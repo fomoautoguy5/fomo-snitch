@@ -1234,6 +1234,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7kvrunBusPb2pVsU5HKXaVV1kmdznvQNM8K4kp3Ppump": {
+    "alerted_at": "2027-01-01T16:07:23+00:00",
+    "liquidity": null,
+    "price": 7.855e-06,
+    "stats": {
+      "age_hours": 0.464294365313318,
+      "buys": 433.0,
+      "h1": 322.0,
+      "on_launchpad": true,
+      "sells": 309.0,
+      "volume1": 25763.73
+    },
+    "symbol": "PERCO",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump": {
     "alerted_at": "2027-01-01T08:15:20+00:00",
     "danger_at": "2027-01-01T08:43:42+00:00",
@@ -3131,6 +3147,7 @@
   },
   "solana:Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
     "alerted_at": "2027-01-01T14:39:25+00:00",
+    "danger_at": "2027-01-01T16:09:18+00:00",
     "liquidity": 11107.44,
     "milestone": 2,
     "price": 3.438e-05,
