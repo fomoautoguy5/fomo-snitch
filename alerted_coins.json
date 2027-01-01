@@ -666,6 +666,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:2zwsfKQvJo3BcdNmGjamuuvrs4h6r5tp9prm6tEEpump": {
+    "alerted_at": "2027-01-01T20:58:27+00:00",
+    "liquidity": null,
+    "price": 2.436e-06,
+    "stats": {
+      "age_hours": 0.18662136733531953,
+      "buys": 652.0,
+      "h1": 6.29,
+      "on_launchpad": true,
+      "sells": 575.0,
+      "volume1": 33851.94
+    },
+    "symbol": "SIMP",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:312Lt4DRPyEtwJZCuKqWTBrcFeCHQvRXMnZ6natZpump": {
     "alerted_at": "2027-01-01T08:37:37+00:00",
     "danger_at": "2027-01-01T18:44:46+00:00",
@@ -703,6 +719,7 @@
   },
   "solana:3FKKtAfaMnzbdkXF2JKUzD8tmtwX9UAbMCisb8Hopump": {
     "alerted_at": "2027-01-01T19:58:28+00:00",
+    "danger_at": "2027-01-01T20:59:23+00:00",
     "liquidity": 9329.02,
     "milestone": 2,
     "price": 2.518e-05,
@@ -2923,6 +2940,24 @@
       "volume1": 39026.44
     },
     "symbol": "Zoe",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:CVUkpv5MBQgopPutZGcujM9TbjV17Ae5teU2x4Aypump": {
+    "alerted_at": "2027-01-01T20:56:22+00:00",
+    "liquidity": 18454.76,
+    "mega_at": "2027-01-01T20:59:24+00:00",
+    "price": 8.843e-05,
+    "spike_at": "2027-01-01T20:59:24+00:00",
+    "stats": {
+      "age_hours": 0.32323451426294114,
+      "buys": 211.0,
+      "h1": 54.33,
+      "on_launchpad": false,
+      "sells": 167.0,
+      "volume1": 76024.54
+    },
+    "symbol": "LP",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
