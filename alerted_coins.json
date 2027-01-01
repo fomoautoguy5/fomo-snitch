@@ -226,5 +226,13 @@
     "symbol": "FREE",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump": {
+    "alerted_at": "2027-01-01T02:52:34+00:00",
+    "liquidity": 15883.56,
+    "price": 5.764e-05,
+    "symbol": "free",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   }
 }
