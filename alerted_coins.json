@@ -599,7 +599,7 @@
   "solana:2a3h56nrvmazsszXV94mooazRw8kkcDpAuxwMFzSpump": {
     "alerted_at": "2027-01-01T21:57:24+00:00",
     "liquidity": null,
-    "milestone": 2,
+    "milestone": 5,
     "price": 7.781e-06,
     "stats": {
       "age_hours": 0.1704435744550493,
@@ -3078,6 +3078,7 @@
     "alerted_at": "2027-01-01T22:08:19+00:00",
     "liquidity": 21816.77,
     "price": 0.0001208,
+    "spike_at": "2027-01-01T22:25:27+00:00",
     "stats": {
       "age_hours": 0.14829748604032728,
       "buys": 145.0,
