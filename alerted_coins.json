@@ -637,6 +637,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:6Zr6j46WAJRsyUnFEHWuj9LT7EaeU31GUfUSJQr5vRYB": {
+    "alerted_at": "2027-01-01T11:51:16+00:00",
+    "liquidity": 16950.08,
+    "price": 1.283e-05,
+    "stats": {
+      "age_hours": 0.0526708541976081,
+      "buys": 300.0,
+      "h1": 115.0,
+      "on_launchpad": false,
+      "sells": 297.0,
+      "volume1": 66516.34
+    },
+    "symbol": "OPIUM",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T11:51:16+00:00"
+  },
   "solana:6cedMABf5SGwKwtSXmeuaZsks6rerNb8gFhCDdqUZ15v": {
     "alerted_at": "2027-01-01T08:34:20+00:00",
     "danger_at": "2027-01-01T08:35:23+00:00",
@@ -1021,7 +1038,7 @@
   "solana:AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump": {
     "alerted_at": "2027-01-01T11:34:20+00:00",
     "liquidity": 11162.24,
-    "milestone": 2,
+    "milestone": 5,
     "price": 3.389e-05,
     "stats": {
       "age_hours": 0.041895589762263825,
@@ -1839,6 +1856,22 @@
       "volume1": 27243.34
     },
     "symbol": "ORB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:Gs6EYXsj9VT3KWPPgg5YvNXjvK2jghcpiGJaFSt9pump": {
+    "alerted_at": "2027-01-01T11:47:16+00:00",
+    "liquidity": null,
+    "price": 4.572e-06,
+    "stats": {
+      "age_hours": 0.1707577430539661,
+      "buys": 724.0,
+      "h1": 110.0,
+      "on_launchpad": true,
+      "sells": 583.0,
+      "volume1": 29916.23
+    },
+    "symbol": "AnonAI",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
