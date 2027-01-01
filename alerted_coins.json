@@ -1023,6 +1023,7 @@
   },
   "solana:5BniviyG3ai6qHNBzofwciVPN7dWFctiTyggXhCFpump": {
     "alerted_at": "2027-01-01T18:16:18+00:00",
+    "danger_at": "2027-01-01T18:35:46+00:00",
     "liquidity": null,
     "price": 8.014e-06,
     "stats": {
@@ -3628,6 +3629,22 @@
     "symbol": "SCAB",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:GqfKcCqbKLZ9mMw5iqLMXT8UkjNQp4oSHixAZv5kpump": {
+    "alerted_at": "2027-01-01T18:35:47+00:00",
+    "liquidity": 20646.57,
+    "price": 6.321e-05,
+    "stats": {
+      "age_hours": 0.5338921024401982,
+      "buys": 1368.0,
+      "h1": 39.98,
+      "on_launchpad": false,
+      "sells": 1263.0,
+      "volume1": 103392.73
+    },
+    "symbol": "PIVOT",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:GrUmTfV2ii3iReHxXbQD32bYgLnvxoam3nL3bBEMpump": {
     "alerted_at": "2027-01-01T10:23:17+00:00",
