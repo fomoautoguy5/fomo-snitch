@@ -263,6 +263,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Cx9JjVBbCxrYLwJsBC7att8GQhwo67BXMWGjbqjwpump": {
+    "alerted_at": "2027-01-01T10:24:18+00:00",
+    "liquidity": null,
+    "price": 4.716e-06,
+    "stats": {
+      "age_hours": 0.1728089952468872,
+      "buys": 846.0,
+      "h1": 29.26,
+      "on_launchpad": true,
+      "sells": 595.0,
+      "volume1": 37895.48
+    },
+    "symbol": "LENNY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EZmxHD3AR48HzHmSSszz3Z6pU4MLe6ke3PWz92Fopump": {
     "alerted_at": "2027-01-01T10:03:06+00:00",
     "liquidity": null,
