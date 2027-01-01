@@ -61,7 +61,8 @@ GRADUATED = 6
 PROFIT = 8
 SPIKE = 9
 GOOD_SIGNS = 10
-FOLLOW_UPS = (DANGER, PROFIT, SPIKE, GOOD_SIGNS)  # about coins that were already alerted
+MEGA_SPIKE = 11  # the only update that can also be about a coin that was never alerted
+FOLLOW_UPS = (DANGER, PROFIT, SPIKE, GOOD_SIGNS, MEGA_SPIKE)
 LAUNCHED = 7  # found by the separate --new scan, never by classify()
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
@@ -74,6 +75,7 @@ TIERS = {
     PROFIT: ("📈 UP SINCE ALERT", 0x1ABC9C),
     SPIKE: ("🔥 SPIKING NOW", 0xFF4500),
     GOOD_SIGNS: ("💪 GOOD SIGNS", 0x57F287),
+    MEGA_SPIKE: ("🌋 MEGA SPIKE", 0xFF00AA),
     LAUNCHED: ("🆕 JUST LAUNCHED (EXTREME RISK)", 0x95A5A6),
 }
 MEANINGS = {  # top of each alert: (why it fired, what to check)
@@ -89,6 +91,8 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
         "An early nudge, not a strong signal. Watch if it keeps climbing first."),
     5: ("Jumped 25%+ in 1h with more buys than sells.",
         "Big jumps often pull back. Check if it's still rising or already falling."),
+    MEGA_SPIKE: ("Exploding right now: up 50%+ in 5 minutes or 300%+ in an hour.",
+                 "If you hold it, think about taking some profit. Most spikes this big crash hard."),
     SPIKE: ("A coin you were alerted about is shooting up right now.",
             "If you hold it, a spike can be a chance to sell. Buying now means chasing."),
     GOOD_SIGNS: ("Still climbing since its alert, with more buyers and no lost liquidity.",
@@ -109,9 +113,10 @@ CHANNELS = {  # optional secret for each kind of alert
     DANGER: "DISCORD_WEBHOOK_UPDATES",
     PROFIT: "DISCORD_WEBHOOK_UPDATES",
     SPIKE: "DISCORD_WEBHOOK_UPDATES",
+    MEGA_SPIKE: "DISCORD_WEBHOOK_UPDATES",
     GOOD_SIGNS: "DISCORD_WEBHOOK_UPDATES",
 }
-SEND_ORDER = (DANGER, SPIKE, PROFIT, 1, 2, GRADUATED, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
+SEND_ORDER = (DANGER, MEGA_SPIKE, SPIKE, PROFIT, 1, 2, GRADUATED, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -535,6 +540,29 @@ def is_spiking(entry, t, now):
             and t["buys5"] >= 30 and t["sells5"] >= 5 and t["buys5"] >= 0.9 * t["sells5"])
 
 
+def is_mega_spike(entry, t):
+    """Up 50%+ in 5 minutes or 300%+ in an hour, and still being bought. Sent once per coin."""
+    if dig(entry, "mega_at") or None in (t["m5"], t["h1"], t["volume5"], t["volume1"], t["liquidity"], t["buys5"], t["sells5"]):
+        return False
+    return ((t["m5"] >= 50 or t["h1"] >= 300) and t["m5"] > 0 and t["liquidity"] >= 15_000
+            and t["volume1"] >= 25_000 and t["volume5"] >= 5_000
+            and t["buys5"] >= 30 and t["sells5"] >= 5 and t["buys5"] >= t["sells5"])
+
+
+def mega_spike(key, entry, t, scanned_pairs):
+    """Return a MEGA SPIKE alert, or None. Huge rises are often rigged, so the scam check must be clear."""
+    if not is_mega_spike(entry, t):
+        return None
+    flags, locked, blocked = check_coin(t, MEGA_SPIKE)
+    if blocked or flags is None or flags[0]:
+        print(f"No MEGA SPIKE for {key}: {blocked or 'scam check not clear'}")
+        return None
+    note = f"🌋 Up {t['m5']:.0f}% in 5 minutes and {t['h1']:.0f}% in 1h"
+    if num(dig(entry, "price")) and t["price"]:
+        note += f"\n📊 {since_alert(entry, t)}"
+    return MEGA_SPIKE, key, t, build_message(t, MEGA_SPIKE, reason=note, warning=warnings(t, scanned_pairs, flags, locked))
+
+
 def has_good_signs(entry, t, now):
     """Held up for a while since its alert: price up, liquidity kept, buyers ahead, and not in a wild spike."""
     price, before = num(entry.get("price")), num(entry.get("liquidity"))
@@ -553,7 +581,10 @@ def since_alert(entry, t):
 
 
 def follow_up(key, entry, t, now, scanned_pairs):
-    """Return a SPIKE or GOOD SIGNS alert for a coin that was already alerted, or None."""
+    """Return an update for a coin that was already alerted, or None."""
+    mega = mega_spike(key, entry, t, scanned_pairs)
+    if mega:
+        return mega
     if is_spiking(entry, t, now):
         note = f"🔥 Up {t['m5']:.0f}% in 5 minutes, {money(t['volume5'])} traded"
         if num(entry.get("price")) and t["price"]:
@@ -936,6 +967,8 @@ def deliver(alerts, state, webhook, dry_run, path=None):
         sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if tier == DANGER:
             state[key]["danger_at"] = sent_at
+        elif tier == MEGA_SPIKE and key in state:
+            state[key]["mega_at"] = state[key]["spike_at"] = sent_at  # so SPIKING NOW does not repeat it
         elif tier == SPIKE:
             state[key]["spike_at"] = sent_at
         elif tier == GOOD_SIGNS:
@@ -953,6 +986,8 @@ def deliver(alerts, state, webhook, dry_run, path=None):
                 "stats": {name: token[name] for name in ("age_hours", "volume1", "h1", "buys", "sells", "on_launchpad")},
                 "alerted_at": sent_at,
             }
+            if tier == MEGA_SPIKE:
+                state[key]["mega_at"] = state[key]["spike_at"] = sent_at
         save_state(state, path)
         sent += 1
         time.sleep(0.5)
@@ -1114,6 +1149,10 @@ def main():
             alerts.append((tier, key, token, message))
         elif key in complete and is_watched(entry, now):
             update = follow_up(key, entry, token, now, scanned_pairs)
+            if update:
+                alerts.append(update)
+        elif key in complete and entry is None:
+            update = mega_spike(key, None, token, scanned_pairs)
             if update:
                 alerts.append(update)
     # Highlighted graduates go before the other graduates.

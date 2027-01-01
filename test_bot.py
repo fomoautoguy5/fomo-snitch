@@ -97,6 +97,15 @@ class Tiers(unittest.TestCase):
                        {"buys5": 44}, {"buys5": 29, "sells5": 20}, {"sells5": 4}):
             self.assertFalse(bot.is_spiking(old, {**base, **change}, now), change)
 
+    def test_mega_spike_limits(self):
+        base = metrics(m5=50, h1=60, volume5=5e3, volume1=25e3, liquidity=15e3, buys5=30, sells5=30)
+        for change in ({}, {"m5": 1, "h1": 300}):
+            self.assertTrue(bot.is_mega_spike(None, {**base, **change}), change)
+        self.assertFalse(bot.is_mega_spike({"mega_at": "x"}, base))
+        for change in ({"m5": 49.9}, {"m5": 1, "h1": 299}, {"m5": -1, "h1": 900}, {"m5": None}, {"h1": None}, {"volume5": 4999},
+                       {"volume1": 24_999}, {"liquidity": 14_999}, {"liquidity": None}, {"buys5": 29, "sells5": 20}, {"sells5": 4}, {"sells5": 31}):
+            self.assertFalse(bot.is_mega_spike(None, {**base, **change}), change)
+
     def test_good_signs_limits(self):
         now = time.time()
         ago = lambda minutes: datetime.fromtimestamp(now - minutes * 60, timezone.utc).isoformat()
@@ -664,6 +673,36 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(at(0.4, 70)[3:], ["🔴 DANGER"])
         self.assertEqual(len(at(1.4, 80, m5=30)), 4)  # no more updates after DANGER
 
+    def test_mega_spike_for_new_and_known_coins(self):
+        def at(price, m5, h1, **changes):
+            self.serve(pair(self.A, age_hours=20, liquidity=30e3, priceUsd=str(price), priceChange={"m5": m5, "h1": h1},
+                            volume={"h24": 9e4, "h1": 6e4, "m5": 9e3},
+                            txns={"h1": {"buys": 100, "sells": 90}, "m5": {"buys": 40, "sells": 20}}, **changes))
+            self.run_bot()
+            return [p["content"].split(":")[0] for p in self.api.posts]
+        self.api.burned = 0  # rigged: liquidity can be pulled out
+        self.assertEqual(at(1, 15, 1700), [])
+        self.assertIn("No MEGA SPIKE", self.log)
+        self.api.burned = 1000
+        self.assertEqual(at(1, 15, 1700), ["🌋 MEGA SPIKE"])
+        self.assertIn("🌋 Up 15% in 5 minutes and 1700% in 1h", self.api.posts[0]["embeds"][0]["description"])
+        self.assertEqual(len(at(1.1, 60, 1700)), 1)  # once per coin
+        self.assertEqual(at(2.1, 60, 1700)[1:], ["📈 UP SINCE ALERT"])  # and it is watched from then on
+        self.assertEqual(at(0.4, 5, -20)[2:], ["🔴 DANGER"])
+        # A coin that was already alerted keeps its first alert's details.
+        key = f"{self.chain_of_a()}:{self.A.lower()}"
+        entry = {"symbol": "TOK", "tier": 4, "price": 1, "liquidity": 30e3,
+                 "alerted_at": datetime.now(timezone.utc).isoformat()}
+        self.state.write_text(json.dumps({key: entry}), encoding="utf-8")
+        self.assertEqual(at(1.5, 60, 100)[3:], ["🌋 MEGA SPIKE"])
+        self.assertIn("+50% since the alert", self.api.posts[-1]["embeds"][0]["description"])
+        saved = json.loads(self.state.read_text(encoding="utf-8"))[key]
+        self.assertEqual({k: saved[k] for k in entry}, entry)
+        self.assertEqual(saved["mega_at"], saved["spike_at"])
+
+    def chain_of_a(self):
+        return next(iter(json.loads(self.state.read_text(encoding="utf-8")))).split(":")[0]
+
     def test_good_signs_needs_a_clear_scam_check(self):
         entry = {"alerted_at": "2026-01-01T00:00:00+00:00", "price": 1, "liquidity": 3e5}
         token = bot.summarize("bnb", [pair(self.A, priceUsd="1.5", volume={"h1": 5e4, "m5": 1},
@@ -696,13 +735,13 @@ class EndToEnd(unittest.TestCase):
         with mock.patch.dict("os.environ", secrets):
             self.assertEqual({t: where(t, 7 if t in bot.FOLLOW_UPS else None) for t in bot.TIERS}, {
                 1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED",
-                0: "UPDATES", 8: "UPDATES", 9: "UPDATES", 10: "UPDATES"})
+                0: "UPDATES", 8: "UPDATES", 9: "UPDATES", 10: "UPDATES", 11: "UPDATES"})
             self.run_bot("--test")
             sent = {hook: post["content"].split("gets:** ")[1] for hook, post in zip(self.api.hooks, self.api.posts, strict=True)}
             self.assertEqual(sent, {
                 "/hook": "🟢 SAFE TREND, 🚀 FULL SIGNAL", "/CLIMBING": "🔭 EARLY SCOUT, ⚡ BREAKOUT, 👀 HEADS UP",
                 "/GRADUATED": "🎓 GRADUATED (HIGH RISK)", "/LAUNCHED": "🆕 JUST LAUNCHED (EXTREME RISK)",
-                "/UPDATES": "🔴 DANGER, 🔥 SPIKING NOW, 📈 UP SINCE ALERT, 💪 GOOD SIGNS"})
+                "/UPDATES": "🔴 DANGER, 🌋 MEGA SPIKE, 🔥 SPIKING NOW, 📈 UP SINCE ALERT, 💪 GOOD SIGNS"})
         workflow = (Path(bot.__file__).parent / ".github/workflows/schedule.yml").read_text(encoding="utf-8")
         for name in {"DISCORD_WEBHOOK", *secrets}:
             self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 3, name)
