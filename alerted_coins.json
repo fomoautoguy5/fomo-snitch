@@ -804,6 +804,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7faZHtqsLvbAzMZaHM6Yi4qXrKQEAU5eMjBt4Ftrpump": {
+    "alerted_at": "2027-01-01T12:56:17+00:00",
+    "liquidity": 10928.57,
+    "price": 3.305e-05,
+    "stats": {
+      "age_hours": 0.15908240086502498,
+      "buys": 347.0,
+      "h1": 31.36,
+      "on_launchpad": false,
+      "sells": 354.0,
+      "volume1": 12747.6
+    },
+    "symbol": "SRF",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump": {
     "alerted_at": "2027-01-01T08:15:20+00:00",
     "danger_at": "2027-01-01T08:43:42+00:00",
