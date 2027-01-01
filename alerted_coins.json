@@ -1410,6 +1410,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:5QJseXYqGsUQ15if9LSTsWsgtJKujXUuo16qZmJspump": {
+    "alerted_at": "2027-01-01T22:22:17+00:00",
+    "liquidity": 10808.77,
+    "price": 3.266e-05,
+    "stats": {
+      "age_hours": 0.42105460517936283,
+      "buys": 348.0,
+      "h1": 32.14,
+      "on_launchpad": false,
+      "sells": 282.0,
+      "volume1": 20312.82
+    },
+    "symbol": "FABRICE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
     "alerted_at": "2027-01-01T08:09:34+00:00",
     "danger_at": "2027-01-01T08:17:19+00:00",
