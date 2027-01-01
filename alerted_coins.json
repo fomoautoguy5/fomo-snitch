@@ -3165,6 +3165,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DXgDsjkbn7Ljg8Gi4bEJFWYtXPAuJRPoJWBjXjrRpump": {
+    "alerted_at": "2027-01-01T20:18:22+00:00",
+    "liquidity": 11466.68,
+    "price": 3.66e-05,
+    "stats": {
+      "age_hours": 0.0887461898724238,
+      "buys": 492.0,
+      "h1": 43.29,
+      "on_launchpad": false,
+      "sells": 143.0,
+      "volume1": 11730.36
+    },
+    "symbol": "NEMOTRON",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:DaCytW7UD5BqHYVcjCd2KtpEkRSkaNUWSj2UM1L8pump": {
     "alerted_at": "2027-01-01T16:05:24+00:00",
     "danger_at": "2027-01-01T16:16:00+00:00",
