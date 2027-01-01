@@ -471,6 +471,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:B5oKtKyxY2b8sLRrA7MSrQSKtok5vnRPaNNGNcgpump": {
+    "alerted_at": "2027-01-01T13:25:26+00:00",
+    "liquidity": null,
+    "price": 1.047e-05,
+    "stats": {
+      "age_hours": 0.18514618568950228,
+      "buys": 637.0,
+      "h1": 406.0,
+      "on_launchpad": true,
+      "sells": 384.0,
+      "volume1": 26299.18
+    },
+    "symbol": "PRIMETIME",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:BAecuAro3uLVjZ6s8CtS2KLD8fiiP1aL8NQVmS5mpump": {
     "alerted_at": "2027-01-01T10:56:18+00:00",
     "liquidity": null,
