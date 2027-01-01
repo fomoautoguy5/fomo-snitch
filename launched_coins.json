@@ -1671,6 +1671,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:RgBBbGMVjiR7brsb4SQm9KsMtomLKtPCtsNbwpXpump": {
+    "alerted_at": "2027-01-01T20:48:22+00:00",
+    "liquidity": null,
+    "price": 2.66e-06,
+    "stats": {
+      "age_hours": 0.1810462291373147,
+      "buys": 1306.0,
+      "h1": 16.05,
+      "on_launchpad": true,
+      "sells": 917.0,
+      "volume1": 51327.12
+    },
+    "symbol": "TROJAN",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:SyEhFEDoVs2LoeVJM8R5hcNKxkXfhbFaf11H6dbpump": {
     "alerted_at": "2027-01-01T16:51:28+00:00",
     "liquidity": null,
