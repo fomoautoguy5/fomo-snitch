@@ -5665,6 +5665,22 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:uoGmpEGmFyZHB28MmSRnEbtnr2peM45fV9UCmwhpump": {
+    "alerted_at": "2027-01-01T23:38:25+00:00",
+    "liquidity": 11349.73,
+    "price": 3.707e-05,
+    "stats": {
+      "age_hours": 0.061896388861868115,
+      "buys": 211.0,
+      "h1": 57.74,
+      "on_launchpad": false,
+      "sells": 230.0,
+      "volume1": 9912.82
+    },
+    "symbol": "Peace",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:vJ8TkLmKH38iJDTRZJ47VwBvMsRN212N2Kf9shYpump": {
     "alerted_at": "2027-01-01T09:50:20+00:00",
     "danger_at": "2027-01-01T10:21:22+00:00",
