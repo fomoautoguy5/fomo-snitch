@@ -1707,9 +1707,10 @@
   "solana:89C238aQTvJs22v9yqUkKYQi9iPb2PwFBp282Z8gtFYd": {
     "alerted_at": "2027-01-01T19:45:40+00:00",
     "liquidity": 10639.58,
+    "mega_at": "2027-01-01T20:41:15+00:00",
     "milestone": 2,
     "price": 3.177e-05,
-    "spike_at": "2027-01-01T20:13:33+00:00",
+    "spike_at": "2027-01-01T20:41:15+00:00",
     "stats": {
       "age_hours": 0.1546876660320494,
       "buys": 1094.0,
