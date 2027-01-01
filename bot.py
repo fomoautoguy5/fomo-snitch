@@ -50,6 +50,15 @@ TIERS = {
     5: ("⚡ BREAKOUT", 0x9B59B6),
     GRADUATED: ("🎓 GRADUATED (HIGH RISK)", 0xE67E22),
 }
+MEANINGS = {  # one plain line at the top of each alert
+    DANGER: "A coin you were alerted about is crashing",
+    1: "Big, older coin climbing steadily. Can still drop",
+    2: "Big money and buyers pushing it up fast",
+    3: "Under 1 day old and pumping early. Risky",
+    4: "Starting to climb. Worth a look, not a strong signal",
+    5: "Sudden big jump with more buyers. Could reverse",
+    GRADUATED: "Just left its launchpad. Many of these crash",
+}
 SEND_ORDER = (DANGER, 1, 2, 3, 5, 4, GRADUATED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
@@ -465,7 +474,7 @@ def build_message(t, tier, upgraded=False, reason=None):
             "title": heading,
             "url": link,
             "color": color,
-            "description": "\n".join(filter(None, [reason, coin_tips(t, tier)])),
+            "description": "\n".join(filter(None, [f"ℹ️ {MEANINGS[tier]}", reason, coin_tips(t, tier)])),
             "fields": [
                 field("Token", symbol),
                 field("Chain", t["chain"]),

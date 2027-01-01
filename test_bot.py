@@ -139,7 +139,8 @@ class Parsing(unittest.TestCase):
         for tier in bot.TIERS:
             for changes in ({"price": 0.00002}, {}, empty):
                 text = bot.build_message(metrics(**changes), tier)["embeds"][0]["description"]
-                self.assertLessEqual(len(text.splitlines()), 4)
+                self.assertEqual(text.splitlines()[0], f"ℹ️ {bot.MEANINGS[tier]}")
+                self.assertLessEqual(len(text.splitlines()), 5)
                 self.assertTrue(all(len(line) <= 60 for line in text.splitlines()), text)
                 self.assertEqual("Target" in text and "Cut loss" in text, "price" in changes and changes["price"] is not None
                                  and tier != bot.DANGER)
