@@ -719,6 +719,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:2qjki9hTxXosynpcK1PFqWuvThx2Jvtww7pcd5khpump": {
+    "alerted_at": "2027-01-01T21:52:43+00:00",
+    "liquidity": 10634.27,
+    "price": 3.126e-05,
+    "stats": {
+      "age_hours": 0.17137601488166385,
+      "buys": 803.0,
+      "h1": 24.76,
+      "on_launchpad": false,
+      "sells": 778.0,
+      "volume1": 42535.78
+    },
+    "symbol": "MAAM",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:2zwsfKQvJo3BcdNmGjamuuvrs4h6r5tp9prm6tEEpump": {
     "alerted_at": "2027-01-01T20:58:27+00:00",
     "danger_at": "2027-01-01T21:48:29+00:00",
@@ -2941,6 +2957,7 @@
   },
   "solana:BoXy6RYTMj7zhStCMFDECJqpV3oqbH3wzACCo7Uzpump": {
     "alerted_at": "2027-01-01T21:19:19+00:00",
+    "danger_at": "2027-01-01T21:52:42+00:00",
     "liquidity": 21436.74,
     "price": 0.000118,
     "spike_at": "2027-01-01T21:29:23+00:00",
