@@ -233,6 +233,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "ethereum:0xb30fe1cf884b48a22a50d22a9282004f2c5e9406": {
+    "alerted_at": "2027-01-01T11:31:23+00:00",
+    "liquidity": 73913.79,
+    "price": 0.00309,
+    "stats": {
+      "age_hours": 4270.355357331899,
+      "buys": 28.0,
+      "h1": 14.77,
+      "on_launchpad": false,
+      "sells": 15.0,
+      "volume1": 3207.58
+    },
+    "symbol": "GROVE",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "ethereum:0xbe0ed4138121ecfc5c0e56b40517da27e6c5226b": {
     "alerted_at": "2027-01-01T11:19:16+00:00",
     "liquidity": 246048.32,
@@ -505,6 +521,22 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:512LkhRZDrMhNiuDSgV2txuqb9FRGj2iY5NosiNnpump": {
+    "alerted_at": "2027-01-01T11:25:22+00:00",
+    "liquidity": null,
+    "price": 2.064e-06,
+    "stats": {
+      "age_hours": 0.8788949100838768,
+      "buys": 626.0,
+      "h1": 1.0,
+      "on_launchpad": true,
+      "sells": 532.0,
+      "volume1": 28214.39
+    },
+    "symbol": "Parasite",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
     "alerted_at": "2027-01-01T01:55:15+00:00",
     "liquidity": 63209.13,
@@ -593,6 +625,22 @@
     "symbol": "2027",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:7NgdKANt4HV5TKFfmyx3d2aZ45MjsWAB4xwBmmFnpump": {
+    "alerted_at": "2027-01-01T11:28:34+00:00",
+    "liquidity": null,
+    "price": 3.237e-06,
+    "stats": {
+      "age_hours": 0.6064793414539761,
+      "buys": 584.0,
+      "h1": 48.89,
+      "on_launchpad": true,
+      "sells": 456.0,
+      "volume1": 26349.47
+    },
+    "symbol": "meshcat",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:7QZAHBw8BTmQ9GZSdcWL3Zf6cnUWeqjSspmSPrrWbonk": {
     "alerted_at": "2027-01-01T01:57:13+00:00",
