@@ -1724,6 +1724,7 @@
   },
   "solana:89C238aQTvJs22v9yqUkKYQi9iPb2PwFBp282Z8gtFYd": {
     "alerted_at": "2027-01-01T19:45:40+00:00",
+    "danger_at": "2027-01-01T21:17:28+00:00",
     "liquidity": 10639.58,
     "mega_at": "2027-01-01T20:41:15+00:00",
     "milestone": 2,
