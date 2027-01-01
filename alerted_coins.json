@@ -69,6 +69,13 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:9BRD2sCkCXzuDgwiPmvncjkX41ujRp4PK1Yms6c3pump": {
+    "alerted_at": "2027-01-01T01:37:12+00:00",
+    "liquidity": null,
+    "symbol": "DNA",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
     "alerted_at": "2027-01-01T01:26:02+00:00",
     "liquidity": 95236.94,
