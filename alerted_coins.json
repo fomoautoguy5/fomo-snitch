@@ -1518,6 +1518,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:AecaPAmB9r6hRaLV44sVCjLo5vdzpXC5vuJXs2Fhpump": {
+    "alerted_at": "2027-01-01T14:52:19+00:00",
+    "liquidity": 9197.99,
+    "price": 2.421e-05,
+    "stats": {
+      "age_hours": 0.15914507726828256,
+      "buys": 275.0,
+      "h1": 1.5,
+      "on_launchpad": false,
+      "sells": 221.0,
+      "volume1": 11256.0
+    },
+    "symbol": "SRP",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump": {
     "alerted_at": "2027-01-01T11:34:20+00:00",
     "liquidity": 11162.24,
