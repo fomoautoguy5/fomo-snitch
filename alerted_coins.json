@@ -247,6 +247,7 @@
   },
   "solana:8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump": {
     "alerted_at": "2027-01-01T03:50:35+00:00",
+    "danger_at": "2027-01-01T05:50:16+00:00",
     "liquidity": 14835.79,
     "milestone": 2,
     "price": 5.546e-05,
