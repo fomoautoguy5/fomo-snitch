@@ -529,6 +529,7 @@
   },
   "solana:2V4HFhsR29XhAKT4xfPutv7VwKLn6ZZemJ4ShN9Gpump": {
     "alerted_at": "2027-01-01T21:40:24+00:00",
+    "danger_at": "2027-01-01T21:44:21+00:00",
     "liquidity": 11222.6,
     "price": 3.313e-05,
     "stats": {
@@ -992,6 +993,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T06:39:11+00:00"
+  },
+  "solana:4Udgv7UC1MUfD15EwLHhvaCmGomVbM9EuaqbdWbTpump": {
+    "alerted_at": "2027-01-01T21:43:18+00:00",
+    "liquidity": null,
+    "price": 7.666e-06,
+    "stats": {
+      "age_hours": 0.1704900837606854,
+      "buys": 720.0,
+      "h1": 338.0,
+      "on_launchpad": true,
+      "sells": 501.0,
+      "volume1": 34147.5
+    },
+    "symbol": "rato",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:4XwwAtu2MZ3Bwr5BixVqKpWq7pCeYiYysX9MXtGEpump": {
     "alerted_at": "2027-01-01T21:28:24+00:00",
