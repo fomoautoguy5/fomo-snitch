@@ -7,6 +7,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0xf8a40ef58141b7954e96f24c59db3aa3d9447777": {
+    "alerted_at": "2027-01-01T08:13:14+00:00",
+    "liquidity": 304788.67,
+    "price": 0.01155,
+    "stats": {
+      "age_hours": 0.17044173114829594,
+      "buys": 669.0,
+      "h1": 10.21,
+      "on_launchpad": false,
+      "sells": 87.0,
+      "volume1": 291391.76
+    },
+    "symbol": "GMC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4CrXXoikBTsCu1kiXEcvvNjnNJ8MGtHJ2KTSSgA6pump": {
     "alerted_at": "2027-01-01T06:24:20+00:00",
     "liquidity": null,
