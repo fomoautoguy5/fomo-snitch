@@ -313,6 +313,7 @@
   "solana:7vot5ePUwwmYK3oQme84nmAPB1S7ggcMkbC2gF2fpump": {
     "alerted_at": "2027-01-01T06:50:21+00:00",
     "liquidity": 11639.35,
+    "milestone": 2,
     "price": 3.477e-05,
     "spike_at": "2027-01-01T07:00:27+00:00",
     "stats": {
