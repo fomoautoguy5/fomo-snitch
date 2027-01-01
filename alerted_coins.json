@@ -309,6 +309,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7vot5ePUwwmYK3oQme84nmAPB1S7ggcMkbC2gF2fpump": {
+    "alerted_at": "2027-01-01T06:50:21+00:00",
+    "liquidity": 11639.35,
+    "price": 3.477e-05,
+    "stats": {
+      "age_hours": 0.16942728850576613,
+      "buys": 1171.0,
+      "h1": 45.96,
+      "on_launchpad": false,
+      "sells": 1282.0,
+      "volume1": 50128.25
+    },
+    "symbol": "Dex",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
     "alerted_at": "2027-01-01T00:35:25+00:00",
     "liquidity": 67457.25,
@@ -683,6 +699,7 @@
   },
   "solana:GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump": {
     "alerted_at": "2027-01-01T04:34:15+00:00",
+    "good_at": "2027-01-01T06:50:22+00:00",
     "liquidity": 10674.14,
     "milestone": 5,
     "price": 3.206e-05,
