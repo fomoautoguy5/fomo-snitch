@@ -263,6 +263,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:EZmxHD3AR48HzHmSSszz3Z6pU4MLe6ke3PWz92Fopump": {
+    "alerted_at": "2027-01-01T10:03:06+00:00",
+    "liquidity": null,
+    "price": 5.537e-06,
+    "stats": {
+      "age_hours": 0.20883263104491764,
+      "buys": 1009.0,
+      "h1": 217.0,
+      "on_launchpad": true,
+      "sells": 826.0,
+      "volume1": 47707.77
+    },
+    "symbol": "RSA",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:FVo8ePXPcDxw9LG9QQrBcbVQqaGrGedEdJVq83VZpump": {
     "alerted_at": "2027-01-01T09:55:26+00:00",
     "liquidity": null,
