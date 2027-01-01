@@ -103,6 +103,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:8dwQYGt8wErWkgPyHxpEZFj7Rb2RUW56vw25tT8dpump": {
+    "alerted_at": "2027-01-01T08:52:40+00:00",
+    "liquidity": null,
+    "price": 1.051e-05,
+    "stats": {
+      "age_hours": 0.17790854156017302,
+      "buys": 836.0,
+      "h1": 311.0,
+      "on_launchpad": true,
+      "sells": 619.0,
+      "volume1": 39697.12
+    },
+    "symbol": "ginger",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A8QBjY2yVws9YmHJGwwqH1y8hkGWzRvu5qtkEkuwJEyt": {
     "alerted_at": "2027-01-01T07:08:16+00:00",
     "liquidity": null,
