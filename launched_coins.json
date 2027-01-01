@@ -151,6 +151,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:2ddTMnKoCsHp4VyFSFpEyzcMmBUYht5xY6ydQQSmrqC8": {
+    "alerted_at": "2027-01-01T20:24:21+00:00",
+    "liquidity": null,
+    "price": 1.069e-05,
+    "stats": {
+      "age_hours": 0.35780573540263705,
+      "buys": 619.0,
+      "h1": 453.0,
+      "on_launchpad": true,
+      "sells": 436.0,
+      "volume1": 28754.84
+    },
+    "symbol": "LORD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2jTDMCcfiwTr1Z6oBwMCqWVn3nzhAZeo4BEyDqXcpump": {
     "alerted_at": "2027-01-01T11:36:27+00:00",
     "liquidity": null,
