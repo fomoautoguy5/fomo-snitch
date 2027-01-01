@@ -2398,6 +2398,7 @@
   },
   "solana:BHsARKkC9e8R2o18Kk1AXs644mEbQ1BAb7xF5L7hfcrv": {
     "alerted_at": "2027-01-01T19:06:28+00:00",
+    "danger_at": "2027-01-01T19:19:25+00:00",
     "liquidity": 11960.68,
     "price": 3.867e-05,
     "stats": {
