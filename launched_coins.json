@@ -1095,6 +1095,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Bx1FN98Fw574pvCcgtcFio2i7wY6xpYVXhnswcTcpump": {
+    "alerted_at": "2027-01-01T23:21:24+00:00",
+    "liquidity": null,
+    "price": 4.464e-06,
+    "stats": {
+      "age_hours": 0.36698678963714176,
+      "buys": 918.0,
+      "h1": 99.87,
+      "on_launchpad": true,
+      "sells": 780.0,
+      "volume1": 58114.31
+    },
+    "symbol": "Afterglow",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:BymKAjyN7sz9DkwobUkvDgEciepTZJ665Rw2V6q3pump": {
     "alerted_at": "2027-01-01T17:23:41+00:00",
     "liquidity": null,
