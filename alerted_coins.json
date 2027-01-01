@@ -2301,7 +2301,9 @@
   "solana:DaCytW7UD5BqHYVcjCd2KtpEkRSkaNUWSj2UM1L8pump": {
     "alerted_at": "2027-01-01T16:05:24+00:00",
     "liquidity": 19637.95,
+    "mega_at": "2027-01-01T16:07:21+00:00",
     "price": 5.906e-05,
+    "spike_at": "2027-01-01T16:07:21+00:00",
     "stats": {
       "age_hours": 13.308550375435088,
       "buys": 266.0,
