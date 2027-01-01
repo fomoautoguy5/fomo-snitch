@@ -685,6 +685,7 @@
   },
   "solana:4ZzxVoNQDVwLAGBiQ74HDS6bWtJAdfQXwAJ2Lqkrpump": {
     "alerted_at": "2027-01-01T13:40:23+00:00",
+    "danger_at": "2027-01-01T13:58:20+00:00",
     "liquidity": 11823.0,
     "mega_at": "2027-01-01T13:43:36+00:00",
     "price": 3.771e-05,
@@ -1026,6 +1027,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T12:43:25+00:00"
+  },
+  "solana:8GDWMkMYqy1Hi65thMap7yd65UZP2sMUJKv5mNivpump": {
+    "alerted_at": "2027-01-01T13:55:26+00:00",
+    "liquidity": null,
+    "price": 1.301e-05,
+    "stats": {
+      "age_hours": 0.1818915961186091,
+      "buys": 1279.0,
+      "h1": 378.0,
+      "on_launchpad": true,
+      "sells": 1010.0,
+      "volume1": 67987.86
+    },
+    "symbol": "HNY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:8LFGWRzXgEMW5rFiiZTMr52Byk5S3qUchH5Q2dr4pump": {
     "alerted_at": "2027-01-01T12:48:27+00:00",
@@ -1697,6 +1714,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T12:52:18+00:00"
+  },
+  "solana:CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2": {
+    "alerted_at": "2027-01-01T13:58:21+00:00",
+    "liquidity": 10005.08,
+    "price": 2.854e-05,
+    "stats": {
+      "age_hours": 14.343613450659646,
+      "buys": 433.0,
+      "h1": 14.11,
+      "on_launchpad": false,
+      "sells": 341.0,
+      "volume1": 12387.61
+    },
+    "symbol": "SRF",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:Cx9JjVBbCxrYLwJsBC7att8GQhwo67BXMWGjbqjwpump": {
     "alerted_at": "2027-01-01T10:24:18+00:00",
@@ -2501,6 +2534,22 @@
     "symbol": "MOONCOIN",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
+    "alerted_at": "2027-01-01T13:56:20+00:00",
+    "liquidity": null,
+    "price": 5.615e-06,
+    "stats": {
+      "age_hours": 0.44358535819583467,
+      "buys": 475.0,
+      "h1": 224.0,
+      "on_launchpad": true,
+      "sells": 426.0,
+      "volume1": 25376.85
+    },
+    "symbol": "CHARMER",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:HgpbUa8VN7zakrznKGPLjy7BGukGnv5udFNhhxFrY56M": {
     "alerted_at": "2027-01-01T03:52:38+00:00",
