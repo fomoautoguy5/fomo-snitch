@@ -1239,6 +1239,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Wut1LRwK7awNKWaz3hx9FU5RjxigEG9RPbsne4spump": {
+    "alerted_at": "2027-01-01T15:39:22+00:00",
+    "liquidity": null,
+    "price": 9.204e-06,
+    "stats": {
+      "age_hours": 0.24580864588419596,
+      "buys": 627.0,
+      "h1": 347.0,
+      "on_launchpad": true,
+      "sells": 432.0,
+      "volume1": 26520.25
+    },
+    "symbol": "MITOSIS",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:e7t6zV15HLXkz5mYFUPD96wfbPaESDNWBuux3asP1Mt": {
     "alerted_at": "2027-01-01T08:42:22+00:00",
     "liquidity": null,
