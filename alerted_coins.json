@@ -197,6 +197,7 @@
   },
   "solana:GUZoujddApQBhd5pUHcap5E5F8Kij6fNa5mpUBsausdi": {
     "alerted_at": "2027-01-01T02:02:24+00:00",
+    "danger_at": "2027-01-01T02:08:00+00:00",
     "liquidity": 12164.88,
     "symbol": "faucet",
     "tier": 7,
