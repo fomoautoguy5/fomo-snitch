@@ -84,6 +84,32 @@ class Tiers(unittest.TestCase):
         self.assertIn("100%", bot.danger_reason(entry, metrics(liquidity=0)))
         self.assertIsNone(bot.danger_reason({}, metrics(h1=None, liquidity=None)))
 
+    def test_spike_limits(self):
+        now = time.time()
+        ago = lambda minutes: datetime.fromtimestamp(now - minutes * 60, timezone.utc).isoformat()
+        base = metrics(m5=20, volume5=5e3, liquidity=10e3, buys5=45, sells5=50)
+        old = {"alerted_at": ago(11)}
+        self.assertTrue(bot.is_spiking(old, base, now))
+        self.assertTrue(bot.is_spiking({**old, "spike_at": ago(61)}, base, now))
+        self.assertFalse(bot.is_spiking({**old, "spike_at": ago(59)}, base, now))
+        self.assertFalse(bot.is_spiking({"alerted_at": ago(9)}, base, now))
+        for change in ({"m5": 19.9}, {"m5": None}, {"volume5": 4999}, {"volume5": None}, {"liquidity": 9999}, {"liquidity": None},
+                       {"buys5": 44}, {"buys5": 29, "sells5": 20}, {"sells5": 4}):
+            self.assertFalse(bot.is_spiking(old, {**base, **change}, now), change)
+
+    def test_good_signs_limits(self):
+        now = time.time()
+        ago = lambda minutes: datetime.fromtimestamp(now - minutes * 60, timezone.utc).isoformat()
+        base = metrics(price=1.1, liquidity=30e3, volume1=10e3, h1=5, buys=105, sells=100, buys5=3, sells5=3)
+        old = {"alerted_at": ago(31), "price": 1, "liquidity": 30e3}
+        self.assertTrue(bot.has_good_signs(old, base, now))
+        for entry in ({**old, "alerted_at": ago(29)}, {**old, "good_at": ago(500)}, {**old, "price": None}, {**old, "liquidity": None}):
+            self.assertFalse(bot.has_good_signs(entry, base, now), entry)
+        for change in ({"price": 1.09}, {"price": None}, {"liquidity": 29_999}, {"volume1": 9_999}, {"h1": 4.9}, {"h1": 101}, {"h1": None},
+                       {"buys": 104}, {"buys": 49, "sells": 20}, {"sells": 19}, {"buys5": 2}, {"sells5": None}):
+            self.assertFalse(bot.has_good_signs(old, {**base, **change}, now), change)
+        self.assertFalse(bot.has_good_signs({**old, "liquidity": 15e3}, {**base, "liquidity": 19_999}, now))
+
     def test_order_when_several_tiers_match(self):
         self.assertEqual(bot.classify(metrics(h1=25, buys=20)), 1)
         self.assertEqual(bot.classify(metrics(h1=25, buys=20, age_hours=2)), 2)
@@ -613,6 +639,40 @@ class EndToEnd(unittest.TestCase):
                          ["👀 HEADS UP", "📈 UP SINCE ALERT", "📈 UP SINCE ALERT"])
         self.assertIn("Up 6.0x since the alert ($1.000 → $6.000)", self.api.posts[2]["embeds"][0]["description"])
 
+    def test_spike_and_good_signs_updates(self):
+        def at(price, minutes, m5=1, volume1=5e4, **changes):
+            self.serve(pair(self.A, priceUsd=str(price), priceChange={"m5": m5, "h1": 12, "h6": 5, "h24": 5},
+                            volume={"h24": 2e6, "h1": volume1, "m5": 9e3},
+                            txns={"h1": {"buys": 90, "sells": 60}, "m5": {"buys": 40, "sells": 20}}, **changes))
+            if self.state.exists():
+                state = json.loads(self.state.read_text(encoding="utf-8"))
+                for entry in state.values():
+                    entry["alerted_at"] = datetime.fromtimestamp(time.time() - minutes * 60, timezone.utc).isoformat()
+                self.state.write_text(json.dumps(state), encoding="utf-8")
+            self.run_bot()
+            return [p["content"].split(":")[0] for p in self.api.posts]
+        self.assertEqual(at(1, 0), ["👀 HEADS UP"])
+        self.assertEqual(at(1.3, 5, m5=30), ["👀 HEADS UP"])
+        self.assertEqual(at(1.3, 15, m5=30)[1:], ["🔥 SPIKING NOW"])
+        text = self.api.posts[-1]["embeds"][0]["description"]
+        self.assertIn("🔥 Up 30% in 5 minutes", text)
+        self.assertIn("+30% since the alert ($1.000 → $1.300)", text)
+        self.assertEqual(len(at(1.3, 20, m5=30)), 2)  # at most once an hour
+        self.assertEqual(at(1.3, 40)[2:], ["💪 GOOD SIGNS"])
+        self.assertIn("💪 +30% since the alert", self.api.posts[-1]["embeds"][0]["description"])
+        self.assertEqual(len(at(1.4, 60)), 3)  # once per alert
+        self.assertEqual(at(0.4, 70)[3:], ["🔴 DANGER"])
+        self.assertEqual(len(at(1.4, 80, m5=30)), 4)  # no more updates after DANGER
+
+    def test_good_signs_needs_a_clear_scam_check(self):
+        entry = {"alerted_at": "2026-01-01T00:00:00+00:00", "price": 1, "liquidity": 3e5}
+        token = bot.summarize("bnb", [pair(self.A, priceUsd="1.5", volume={"h1": 5e4, "m5": 1},
+                                           txns={"h1": {"buys": 90, "sells": 60}, "m5": {"buys": 9, "sells": 2}})], time.time())
+        for check, sent in (((([], []), None, None), True), (((["Bad"], []), None, None), False), ((None, None, None), False),
+                            ((([], []), False, "liquidity can be pulled out"), False)):
+            with mock.patch.object(bot, "check_coin", lambda *_: check):
+                self.assertEqual(bot.follow_up("k", entry, token, time.time(), []) is not None, sent, check)
+
     def test_each_scan_writes_only_its_own_file(self):
         launched = self.state.with_name("launched.json")
         self.api.boosts = [{"chainId": "solana", "tokenAddress": "Main"}]
@@ -631,18 +691,18 @@ class EndToEnd(unittest.TestCase):
     def test_every_alert_goes_to_its_own_channel(self):
         main = bot.os.environ["DISCORD_WEBHOOK"]
         where = lambda tier, first=None: bot.channel(tier, main, first)[1].rpartition("/")[2]
-        self.assertEqual({where(t, 7) for t in bot.TIERS if t not in (0, 8)}, {"hook"})  # nothing set up yet
+        self.assertEqual({where(t, 7) for t in bot.TIERS if t not in bot.FOLLOW_UPS}, {"hook"})  # nothing set up yet
         secrets = {name: main.replace("hook", name[16:]) for name in bot.CHANNELS.values()}
         with mock.patch.dict("os.environ", secrets):
-            self.assertEqual({t: where(t, 7 if t in (0, 8) else None) for t in bot.TIERS}, {
+            self.assertEqual({t: where(t, 7 if t in bot.FOLLOW_UPS else None) for t in bot.TIERS}, {
                 1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED",
-                0: "UPDATES", 8: "UPDATES"})
+                0: "UPDATES", 8: "UPDATES", 9: "UPDATES", 10: "UPDATES"})
             self.run_bot("--test")
             sent = {hook: post["content"].split("gets:** ")[1] for hook, post in zip(self.api.hooks, self.api.posts, strict=True)}
             self.assertEqual(sent, {
                 "/hook": "🟢 SAFE TREND, 🚀 FULL SIGNAL", "/CLIMBING": "🔭 EARLY SCOUT, ⚡ BREAKOUT, 👀 HEADS UP",
                 "/GRADUATED": "🎓 GRADUATED (HIGH RISK)", "/LAUNCHED": "🆕 JUST LAUNCHED (EXTREME RISK)",
-                "/UPDATES": "🔴 DANGER, 📈 UP SINCE ALERT"})
+                "/UPDATES": "🔴 DANGER, 🔥 SPIKING NOW, 📈 UP SINCE ALERT, 💪 GOOD SIGNS"})
         workflow = (Path(bot.__file__).parent / ".github/workflows/schedule.yml").read_text(encoding="utf-8")
         for name in {"DISCORD_WEBHOOK", *secrets}:
             self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 3, name)

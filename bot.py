@@ -59,6 +59,9 @@ def trending_lists(now):
 DANGER = 0
 GRADUATED = 6
 PROFIT = 8
+SPIKE = 9
+GOOD_SIGNS = 10
+FOLLOW_UPS = (DANGER, PROFIT, SPIKE, GOOD_SIGNS)  # about coins that were already alerted
 LAUNCHED = 7  # found by the separate --new scan, never by classify()
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
@@ -69,6 +72,8 @@ TIERS = {
     5: ("⚡ BREAKOUT", 0x9B59B6),
     GRADUATED: ("🎓 GRADUATED (HIGH RISK)", 0xE67E22),
     PROFIT: ("📈 UP SINCE ALERT", 0x1ABC9C),
+    SPIKE: ("🔥 SPIKING NOW", 0xFF4500),
+    GOOD_SIGNS: ("💪 GOOD SIGNS", 0x57F287),
     LAUNCHED: ("🆕 JUST LAUNCHED (EXTREME RISK)", 0x95A5A6),
 }
 MEANINGS = {  # top of each alert: (why it fired, what to check)
@@ -84,6 +89,10 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
         "An early nudge, not a strong signal. Watch if it keeps climbing first."),
     5: ("Jumped 25%+ in 1h with more buys than sells.",
         "Big jumps often pull back. Check if it's still rising or already falling."),
+    SPIKE: ("A coin you were alerted about is shooting up right now.",
+            "If you hold it, a spike can be a chance to sell. Buying now means chasing."),
+    GOOD_SIGNS: ("Still climbing since its alert, with more buyers and no lost liquidity.",
+                 "Healthier than most, but it can still turn. Check buyers are still winning."),
     PROFIT: ("A coin you were alerted about has gone up a lot since then.",
              "If you hold it, decide if you want to take some profit. It can drop just as fast."),
     LAUNCHED: ("Under an hour old, going up, and people are still buying it.",
@@ -99,8 +108,10 @@ CHANNELS = {  # optional secret for each kind of alert
     LAUNCHED: "DISCORD_WEBHOOK_LAUNCHED",
     DANGER: "DISCORD_WEBHOOK_UPDATES",
     PROFIT: "DISCORD_WEBHOOK_UPDATES",
+    SPIKE: "DISCORD_WEBHOOK_UPDATES",
+    GOOD_SIGNS: "DISCORD_WEBHOOK_UPDATES",
 }
-SEND_ORDER = (DANGER, PROFIT, 1, 2, GRADUATED, 3, 5, 4, LAUNCHED)  # most important first
+SEND_ORDER = (DANGER, SPIKE, PROFIT, 1, 2, GRADUATED, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -112,6 +123,9 @@ NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young eno
 NEW_MAX_ALERTS = 2      # per scan, most traded first
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
+SPIKE_EVERY = 60        # minutes between SPIKE alerts for one coin
+SPIKE_WAIT = 10         # minutes after the first alert, which already says the coin is moving
+GOOD_WAIT = 30          # minutes a coin must hold up before GOOD SIGNS; sent once per alert
 MILESTONES = (2, 5, 10)  # times the alert price; each is sent once
 
 RUGCHECK_API = "https://api.rugcheck.xyz/v1"   # free scam checks for Solana
@@ -326,6 +340,8 @@ def summarize(chain, pairs, now, complete=True):
         "socials": social_names(best),
         "volume24": num(dig(best, "volume", "h24")),
         "volume1": num(dig(best, "volume", "h1")),
+        "volume5": num(dig(best, "volume", "m5")),
+        "m5": num(dig(best, "priceChange", "m5")),
         "h1": num(dig(best, "priceChange", "h1")),
         "h6": num(dig(best, "priceChange", "h6")),
         "h24": num(dig(best, "priceChange", "h24")),
@@ -499,6 +515,59 @@ def profit_step(entry, t):
         return None
     reached = [m for m in MILESTONES if t["price"] >= m * before and m > (num(entry.get("milestone")) or 0)]
     return max(reached, default=None)
+
+
+def minutes_since(entry, field, now):
+    """Minutes since a time saved in the entry, or infinity when there is none."""
+    try:
+        return (now - datetime.fromisoformat(entry[field]).timestamp()) / 60
+    except (KeyError, TypeError, ValueError):
+        return float("inf")
+
+
+def is_spiking(entry, t, now):
+    """Up 20%+ in 5 minutes on real trading."""
+    if minutes_since(entry, "alerted_at", now) < SPIKE_WAIT or minutes_since(entry, "spike_at", now) < SPIKE_EVERY:
+        return False
+    if None in (t["m5"], t["volume5"], t["liquidity"], t["buys5"], t["sells5"]):
+        return False
+    return (t["m5"] >= 20 and t["volume5"] >= 5_000 and t["liquidity"] >= 10_000
+            and t["buys5"] >= 30 and t["sells5"] >= 5 and t["buys5"] >= 0.9 * t["sells5"])
+
+
+def has_good_signs(entry, t, now):
+    """Held up for a while since its alert: price up, liquidity kept, buyers ahead, and not in a wild spike."""
+    price, before = num(entry.get("price")), num(entry.get("liquidity"))
+    if entry.get("good_at") or minutes_since(entry, "alerted_at", now) < GOOD_WAIT or not price or not before:
+        return False
+    if None in (t["price"], t["liquidity"], t["volume1"], t["h1"], t["buys"], t["sells"], t["buys5"], t["sells5"]):
+        return False
+    return (t["price"] >= 1.1 * price and t["liquidity"] >= max(before, 20_000) and t["volume1"] >= 10_000
+            and 5 <= t["h1"] <= 100 and t["buys"] >= 50 and t["sells"] >= 20 and t["buys"] >= 1.05 * t["sells"]
+            and t["buys5"] >= t["sells5"])
+
+
+def since_alert(entry, t):
+    change = (t["price"] / entry["price"] - 1) * 100
+    return f"{change:+.0f}% since the alert ({price_text(entry['price'])} → {price_text(t['price'])})"
+
+
+def follow_up(key, entry, t, now, scanned_pairs):
+    """Return a SPIKE or GOOD SIGNS alert for a coin that was already alerted, or None."""
+    if is_spiking(entry, t, now):
+        note = f"🔥 Up {t['m5']:.0f}% in 5 minutes, {money(t['volume5'])} traded"
+        if num(entry.get("price")) and t["price"]:
+            note += f"\n📊 {since_alert(entry, t)}"
+        return SPIKE, key, t, build_message(t, SPIKE, reason=note, warning=copycat_warning(t, scanned_pairs))
+    if has_good_signs(entry, t, now):
+        flags, locked, blocked = check_coin(t, GOOD_SIGNS)
+        # "Good signs" needs a scam check that answered and found nothing serious.
+        if blocked or flags is None or flags[0]:
+            print(f"No GOOD SIGNS for {key}: {blocked or 'scam check not clear'}")
+            return None
+        note = f"💪 {since_alert(entry, t)}\n💧 Liquidity {money(entry['liquidity'])} → {money(t['liquidity'])}"
+        return GOOD_SIGNS, key, t, build_message(t, GOOD_SIGNS, reason=note, warning=warnings(t, scanned_pairs, flags, locked))
+    return None
 
 
 # ---------- Scam check ----------
@@ -848,7 +917,7 @@ def deliver(alerts, state, webhook, dry_run, path=None):
         if dry_run:
             print(json.dumps(message, indent=2, ensure_ascii=False))
             continue
-        secret, url = channel(tier, webhook, dig(state.get(key), "tier") if tier in (DANGER, PROFIT) else None)
+        secret, url = channel(tier, webhook, dig(state.get(key), "tier") if tier in FOLLOW_UPS else None)
         if url in down:
             continue
         try:
@@ -867,6 +936,10 @@ def deliver(alerts, state, webhook, dry_run, path=None):
         sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if tier == DANGER:
             state[key]["danger_at"] = sent_at
+        elif tier == SPIKE:
+            state[key]["spike_at"] = sent_at
+        elif tier == GOOD_SIGNS:
+            state[key]["good_at"] = sent_at
         elif tier == PROFIT:
             state[key]["milestone"] = profit_step(state[key], token)
         else:
@@ -1024,13 +1097,11 @@ def main():
                 alerts.append((PROFIT, key, token, build_message(token, PROFIT, reason=note)))
                 continue
         tier = classify(token)
-        if tier is None:
-            continue
-        matched += 1
+        matched += tier is not None
         previous = dig(entry, "tier")
         # A coin first alerted on its launchpad (so without liquidity) is worth a second look once it graduates.
         just_graduated = tier == GRADUATED and previous == LAUNCHED and not entry.get("liquidity")
-        if should_alert(tier, previous) or just_graduated:
+        if tier is not None and (should_alert(tier, previous) or just_graduated):
             flags, locked, blocked = check_coin(token, tier)
             if blocked:
                 print(f"Blocked {key}: {blocked}")
@@ -1041,6 +1112,10 @@ def main():
             if tier == GRADUATED and is_clean(flags, locked, warning):
                 message = highlight(message)
             alerts.append((tier, key, token, message))
+        elif key in complete and is_watched(entry, now):
+            update = follow_up(key, entry, token, now, scanned_pairs)
+            if update:
+                alerts.append(update)
     # Highlighted graduates go before the other graduates.
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), not alert[3]["content"].startswith("# "), alert[1]))
 
