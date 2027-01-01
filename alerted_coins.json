@@ -236,6 +236,7 @@
   },
   "solana:8jNorQhrhanF4SBaZmDToQoDy5GwbJ16eppXqZMjuLn9": {
     "alerted_at": "2027-01-01T04:09:13+00:00",
+    "danger_at": "2027-01-01T04:30:17+00:00",
     "liquidity": 26648.22,
     "price": 0.0002568,
     "symbol": "SHAUN",
@@ -306,6 +307,14 @@
     "liquidity": 19566.39,
     "price": 8.771e-05,
     "symbol": "SANCTUARY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:DRux3V5TJxEEVVzPEbBn5W8cG9cx9pztGvhfpu1wkqgU": {
+    "alerted_at": "2027-01-01T04:30:18+00:00",
+    "liquidity": 15793.85,
+    "price": 0.0001267,
+    "symbol": "HACKTRON",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
