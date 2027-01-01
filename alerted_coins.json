@@ -170,6 +170,7 @@
     "alerted_at": "2027-01-01T06:16:17+00:00",
     "liquidity": 12527.45,
     "mega_at": "2027-01-01T06:19:34+00:00",
+    "milestone": 2,
     "price": 4.347e-05,
     "spike_at": "2027-01-01T06:19:34+00:00",
     "stats": {
@@ -217,6 +218,22 @@
       "volume1": 25593.63
     },
     "symbol": "Orsu",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:4NHeNWf17jdcZyGsDsKvWadqE79bbhJmipFThLN3pump": {
+    "alerted_at": "2027-01-01T06:28:16+00:00",
+    "liquidity": null,
+    "price": 7.61e-06,
+    "stats": {
+      "age_hours": 0.17960309048493703,
+      "buys": 522.0,
+      "h1": 217.0,
+      "on_launchpad": true,
+      "sells": 459.0,
+      "volume1": 28671.21
+    },
+    "symbol": "LeanWave",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -366,6 +383,22 @@
     "danger_at": "2027-01-01T03:40:19+00:00",
     "liquidity": 14263.73,
     "symbol": "USFF",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:BaYV3wWRgwKkhGsVT4XLpeT5hQWHB3x2EewehuuApump": {
+    "alerted_at": "2027-01-01T06:30:27+00:00",
+    "liquidity": null,
+    "price": 3.783e-06,
+    "stats": {
+      "age_hours": 0.2992274409532547,
+      "buys": 734.0,
+      "h1": 120.0,
+      "on_launchpad": true,
+      "sells": 618.0,
+      "volume1": 41591.98
+    },
+    "symbol": "CHUNGUS",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
