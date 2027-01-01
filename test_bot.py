@@ -387,6 +387,13 @@ class FakeApi(BaseHTTPRequestHandler):
     def do_POST(self):
         s = self.server
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/solana":
+            if "solana" in s.broken:
+                return self.reply(400)
+            if body["method"] == "getTransaction":
+                mints = s.graduations[body["params"][0]][1]
+                return self.reply(200, {"result": mints and {"meta": {"postTokenBalances": [{"mint": m} for m in mints]}}})
+            return self.reply(200, {"result": [{"signature": k, "err": None, **v[0]} for k, v in s.graduations.items()]})
         if self.path == "/rpc":
             data = body["params"][0]["data"]
             amount = s.burned if data.endswith("dead") else 0 if data.startswith("0x70a08231") else 1000
@@ -414,7 +421,7 @@ class EndToEnd(unittest.TestCase):
         self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.honeypot, self.api.burned = None, 1000
-        self.api.live = {}
+        self.api.live, self.api.graduations = {}, {}
         self.api.rugcheck, self.api.goplus = {"score": 1, "risks": []}, {"holder_count": "9"}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
@@ -430,6 +437,7 @@ class EndToEnd(unittest.TestCase):
                       mock.patch.object(bot, "RUGCHECK_API", base), mock.patch.object(bot, "GOPLUS_API", base),
                       mock.patch.object(bot, "HONEYPOT_API", base),
                       mock.patch.object(bot, "LIVE_PRICE_API", base + "/price"),
+                      mock.patch.object(bot, "SOLANA_RPC", base + "/solana"),
                       mock.patch.object(bot, "EVM_RPC", dict.fromkeys(bot.EVM_RPC, base + "/rpc")),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
@@ -691,6 +699,21 @@ class EndToEnd(unittest.TestCase):
         memory.write_text("broken", encoding="utf-8")
         self.api.broken = {"networks"}
         self.assertEqual(self.run_bot(), 0)
+
+    def test_graduates_are_read_from_the_blockchain(self):
+        now = time.time()
+        names = ("Newpump", "Oldpump", "Failpump", "Hidden")
+        self.api.batch = self.api.full = {f"solana/{n}": [pair(n, h1=50, liquidity=25e3, age_hours=0.02, dexId="pumpswap",
+                                          volume={"h24": 5e4, "h1": 5e4}, txns={"h1": {"buys": 200, "sells": 100}})] for n in names}
+        self.api.graduations = {"a": ({"blockTime": now - 30}, ["Newpump", "So111"]), "b": ({"blockTime": now - 4000}, ["Oldpump"]),
+                                "c": ({"blockTime": now - 30, "err": {"x": 1}}, ["Failpump"]), "d": ({"blockTime": now - 30}, None),
+                                "e": ({"blockTime": now - 30}, ["Hidden"])}
+        self.run_bot()
+        self.assertEqual([p["embeds"][0]["url"].rsplit("/", 1)[-1] for p in self.api.posts], ["Newpump"])
+        self.assertIn("1 of 3 graduations could not be read", self.log)
+        self.api.broken = {"solana"}
+        self.assertEqual(self.run_bot(), 0)
+        self.assertIn("blockchain graduations failed", self.log)
 
     def test_easier_rules_need_a_spotless_scam_check(self):
         coin = lambda dex: pair("Early", h1=2, liquidity=8500, age_hours=0.2, dexId=dex, volume={"h24": 1e4, "h1": 1e4},

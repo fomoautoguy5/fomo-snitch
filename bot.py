@@ -146,6 +146,8 @@ GOPLUS_API = "https://api.gopluslabs.io/api/v1"  # free scam checks for the othe
 LIVE_PRICE_API = "https://lite-api.jup.ag/price/v3"  # free; fresher than DexScreener, Solana only
 HONEYPOT_API = "https://api.honeypot.is/v2"    # free; simulates selling the coin
 EVM_CHAIN_IDS = {"ethereum": 1, "bnb": 56, "base": 8453, "monad": 143}
+SOLANA_RPC = "https://solana-rpc.publicnode.com"  # free, read-only blockchain access
+PUMP_MIGRATION = "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg"  # pump.fun uses this account to graduate every coin
 EVM_RPC = {chain: f"https://{name}-rpc.publicnode.com" for chain, name in  # free, read-only blockchain access
            (("ethereum", "ethereum"), ("bnb", "bsc"), ("base", "base"))}
 YOUNG_HOURS = 7 * 24  # coins younger than this must have locked liquidity
@@ -1207,6 +1209,40 @@ def new_pools(chain, page, now, attempts):
     return found
 
 
+def solana_rpc(method, *params):
+    return dig(request_json(SOLANA_RPC, {"jsonrpc": "2.0", "id": 1, "method": method, "params": list(params)}, attempts=2, timeout=8), "result")
+
+
+def chain_graduates(now):
+    """{token_key: graduated_seconds} for the latest pump.fun graduates, read straight from the blockchain.
+
+    New pool lists are a minute or two behind and skip many coins. This one is seconds behind and has them all.
+    """
+    rows = solana_rpc("getSignaturesForAddress", PUMP_MIGRATION, {"limit": 40, "commitment": "confirmed"})
+    if not isinstance(rows, list):
+        raise ValueError("no list of graduations")
+    recent = [(r["signature"], r["blockTime"]) for r in rows if isinstance(r, dict) and r.get("signature") and not r.get("err")
+              and now - (num(r.get("blockTime")) or 0) <= NEW_MINUTES[1] * 60]
+
+    def coins(item):
+        try:
+            tx = solana_rpc("getTransaction", item[0], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1, "commitment": "confirmed"})
+        except Exception:
+            return None
+        balances = dig(tx, "meta", "postTokenBalances")
+        return {str(dig(b, "mint")) for b in balances if str(dig(b, "mint")).endswith("pump")} if isinstance(balances, list) else None
+
+    found, failed = {}, 0
+    with ThreadPoolExecutor(3) as pool:
+        for (_, at), mints in zip(recent, pool.map(coins, recent)):
+            failed += mints is None
+            for mint in mints or ():
+                found.setdefault(token_key("solana", mint), at)
+    if failed:
+        print(f"WARNING: {failed} of {len(recent)} graduations could not be read")
+    return found
+
+
 def fresh_graduates(state, now):
     """Solana addresses from the last hour of new coins that now trade in a normal pool.
 
@@ -1218,10 +1254,19 @@ def fresh_graduates(state, now):
         print(f"WARNING: new coin memory could not be read: {type(err).__name__}")
         memory = {}
     known = {key: at for key, at in memory.items() if now - (num(at) or 0) <= NEW_MINUTES[1] * 60}
+    graduated = {}
+    with ThreadPoolExecutor(2) as pool:
+        on_chain, listed = pool.submit(chain_graduates, now), pool.submit(new_pools, "solana", 1, now, 1)
     try:
-        known.update(new_pools("solana", 1, now, attempts=1))
+        known.update(listed.result())
     except Exception as err:
         print(f"WARNING: solana new coin list failed: {err}")
+    try:
+        graduated = on_chain.result()
+        print(f"Graduated on the blockchain: {len(graduated)} coins, {len(graduated.keys() - known.keys())} of them not in the other lists")
+    except Exception as err:
+        print(f"WARNING: blockchain graduations failed: {type(err).__name__} {err}")
+    known.update(graduated)
     addresses = [key.split(":", 1)[1] for key in known if key.startswith("solana:") and key not in state]
 
     def look(batch):
