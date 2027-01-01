@@ -13,6 +13,13 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "bnb:0x38e270111daffd744f3d06940225923abdd57777": {
+    "alerted_at": "2027-01-01T01:28:14+00:00",
+    "liquidity": 110661.03,
+    "symbol": "\u8774\u8776\u9996\u5bcc001",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0xaec945e04baf28b135fa7c640f624f8d90f1c3a6": {
     "alerted_at": "2027-01-01T00:27:49+00:00",
     "liquidity": 187565.39,
