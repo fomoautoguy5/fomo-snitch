@@ -182,5 +182,21 @@
     "symbol": "RENTR",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:H3FH4rThQxTukzh9LDHqRtVQpbmohJ72twfMSyLvpump": {
+    "alerted_at": "2027-01-01T08:32:15+00:00",
+    "liquidity": null,
+    "price": 1.296e-05,
+    "stats": {
+      "age_hours": 0.1671766401661767,
+      "buys": 1022.0,
+      "h1": 467.0,
+      "on_launchpad": true,
+      "sells": 652.0,
+      "volume1": 51894.15
+    },
+    "symbol": "\u9f50\u590f",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
