@@ -67,6 +67,7 @@
   },
   "bnb:0xb487d832447727e6c150018f7cdabfbf87783b94": {
     "alerted_at": "2027-01-01T01:32:41+00:00",
+    "danger_at": "2027-01-01T02:15:17+00:00",
     "liquidity": 23665.61,
     "symbol": "CYC\ud83d\udc38",
     "tier": 7,
@@ -183,6 +184,7 @@
   },
   "solana:EPcm5qw1RoMcqAE1854rTvthkY721yLXKqwB3ReKpump": {
     "alerted_at": "2027-01-01T01:32:40+00:00",
+    "danger_at": "2027-01-01T02:15:18+00:00",
     "liquidity": null,
     "symbol": "InuYear",
     "tier": 7,
