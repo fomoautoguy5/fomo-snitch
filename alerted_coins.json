@@ -1222,6 +1222,7 @@
   },
   "solana:7WQswMhYjmN9v9k9DWaySwqujPSpbyikdQLX5tk6pump": {
     "alerted_at": "2027-01-01T16:04:21+00:00",
+    "danger_at": "2027-01-01T16:55:27+00:00",
     "liquidity": null,
     "milestone": 2,
     "price": 4.118e-06,
@@ -1561,6 +1562,23 @@
     "symbol": "TATER",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:8wk1qkw8RBZXEiT1CnuBVJtZakvTAVZxnHNRgXHSiDGx": {
+    "alerted_at": "2027-01-01T16:55:28+00:00",
+    "liquidity": 28166.55,
+    "price": 0.0001511,
+    "stats": {
+      "age_hours": 0.20173396574126348,
+      "buys": 1794.0,
+      "h1": 1354.0,
+      "on_launchpad": false,
+      "sells": 457.0,
+      "volume1": 50464.63
+    },
+    "symbol": "COGE",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T16:55:28+00:00"
   },
   "solana:98LwSU5eGmL97p6X4KPJ5qg6UjFa6pkcy6ZTqzmYT5JP": {
     "alerted_at": "2027-01-01T03:22:55+00:00",
