@@ -306,6 +306,7 @@ class EndToEnd(unittest.TestCase):
                       mock.patch.object(bot, "HONEYPOT_API", base),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
+                      mock.patch.object(bot, "LAUNCHED_FILE", self.state.with_name("launched.json")),
                       mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", **dict.fromkeys(bot.CHANNELS.values(), "")}),
                       mock.patch.object(bot.time, "sleep")):
             patch.start()
@@ -521,6 +522,21 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual([p["content"].split(":")[0] for p in self.api.posts],
                          ["👀 HEADS UP", "📈 UP SINCE ALERT", "📈 UP SINCE ALERT"])
         self.assertIn("Up 6.0x since the alert ($1.000 → $6.000)", self.api.posts[2]["embeds"][0]["description"])
+
+    def test_each_scan_writes_only_its_own_file(self):
+        launched = self.state.with_name("launched.json")
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Main"}]
+        self.api.new = {"solana": [self.new_pool("solana", "New", 20)]}
+        self.api.batch = self.api.full = {"solana/New": [self.launch("New")], "solana/Main": [pair("Main")]}
+        self.run_bot("--new")
+        self.assertFalse(self.state.exists())
+        before = launched.read_bytes()
+        self.api.batch = self.api.full = {"solana/New": [self.launch("New", h1=-80)], "solana/Main": [pair("Main")]}
+        self.run_bot()
+        self.run_bot()
+        self.run_bot("--new")
+        self.assertEqual(launched.read_bytes(), before)
+        self.assertEqual([p["content"].split(" ")[1] for p in self.api.posts], ["JUST", "DANGER:", "HEADS"])
 
     def test_every_alert_goes_to_its_own_channel(self):
         main = bot.os.environ["DISCORD_WEBHOOK"]

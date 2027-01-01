@@ -25,7 +25,9 @@ from pathlib import Path
 
 API = "https://api.dexscreener.com"
 STATE_FILE = Path(__file__).resolve().parent / "alerted_coins.json"
-NEW_COINS_FILE = Path(__file__).resolve().parent / "new_coins.json"
+# The two scans run at the same time, so each file is only ever written by one of them.
+LAUNCHED_FILE = Path(__file__).resolve().parent / "launched_coins.json"      # written by --new, read by both
+NEW_COINS_FILE = Path(__file__).resolve().parent / "recent_new_coins.json"  # --new's memory of the last hour
 BATCH_SIZE = 30
 LOOKUP_WORKERS = 5
 LOOKUP_BUDGET = 90  # seconds; stops a slow API from using up the whole run
@@ -109,7 +111,6 @@ OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates
 
 NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
 NEW_MAX_ALERTS = 2      # per scan, most traded first
-GECKO_PAUSE = 10        # seconds between requests; GeckoTerminal blocks faster use
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
 MILESTONES = (2, 5, 10)  # times the alert price; each is sent once
@@ -770,7 +771,7 @@ def channel(tier, webhook, first_tier=None):
     return "DISCORD_WEBHOOK", webhook
 
 
-def deliver(alerts, state, webhook, dry_run):
+def deliver(alerts, state, webhook, dry_run, path=None):
     """Send alerts and save each one that Discord accepts. Returns (sent, failed)."""
     sent, failed, down = 0, 0, set()
     for tier, key, token, message in alerts:
@@ -807,7 +808,7 @@ def deliver(alerts, state, webhook, dry_run):
                 "price": token["price"],
                 "alerted_at": sent_at,
             }
-        save_state(state)
+        save_state(state, path)
         sent += 1
         time.sleep(0.5)
     return sent, failed
@@ -823,7 +824,6 @@ def fetch_new_coins(now):
     """Return {token_key: created_seconds} for pools opened in the last hour."""
     found, failures = {}, 0
     for chain, network in GECKO_NETWORKS.items():
-        time.sleep(GECKO_PAUSE)
         try:
             rows = dig(request_json(f"{GECKO_API}/networks/{network}/new_pools", attempts=3), "data")
         except Exception as err:
@@ -865,7 +865,8 @@ def busy_coins(keys):
 def scan_new_coins(webhook, dry_run):
     """Remember new coins for an hour and alert when one gets real trading."""
     now = time.time()
-    state = load_state()
+    launched = load_state(LAUNCHED_FILE)
+    state = {**launched, **load_state()}
     known = {key: at for key, at in load_state(NEW_COINS_FILE).items() if now - (num(at) or 0) <= NEW_MINUTES[1] * 60}
     known.update(fetch_new_coins(now))
     if not dry_run:
@@ -901,7 +902,7 @@ def scan_new_coins(webhook, dry_run):
                 note += "\n🐣 Still on its launchpad, not in open trading yet"
             alerts.append((LAUNCHED, key, token, build_message(
                 token, LAUNCHED, reason=note, warning=warnings(token, [], flags))))
-    sent, failed = deliver(alerts, state, webhook, dry_run)
+    sent, failed = deliver(alerts, launched, webhook, dry_run, LAUNCHED_FILE)
     print(f"Watching {len(known)} new coins, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
 
@@ -925,7 +926,8 @@ def main():
     if "--new" in sys.argv:
         return scan_new_coins(webhook, dry_run)
 
-    state = load_state()
+    # The main file is newer when a coin is in both, because follow-up alerts are saved there.
+    state = {**load_state(LAUNCHED_FILE), **load_state()}
     tokens = fetch_active_tokens()
     now = time.time()
     add_watched(tokens, state, now)
