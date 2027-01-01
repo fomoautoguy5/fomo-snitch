@@ -781,6 +781,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:CEEwNMyvsG4hkLQV6JTrfnPCfftK2BJKDeK7mT5CTNFT": {
+    "alerted_at": "2027-01-01T09:09:16+00:00",
+    "liquidity": null,
+    "price": 1.349e-05,
+    "stats": {
+      "age_hours": 0.2971138142877155,
+      "buys": 694.0,
+      "h1": 47.19,
+      "on_launchpad": true,
+      "sells": 451.0,
+      "volume1": 38183.52
+    },
+    "symbol": "NFT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:CKjrv9gg7JmzK86L7W8sKdicCNzp1eyMufdB9VY74URm": {
     "alerted_at": "2027-01-01T03:56:56+00:00",
     "danger_at": "2027-01-01T04:03:12+00:00",
@@ -1197,6 +1213,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GmsPWETgCxPhpuBLYCfR1WdhPvkZDqHwV8CZDCmWpump": {
+    "alerted_at": "2027-01-01T09:09:15+00:00",
+    "liquidity": null,
+    "price": 1.169e-05,
+    "stats": {
+      "age_hours": 0.30766936984327103,
+      "buys": 1322.0,
+      "h1": 570.0,
+      "on_launchpad": true,
+      "sells": 1182.0,
+      "volume1": 42769.45
+    },
+    "symbol": "SCAB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump": {
     "alerted_at": "2027-01-01T04:34:15+00:00",
     "danger_at": "2027-01-01T07:05:17+00:00",
@@ -1246,6 +1278,7 @@
   },
   "solana:H834rHC4yZFeiRivzmCpKK4JidZMg38R8bBLLyuwPvFE": {
     "alerted_at": "2027-01-01T09:05:18+00:00",
+    "danger_at": "2027-01-01T09:10:29+00:00",
     "liquidity": null,
     "price": 8.141e-06,
     "stats": {
