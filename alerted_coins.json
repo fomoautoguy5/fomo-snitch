@@ -363,6 +363,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4LmG6kCZeoAfJCgSPoD3xk77m63wrk6csajdndQYpump": {
+    "alerted_at": "2027-01-01T10:44:17+00:00",
+    "liquidity": 9412.4,
+    "price": 2.549e-05,
+    "stats": {
+      "age_hours": 0.18494145962927078,
+      "buys": 667.0,
+      "h1": 2.37,
+      "on_launchpad": false,
+      "sells": 482.0,
+      "volume1": 28245.79
+    },
+    "symbol": "SOL",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4NHeNWf17jdcZyGsDsKvWadqE79bbhJmipFThLN3pump": {
     "alerted_at": "2027-01-01T06:28:16+00:00",
     "danger_at": "2027-01-01T07:14:18+00:00",
