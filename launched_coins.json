@@ -1143,6 +1143,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:FCpUYHp9GAGshNNM6xvToPMU6QKC9DKVfJazq1fPFABj": {
+    "alerted_at": "2027-01-01T19:01:54+00:00",
+    "liquidity": null,
+    "price": 9.24e-06,
+    "stats": {
+      "age_hours": 0.21789644294314914,
+      "buys": 576.0,
+      "h1": 280.0,
+      "on_launchpad": true,
+      "sells": 493.0,
+      "volume1": 37231.21
+    },
+    "symbol": "Kittles",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:FSFmMps51NDM4EK97aXg9JJ6TZw99xvcopitkynXpump": {
     "alerted_at": "2027-01-01T13:21:14+00:00",
     "liquidity": null,
