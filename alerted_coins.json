@@ -808,6 +808,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:DsuFHZZrkdBPao3uVBSnGHACGphxAvUuXyqtvYV6g34C": {
+    "alerted_at": "2027-01-01T08:40:20+00:00",
+    "liquidity": 36437.31,
+    "price": 0.0005484,
+    "stats": {
+      "age_hours": 0.31515622165468005,
+      "buys": 7656.0,
+      "h1": 1613.0,
+      "on_launchpad": false,
+      "sells": 3318.0,
+      "volume1": 630961.8
+    },
+    "symbol": "Ekko",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T08:40:20+00:00"
+  },
   "solana:Dw6jWCK37paFMkwtN6A3sw8vLHRB3aL6ZCmXMXUg8eSS": {
     "alerted_at": "2027-01-01T01:30:42+00:00",
     "danger_at": "2027-01-01T02:40:15+00:00",
@@ -1050,6 +1067,22 @@
     "symbol": "faucet",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:GWuc3zw53dHcFfsTEhanvuEHfwFvxst3gdzAPQH7pump": {
+    "alerted_at": "2027-01-01T08:40:21+00:00",
+    "liquidity": 952799.36,
+    "price": 0.2143,
+    "stats": {
+      "age_hours": 9.400711777210235,
+      "buys": 239.0,
+      "h1": 29.36,
+      "on_launchpad": false,
+      "sells": 17.0,
+      "volume1": 56416.57
+    },
+    "symbol": "UOAF",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
   },
   "solana:Gk6PGiMhuWQ39mkH4CfR3CATBSKezksaq8sFHCTFcam5": {
     "alerted_at": "2027-01-01T02:27:12+00:00",
