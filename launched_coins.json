@@ -535,6 +535,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DFFZsiwwbRLdW665wavkEF1j7UFKYV8N7JbQdBeRpump": {
+    "alerted_at": "2027-01-01T12:40:31+00:00",
+    "liquidity": null,
+    "price": 1.375e-05,
+    "stats": {
+      "age_hours": 0.39778641952408683,
+      "buys": 388.0,
+      "h1": 658.0,
+      "on_launchpad": true,
+      "sells": 274.0,
+      "volume1": 25713.14
+    },
+    "symbol": "MOE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DftkQ59XKTVAfPfaKNnCzisWntq5wTpmyvyFDUy2Xypy": {
     "alerted_at": "2027-01-01T10:34:16+00:00",
     "liquidity": null,
