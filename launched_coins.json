@@ -86,5 +86,21 @@
     "symbol": "FOG",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
+    "alerted_at": "2027-01-01T07:45:20+00:00",
+    "liquidity": null,
+    "price": 3.142e-06,
+    "stats": {
+      "age_hours": 0.16668190393182966,
+      "buys": 813.0,
+      "h1": 75.53,
+      "on_launchpad": true,
+      "sells": 712.0,
+      "volume1": 35781.57
+    },
+    "symbol": "RENTR",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
