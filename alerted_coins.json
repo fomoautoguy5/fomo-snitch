@@ -1000,6 +1000,7 @@
   },
   "solana:7DDECbHmN3qeQaZymgzNXXtDjqRqLmANZPhkkUo5pump": {
     "alerted_at": "2027-01-01T15:09:18+00:00",
+    "danger_at": "2027-01-01T15:30:31+00:00",
     "liquidity": 9711.01,
     "price": 2.635e-05,
     "stats": {
@@ -1825,6 +1826,22 @@
       "volume1": 29340.47
     },
     "symbol": "AQTK",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:BqEaBBRVp3JUrJB4nnnSSdQx5fab3s83LNrdxyExpump": {
+    "alerted_at": "2027-01-01T15:28:26+00:00",
+    "liquidity": null,
+    "price": 1.133e-05,
+    "stats": {
+      "age_hours": 0.20087285783555772,
+      "buys": 367.0,
+      "h1": 454.0,
+      "on_launchpad": true,
+      "sells": 266.0,
+      "volume1": 26659.33
+    },
+    "symbol": "MUESLI",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
