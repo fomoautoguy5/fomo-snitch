@@ -337,6 +337,7 @@
   "solana:EP38ELsMPMEVMnhiP47nxGXwiGUuLCbU7EdEhe4cXucb": {
     "alerted_at": "2027-01-01T04:12:11+00:00",
     "liquidity": 13348.95,
+    "milestone": 2,
     "price": 9.497e-05,
     "symbol": "AGENT4",
     "tier": 6,
@@ -352,6 +353,7 @@
   },
   "solana:EScBmpnctybzejPrjzP6QTqzzUqAySUrEEg6JZFV8B4P": {
     "alerted_at": "2027-01-01T04:09:14+00:00",
+    "danger_at": "2027-01-01T04:15:16+00:00",
     "liquidity": 25345.64,
     "price": 0.0001311,
     "symbol": "SANCTUARY",
