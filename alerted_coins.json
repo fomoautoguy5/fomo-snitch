@@ -2433,7 +2433,9 @@
   "solana:CGg4R9pdMkZrvNhPKr1NmAMjS2LjEBpAYfrTPh2vpump": {
     "alerted_at": "2027-01-01T18:32:33+00:00",
     "liquidity": 18972.88,
+    "mega_at": "2027-01-01T18:33:30+00:00",
     "price": 9.209e-05,
+    "spike_at": "2027-01-01T18:33:30+00:00",
     "stats": {
       "age_hours": 0.40798929737673867,
       "buys": 3102.0,
@@ -2863,6 +2865,7 @@
   "solana:DyPfFRtSqEVpw3DNzbRtWLxHNw8842bu4BHbfGBApump": {
     "alerted_at": "2027-01-01T18:11:41+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 7.952e-06,
     "stats": {
       "age_hours": 0.23024264176686604,
@@ -3891,6 +3894,22 @@
     "milestone": 2,
     "price": 0.0001742,
     "symbol": "MOONCOIN",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:J4vC2zauKWGC3d1wSGX1C138finANeetPVd9yMXxpump": {
+    "alerted_at": "2027-01-01T18:33:31+00:00",
+    "liquidity": 12155.7,
+    "price": 4.046e-05,
+    "stats": {
+      "age_hours": 0.16842029803329045,
+      "buys": 1326.0,
+      "h1": 51.6,
+      "on_launchpad": false,
+      "sells": 691.0,
+      "volume1": 25665.4
+    },
+    "symbol": "Larry",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
