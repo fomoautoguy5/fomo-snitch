@@ -1467,7 +1467,8 @@
     },
     "symbol": "\u039e",
     "tier": 6,
-    "tier_name": "GRADUATED (HIGH RISK)"
+    "tier_name": "GRADUATED (HIGH RISK)",
+    "warned_at": "2027-01-01T21:49:35+00:00"
   },
   "solana:6d6pCva2WXFW7ap52dVqERfX5PhfmB5jWZSruzAGpump": {
     "alerted_at": "2027-01-01T16:44:28+00:00",
