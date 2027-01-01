@@ -459,6 +459,14 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump": {
+    "alerted_at": "2027-01-01T04:34:15+00:00",
+    "liquidity": 10674.14,
+    "price": 3.206e-05,
+    "symbol": "AGENT4",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:HXLdwdsXc2TTchnYvFoKDsNU6V7Er8WGPUEApwNit1bb": {
     "alerted_at": "2027-01-01T03:00:42+00:00",
     "danger_at": "2027-01-01T03:02:57+00:00",
