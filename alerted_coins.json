@@ -1024,6 +1024,7 @@
   },
   "solana:4yMeyarBkne8wN3CNbb4GWGXQx1gk3yGKNDb5D3pump": {
     "alerted_at": "2027-01-01T19:17:07+00:00",
+    "danger_at": "2027-01-01T19:36:49+00:00",
     "liquidity": 9449.83,
     "price": 2.539e-05,
     "stats": {
@@ -3425,6 +3426,7 @@
   },
   "solana:FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": {
     "alerted_at": "2027-01-01T15:53:26+00:00",
+    "danger_at": "2027-01-01T19:36:51+00:00",
     "good_at": "2027-01-01T16:24:46+00:00",
     "liquidity": 31603.93,
     "mega_at": "2027-01-01T15:53:26+00:00",
