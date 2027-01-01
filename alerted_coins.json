@@ -478,6 +478,7 @@
   "solana:2ZioTBNV5rYvaXyogN5RmJfZZNNyvbze8njN2Z6vpump": {
     "alerted_at": "2027-01-01T17:32:32+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 7.81e-06,
     "stats": {
       "age_hours": 0.23187623858451845,
@@ -3250,6 +3251,23 @@
     "symbol": "XIAOMEI",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "solana:GCuFaDQ1rocn8JewjhfFmjkpuU4bF8JLHJmV3BNTfvkD": {
+    "alerted_at": "2027-01-01T17:56:19+00:00",
+    "liquidity": 20961.55,
+    "price": 1.525e-05,
+    "stats": {
+      "age_hours": 0.07489782664510938,
+      "buys": 745.0,
+      "h1": 99.38,
+      "on_launchpad": false,
+      "sells": 280.0,
+      "volume1": 64781.4
+    },
+    "symbol": "LM",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T17:56:19+00:00"
   },
   "solana:GDHu7a2xozVxK9BDtBkPdzMpwGKSJ8Fyx26UAtSDpump": {
     "alerted_at": "2027-01-01T15:00:48+00:00",
