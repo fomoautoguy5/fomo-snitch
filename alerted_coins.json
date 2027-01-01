@@ -1457,6 +1457,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Cov2y5nxz69gPnY3utGgWwUpLBZsLNYmQK3kdszCmoon": {
+    "alerted_at": "2027-01-01T12:52:18+00:00",
+    "liquidity": 39243.69,
+    "price": 0.05064,
+    "stats": {
+      "age_hours": 0.09534779555267758,
+      "buys": 168.0,
+      "h1": 567.0,
+      "on_launchpad": false,
+      "sells": 58.0,
+      "volume1": 50222.46
+    },
+    "symbol": "MALROM",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T12:52:18+00:00"
+  },
   "solana:Cx9JjVBbCxrYLwJsBC7att8GQhwo67BXMWGjbqjwpump": {
     "alerted_at": "2027-01-01T10:24:18+00:00",
     "danger_at": "2027-01-01T10:41:45+00:00",
