@@ -39,6 +39,20 @@ export class Watcher extends DurableObject {
     return "failed";
   }
 
+  // Asks Discord whether the webhook works, without posting. Run by this copy, because an old one can outlive a deploy by minutes.
+  async checkDiscord() {
+    if (this.discord && Date.now() - this.discord.at < (this.discord.status === 200 ? 3_600_000 : 60_000)) return;
+    const result = (this.discord = { on: this.env.SEND === "1", at: Date.now(), status: "no webhook" });
+    if (!this.env.DISCORD_WEBHOOK_GRADUATED) return;
+    try {
+      const r = await fetch(this.env.DISCORD_WEBHOOK_GRADUATED, { signal: AbortSignal.timeout(6000) });
+      result.status = r.status;
+      await r.body?.cancel();
+    } catch (err) {
+      result.status = String(err?.name);
+    }
+  }
+
   // New coins are only followed as a heartbeat: one launches every few seconds, so silence means the feed is dead.
   async connect() {
     if (this.feed && Date.now() - this.heard < FEED_SILENT) return;
@@ -101,8 +115,9 @@ export class Watcher extends DurableObject {
 
   async report() {
     await this.wake(); // a backup for the timer
+    await this.checkDiscord();
     this.state.born = this.born;
-    return this.state;
+    return { ...this.state, discord: this.discord };
   }
 }
 
@@ -119,6 +134,6 @@ export default {
     const s = await watcher(env).report();
     const coins = path === "/results" ? s.coins : Object.fromEntries(Object.entries(s.coins)
       .filter(([, c]) => c.alert?.sent === "sent").map(([m, c]) => [m, { symbol: c.symbol, ...c.alert }]));
-    return Response.json({ now: Date.now(), lastTick: s.lastTick, tickMs: s.tickMs, rpcOk: s.rpcOk, rpcFailed: s.rpcFailed, born: s.born, ok: s.ok, feed: s.feed, errors: s.errors, coins });
+    return Response.json({ now: Date.now(), lastTick: s.lastTick, tickMs: s.tickMs, rpcOk: s.rpcOk, rpcFailed: s.rpcFailed, born: s.born, discord: s.discord, ok: s.ok, feed: s.feed, errors: s.errors, coins });
   },
 };
