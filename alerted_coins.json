@@ -76,6 +76,14 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa": {
+    "alerted_at": "2027-01-01T04:36:13+00:00",
+    "liquidity": 67238.05,
+    "price": 0.3083,
+    "symbol": "BTW",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "bnb:0x4f2e45e2c31972b8e9d2da41d62a529465e07777": {
     "alerted_at": "2027-01-01T01:34:48+00:00",
     "danger_at": "2027-01-01T01:40:17+00:00",
