@@ -871,6 +871,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:D9gGtMzAm6ET22VDGngLWWaojtpTWu4nH59MYsYfXVwa": {
+    "alerted_at": "2027-01-01T16:19:41+00:00",
+    "liquidity": null,
+    "price": 4.003e-06,
+    "stats": {
+      "age_hours": 0.19230867756737602,
+      "buys": 478.0,
+      "h1": 129.0,
+      "on_launchpad": true,
+      "sells": 382.0,
+      "volume1": 26124.3
+    },
+    "symbol": "AIR",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DC9o2QStNGFrrt2DH4w4x1J5L6uYDnapSoaNdWBFpump": {
     "alerted_at": "2027-01-01T13:17:23+00:00",
     "liquidity": null,
