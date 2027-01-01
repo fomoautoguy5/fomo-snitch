@@ -598,6 +598,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4ZkrsyNJ6jFURT1a6yixmBXVQtwRP1VJaWTUNi3ppump": {
+    "alerted_at": "2027-01-01T12:32:51+00:00",
+    "liquidity": null,
+    "price": 6.923e-06,
+    "stats": {
+      "age_hours": 0.17132205618752375,
+      "buys": 1044.0,
+      "h1": 238.0,
+      "on_launchpad": true,
+      "sells": 804.0,
+      "volume1": 42378.25
+    },
+    "symbol": "Shoggoth",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
     "danger_at": "2027-01-01T03:35:14+00:00",
@@ -1048,7 +1064,9 @@
   "solana:A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": {
     "alerted_at": "2027-01-01T12:32:48+00:00",
     "liquidity": 21793.3,
+    "mega_at": "2027-01-01T12:35:29+00:00",
     "price": 6.913e-05,
+    "spike_at": "2027-01-01T12:35:29+00:00",
     "stats": {
       "age_hours": 9.430790376861891,
       "buys": 452.0,
@@ -1599,6 +1617,7 @@
   },
   "solana:EShzg9pKJERN3dNfxtCxV9RyYXGaMUeyni7SzL8U2wri": {
     "alerted_at": "2027-01-01T11:45:21+00:00",
+    "danger_at": "2027-01-01T12:35:28+00:00",
     "liquidity": null,
     "price": 1.176e-05,
     "stats": {
