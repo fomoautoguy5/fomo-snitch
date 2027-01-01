@@ -1565,6 +1565,22 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:6FuF6daoMU6EH18nA39c2UJfHQ2e4sPQRvYDRGBi5evH": {
+    "alerted_at": "2027-01-01T23:45:23+00:00",
+    "liquidity": 9148.85,
+    "price": 2.471e-05,
+    "stats": {
+      "age_hours": 0.3390584796667099,
+      "buys": 1012.0,
+      "h1": 4.5,
+      "on_launchpad": false,
+      "sells": 850.0,
+      "volume1": 47940.21
+    },
+    "symbol": "Peace",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:6HZ3vt7GmC2GisutZCDA6YKoKjZGHF27vqoQgCY9TMnu": {
     "alerted_at": "2027-01-01T22:07:16+00:00",
     "danger_at": "2027-01-01T22:10:23+00:00",
