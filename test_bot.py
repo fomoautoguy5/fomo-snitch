@@ -174,7 +174,7 @@ class Parsing(unittest.TestCase):
 
     def test_trending_lists_take_turns_within_the_limit(self):
         scans = [[chain for chain, _ in bot.trending_lists(i * 60)] for i in range(3)]
-        self.assertTrue(all(len(s) == 5 and s[:4] == ["solana", "solana", "solana", "bnb"] for s in scans))
+        self.assertTrue(all(len(s) == 4 and s[:3] == ["solana", "solana", "bnb"] for s in scans))
         self.assertEqual([sum(c in s for s in scans) for c in ("base", "ethereum", "monad")], [1, 1, 1])
 
     def test_price_text(self):
@@ -332,7 +332,7 @@ class FakeApi(BaseHTTPRequestHandler):
             return self.reply(200, {"result": {address.lower(): s.goplus}})
         if kind == "latest":
             return self.reply(200, {"pairs": s.search})
-        if self.path.endswith("/new_pools"):
+        if "/new_pools" in self.path:
             return self.reply(200, {"data": s.new.get(self.path.split("/")[2], [])})
         if kind == "networks":
             return self.reply(200, {"data": s.trending.get(self.path.split("/")[2], [])})
@@ -629,6 +629,36 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(post["embeds"][0]["color"], 0xFFD700 if clean else bot.TIERS[6][1])
             self.assertEqual(post["embeds"][0]["title"].startswith("🌟"), clean)
         self.assertEqual(len(self.api.posts), 2)
+
+    def test_fresh_graduate_is_found_without_any_list(self):
+        coin = lambda name, dex, liquidity: pair(name, h1=50, liquidity=liquidity, age_hours=0.2, dexId=dex, volume={"h24": 9e4, "h1": 5e4},
+                                                 txns={"h1": {"buys": 200, "sells": 100}})
+        memory = self.state.with_name("new_coins.json")
+        memory.write_text(json.dumps({"solana:Mem": time.time() - 900, "solana:Old": time.time() - 4000, "solana:Curve": time.time() - 900,
+                                      "bnb:0x1": time.time()}), encoding="utf-8")
+        before = memory.read_bytes()
+        self.api.new = {"solana": [self.new_pool("solana", "Now", 1)]}
+        self.api.batch = self.api.full = {f"solana/{n}": [coin(n, "pumpswap", 25e3), coin(n, "pumpfun", 0)] for n in ("Mem", "Old", "Now")}
+        self.api.batch["solana/Curve"] = [coin("Curve", "pumpfun", 0)]
+        self.run_bot()
+        self.run_bot()
+        sent = sorted(p["embeds"][0]["url"].rsplit("/", 1)[-1] for p in self.api.posts)
+        self.assertEqual(sent, ["Mem", "Now"])
+        self.assertEqual(memory.read_bytes(), before)
+        memory.write_text("broken", encoding="utf-8")
+        self.api.broken = {"networks"}
+        self.assertEqual(self.run_bot(), 0)
+
+    def test_at_most_three_graduates_per_scan(self):
+        names = [f"G{i}" for i in range(5)]
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": n} for n in names]
+        self.api.batch = self.api.full = {f"solana/{n}": [
+            pair(n, h1=50, liquidity=25e3, age_hours=0.2, dexId=dex, volume={"h24": 9e4, "h1": 2e4 + i},
+                 txns={"h1": {"buys": 200, "sells": 100}}) for dex in ("pumpswap", "pumpfun")] for i, n in enumerate(names)}
+        self.run_bot()
+        self.assertEqual({p["embeds"][0]["url"].rsplit("/", 1)[-1] for p in self.api.posts}, {"G4", "G3", "G2"})
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 5)
 
     def test_clean_graduates_are_sent_first(self):
         coin = lambda name, dex, liquidity: pair(name, h1=50, liquidity=liquidity, age_hours=1, dexId=dex, volume={"h24": 9e5, "h1": 1e5},

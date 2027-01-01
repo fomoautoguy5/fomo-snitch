@@ -46,13 +46,13 @@ GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": 
 
 
 def trending_lists(now):
-    """Five lists per scan, because GeckoTerminal blocks a sixth quick request.
+    """Four lists per scan. With fresh_graduates() that makes five, and GeckoTerminal blocks a sixth quick request.
 
-    The 5 minute lists come first because they catch Solana coins within minutes of graduating.
+    The 5 minute list comes first because it catches Solana coins within minutes of graduating.
     Base, Ethereum and Monad take turns, one per minute.
     """
     turn = ("base", "ethereum", "monad")[int(now // 60) % 3]
-    return [("solana", "5m"), ("solana", "5m&page=2"), ("solana", "1h"), ("bnb", "1h"), (turn, "1h")]
+    return [("solana", "5m"), ("solana", "1h"), ("bnb", "1h"), (turn, "1h")]
 
 
 # Tiers are checked in number order, except GRADUATED, which comes right after 1 and 2.
@@ -130,6 +130,7 @@ GRADUATED_HOURS = 6
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
 NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
+GRADUATED_MAX_ALERTS = 3  # per scan, most traded first; the rest get another chance a minute later
 NEW_MAX_ALERTS = 2      # per scan, most traded first
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
@@ -783,6 +784,8 @@ def is_young(t):
 
 def check_coin(t, tier):
     """Return (scam flags, locked, reason to block this alert or None)."""
+    if is_young(t) and t["side_pool"] and not t["on_launchpad"]:
+        return None, False, "liquidity can be pulled out"  # already certain, so save the lookup
     flags, locked = scam_check(t), None
     if is_young(t):
         locked = liquidity_locked(t, flags)
@@ -1097,26 +1100,72 @@ def warnings(t, scanned_pairs, flags, locked):
 
 def fetch_new_coins(now):
     """Return {token_key: created_seconds} for pools opened in the last hour."""
+    # Solana fills more than a page a minute, so it gets two. Ethereum and Monad are slow, so they take turns.
+    lists = [("solana", 1), ("solana", 2), ("bnb", 1), ("base", 1), (("ethereum", "monad")[int(now // 60) % 2], 1)]
     found, failures = {}, 0
-    for chain, network in GECKO_NETWORKS.items():
+    for chain, page in lists:
         try:
-            rows = dig(request_json(f"{GECKO_API}/networks/{network}/new_pools", attempts=3), "data")
+            found.update(new_pools(chain, page, now, attempts=3))
         except Exception as err:
             failures += 1
             print(f"WARNING: {chain} new coin list failed: {err}")
-            continue
-        for row in rows if isinstance(rows, list) else []:
-            token_id = dig(row, "relationships", "base_token", "data", "id")
-            address = token_id.partition("_")[2] if isinstance(token_id, str) else ""
-            try:
-                created = datetime.fromisoformat(dig(row, "attributes", "pool_created_at").replace("Z", "+00:00")).timestamp()
-            except (AttributeError, TypeError, ValueError):
-                continue
-            if re.fullmatch(r"[A-Za-z0-9]+", address) and now - created <= NEW_MINUTES[1] * 60:
-                found[token_key(chain, address)] = int(created)
-    if failures == len(GECKO_NETWORKS):
+    if failures == len(lists):
         raise RuntimeError("every new coin list failed")
     return found
+
+
+def new_pools(chain, page, now, attempts):
+    """One page of GeckoTerminal's newest pools as {token_key: created_seconds}."""
+    found = {}
+    rows = dig(request_json(f"{GECKO_API}/networks/{GECKO_NETWORKS[chain]}/new_pools?page={page}", attempts=attempts), "data")
+    for row in rows if isinstance(rows, list) else []:
+        token_id = dig(row, "relationships", "base_token", "data", "id")
+        address = token_id.partition("_")[2] if isinstance(token_id, str) else ""
+        try:
+            created = datetime.fromisoformat(dig(row, "attributes", "pool_created_at").replace("Z", "+00:00")).timestamp()
+        except (AttributeError, TypeError, ValueError):
+            continue
+        if re.fullmatch(r"[A-Za-z0-9]+", address) and now - created <= NEW_MINUTES[1] * 60:
+            found[token_key(chain, address)] = int(created)
+    return found
+
+
+def fresh_graduates(state, now):
+    """Solana addresses from the last hour of new coins that now trade in a normal pool.
+
+    Trending lists can take many minutes to show a coin that just graduated. The new coin scan has usually seen it already.
+    """
+    try:
+        memory = load_state(NEW_COINS_FILE)
+    except (OSError, ValueError) as err:  # only a helper, so it must never stop the main scan
+        print(f"WARNING: new coin memory could not be read: {type(err).__name__}")
+        memory = {}
+    known = {key: at for key, at in memory.items() if now - (num(at) or 0) <= NEW_MINUTES[1] * 60}
+    try:
+        known.update(new_pools("solana", 1, now, attempts=1))
+    except Exception as err:
+        print(f"WARNING: solana new coin list failed: {err}")
+    addresses = [key.split(":", 1)[1] for key in known if key.startswith("solana:") and key not in state]
+
+    def look(batch):
+        try:
+            rows = request_json(f"{API}/tokens/v1/solana/{','.join(batch)}", attempts=2)
+        except Exception as err:
+            print(f"WARNING: a new solana coin batch failed: {err}")
+            return []
+        return own_pairs(rows, "solana", {token_key("solana", a) for a in batch})
+
+    found = {}
+    with ThreadPoolExecutor(LOOKUP_WORKERS) as pool:
+        for rows in pool.map(look, [addresses[i:i + BATCH_SIZE] for i in range(0, len(addresses), BATCH_SIZE)]):
+            for key, pair in rows:
+                t = summarize("solana", [pair], now)
+                # A little under the GRADUATED limits, because this first look may be a smaller pool.
+                if not t["on_launchpad"] and (t["liquidity"] or 0) >= 8_000 and (t["volume1"] or 0) >= 8_000:
+                    found[key.split(":", 1)[1]] = t["volume1"]
+    best = sorted(found, key=found.get, reverse=True)[:40]
+    print(f"Fresh graduates: {len(best)} of {len(addresses)} new solana coins")
+    return best
 
 
 def busy_coins(keys):
@@ -1206,6 +1255,10 @@ def main():
     tokens = fetch_active_tokens()
     now = time.time()
     add_watched(tokens, state, now)
+    listed = set(tokens.get("solana", []))
+    fresh = [a for a in fresh_graduates(state, now) if a not in listed]
+    if fresh:
+        tokens.setdefault("solana", []).extend(fresh)
     grouped, complete = fetch_pairs(tokens)
     print("Tokens to check: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
 
@@ -1254,6 +1307,8 @@ def main():
             if update:
                 alerts.append(update)
     alerts = limit_dont_buy(alerts, state, now)
+    graduates = sorted((a for a in alerts if a[0] == GRADUATED), key=lambda a: -a[2]["volume1"])
+    alerts = [a for a in alerts if a[0] != GRADUATED] + graduates[:GRADUATED_MAX_ALERTS]
     # Highlighted graduates go before the other graduates.
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), not alert[3]["content"].startswith("# "), alert[1]))
 

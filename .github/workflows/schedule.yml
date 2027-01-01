@@ -29,6 +29,13 @@ jobs:
           # Branch tip, not the triggering commit, so a queued run sees the newest state.
           ref: ${{ github.ref_name }}
 
+      # Only reads the other job's memory of new coins, to spot the ones that graduate.
+      - uses: actions/cache/restore@v5
+        with:
+          path: recent_new_coins.json
+          key: new-coins-${{ github.run_id }}-read
+          restore-keys: new-coins-
+
       - name: Send test message
         if: ${{ inputs.test_message }}
         env:
