@@ -1541,6 +1541,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:EXA7w6WrNXXmWKy7k1MSSL1GvhkMyDUfue6P2zKhpump": {
+    "alerted_at": "2027-01-01T12:00:27+00:00",
+    "liquidity": null,
+    "price": 1.01e-05,
+    "stats": {
+      "age_hours": 0.16868751347064972,
+      "buys": 268.0,
+      "h1": 463.0,
+      "on_launchpad": true,
+      "sells": 185.0,
+      "volume1": 33507.04
+    },
+    "symbol": "EWE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EYndZLtHuMiBEJvtNgrHwYM7tTTqz2V25qdpYGKarz2T": {
     "alerted_at": "2027-01-01T03:07:15+00:00",
     "danger_at": "2027-01-01T03:37:32+00:00",
@@ -1846,6 +1862,7 @@
   },
   "solana:GmsPWETgCxPhpuBLYCfR1WdhPvkZDqHwV8CZDCmWpump": {
     "alerted_at": "2027-01-01T09:09:15+00:00",
+    "danger_at": "2027-01-01T12:02:40+00:00",
     "liquidity": null,
     "price": 1.169e-05,
     "stats": {
@@ -1879,6 +1896,7 @@
   },
   "solana:Gs6EYXsj9VT3KWPPgg5YvNXjvK2jghcpiGJaFSt9pump": {
     "alerted_at": "2027-01-01T11:47:16+00:00",
+    "danger_at": "2027-01-01T12:02:41+00:00",
     "liquidity": null,
     "price": 4.572e-06,
     "stats": {
