@@ -401,6 +401,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": {
+    "alerted_at": "2027-01-01T07:22:14+00:00",
+    "liquidity": 67575.07,
+    "price": 0.0008994,
+    "stats": {
+      "age_hours": 54.89999802470207,
+      "buys": 1534.0,
+      "h1": 15.34,
+      "on_launchpad": false,
+      "sells": 1472.0,
+      "volume1": 102307.93
+    },
+    "symbol": "SIR",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
     "alerted_at": "2027-01-01T01:26:02+00:00",
     "danger_at": "2027-01-01T01:43:01+00:00",
