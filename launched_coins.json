@@ -935,6 +935,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:EJsyKVi7WD8ZrtHZV9569npjcDF19r8Xf3DQuerKpump": {
+    "alerted_at": "2027-01-01T16:21:21+00:00",
+    "liquidity": null,
+    "price": 4.392e-06,
+    "stats": {
+      "age_hours": 0.4215262018971973,
+      "buys": 470.0,
+      "h1": 155.0,
+      "on_launchpad": true,
+      "sells": 376.0,
+      "volume1": 25062.99
+    },
+    "symbol": "BCRAFT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EShzg9pKJERN3dNfxtCxV9RyYXGaMUeyni7SzL8U2wri": {
     "alerted_at": "2027-01-01T11:45:21+00:00",
     "liquidity": null,
