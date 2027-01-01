@@ -2747,6 +2747,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BoXy6RYTMj7zhStCMFDECJqpV3oqbH3wzACCo7Uzpump": {
+    "alerted_at": "2027-01-01T21:19:19+00:00",
+    "liquidity": 21436.74,
+    "price": 0.000118,
+    "stats": {
+      "age_hours": 0.4354051198561986,
+      "buys": 2039.0,
+      "h1": 93.02,
+      "on_launchpad": false,
+      "sells": 800.0,
+      "volume1": 108006.94
+    },
+    "symbol": "SII",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:BqEaBBRVp3JUrJB4nnnSSdQx5fab3s83LNrdxyExpump": {
     "alerted_at": "2027-01-01T15:28:26+00:00",
     "danger_at": "2027-01-01T15:37:17+00:00",
