@@ -2999,6 +2999,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:Ax7NXikq79A9zm93VD22qGsyhEHEa3hZcaTwTx3usCTA": {
+    "alerted_at": "2027-01-01T22:51:14+00:00",
+    "liquidity": 16029.8,
+    "price": 1.257e-05,
+    "stats": {
+      "age_hours": 0.0883043630917867,
+      "buys": 566.0,
+      "h1": 113.0,
+      "on_launchpad": false,
+      "sells": 347.0,
+      "volume1": 60797.96
+    },
+    "symbol": "SLOPCORE",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T22:51:14+00:00"
+  },
   "solana:B5oKtKyxY2b8sLRrA7MSrQSKtok5vnRPaNNGNcgpump": {
     "alerted_at": "2027-01-01T13:25:26+00:00",
     "danger_at": "2027-01-01T13:28:17+00:00",
