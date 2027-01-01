@@ -2565,6 +2565,7 @@
   },
   "solana:H28WBMArxNAx4ZMKFagxh2n9H6JqTcTL4ELfyZW4pump": {
     "alerted_at": "2027-01-01T13:44:45+00:00",
+    "danger_at": "2027-01-01T14:36:26+00:00",
     "liquidity": null,
     "price": 3.423e-06,
     "stats": {
