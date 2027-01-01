@@ -2476,6 +2476,7 @@
   },
   "solana:CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2": {
     "alerted_at": "2027-01-01T13:58:21+00:00",
+    "danger_at": "2027-01-01T17:42:23+00:00",
     "liquidity": 10005.08,
     "price": 2.854e-05,
     "stats": {
@@ -3447,6 +3448,22 @@
     "symbol": "AGENT4",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:Gv9WncZFRqoiGV8JDZDnUdbTabkVRHrmvNPrXgXCpump": {
+    "alerted_at": "2027-01-01T17:41:18+00:00",
+    "liquidity": null,
+    "price": 1.12e-05,
+    "stats": {
+      "age_hours": 0.1731094272931417,
+      "buys": 1161.0,
+      "h1": 443.0,
+      "on_launchpad": true,
+      "sells": 996.0,
+      "volume1": 59525.41
+    },
+    "symbol": "SAMO",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:H11S9ps6F5r832gh3nSfPC3WNaZTusndqCQRZrARpump": {
     "alerted_at": "2027-01-01T08:11:25+00:00",
