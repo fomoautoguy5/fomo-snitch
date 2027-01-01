@@ -2727,6 +2727,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:C8PTerK9RFKx6rAnF7RvdYLpT9SmuBMktfB6yqaBrhhm": {
+    "alerted_at": "2027-01-01T20:21:25+00:00",
+    "liquidity": 15090.06,
+    "price": 1.022e-05,
+    "stats": {
+      "age_hours": 0.03965726375579834,
+      "buys": 222.0,
+      "h1": 71.26,
+      "on_launchpad": false,
+      "sells": 213.0,
+      "volume1": 53114.78
+    },
+    "symbol": "BUDDHA",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T20:21:25+00:00"
+  },
   "solana:CEEwNMyvsG4hkLQV6JTrfnPCfftK2BJKDeK7mT5CTNFT": {
     "alerted_at": "2027-01-01T09:09:16+00:00",
     "danger_at": "2027-01-01T09:29:22+00:00",
