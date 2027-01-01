@@ -919,6 +919,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GDHu7a2xozVxK9BDtBkPdzMpwGKSJ8Fyx26UAtSDpump": {
+    "alerted_at": "2027-01-01T15:00:48+00:00",
+    "liquidity": null,
+    "price": 4.529e-06,
+    "stats": {
+      "age_hours": 0.19160047087404464,
+      "buys": 734.0,
+      "h1": 158.0,
+      "on_launchpad": true,
+      "sells": 559.0,
+      "volume1": 40718.61
+    },
+    "symbol": "MemeChat",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
     "alerted_at": "2027-01-01T07:45:20+00:00",
     "liquidity": null,
