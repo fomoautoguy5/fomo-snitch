@@ -487,6 +487,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:8BVKYDbbj23u7GCBuG4cUrspxTsJ5z9HRY1Mt8quPrfk": {
+    "alerted_at": "2027-01-01T17:00:37+00:00",
+    "liquidity": null,
+    "price": 3.817e-06,
+    "stats": {
+      "age_hours": 0.8772708461019728,
+      "buys": 597.0,
+      "h1": 15.96,
+      "on_launchpad": true,
+      "sells": 513.0,
+      "volume1": 34476.46
+    },
+    "symbol": "TripleB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8GDWMkMYqy1Hi65thMap7yd65UZP2sMUJKv5mNivpump": {
     "alerted_at": "2027-01-01T13:55:26+00:00",
     "liquidity": null,
