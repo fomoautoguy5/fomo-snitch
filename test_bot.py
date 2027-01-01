@@ -80,10 +80,10 @@ class Tiers(unittest.TestCase):
         self.assertEqual(bot.classify(metrics(h1=25, buys=200, sells=100, age_hours=2, volume1=1e5, graduated_hours=1)), 2)
 
     def test_early_graduate(self):
-        base = metrics(liquidity=8e3, volume24=None, volume1=10e3, h1=0.1, h6=None, h24=None,
+        base = metrics(liquidity=8e3, volume24=None, volume1=5e3, h1=0.1, h6=None, h24=None,
                        buys=80, sells=100, buys5=10, age_hours=2, graduated_hours=1)
         self.check(base, 6, [{"h1": 900}, {"graduated_hours": 0.01}], [
-            {"graduated_hours": 1.1}, {"graduated_hours": None}, {"liquidity": 7_999}, {"volume1": 9_999}, {"h1": 0}, {"h1": None},
+            {"graduated_hours": 1.1}, {"graduated_hours": None}, {"liquidity": 7_999}, {"volume1": 4_999}, {"h1": 0}, {"h1": None},
             {"buys": 79}, {"buys": 29, "sells": 10}, {"buys5": 9}, {"buys5": None}])
         warned = ([], ["Hidden owner"])
         self.assertTrue(bot.graduate_allowed(base, ([], []), True))
