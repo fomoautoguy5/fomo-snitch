@@ -668,6 +668,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4N4T4mRsmv3miuGW7KNQQmP4QCvMMSBJyrvhJrd9pump": {
+    "alerted_at": "2027-01-01T15:31:18+00:00",
+    "liquidity": null,
+    "price": 2.213e-06,
+    "stats": {
+      "age_hours": 0.17922233356369865,
+      "buys": 861.0,
+      "h1": 7.94,
+      "on_launchpad": true,
+      "sells": 441.0,
+      "volume1": 29861.71
+    },
+    "symbol": "ART",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4NHeNWf17jdcZyGsDsKvWadqE79bbhJmipFThLN3pump": {
     "alerted_at": "2027-01-01T06:28:16+00:00",
     "danger_at": "2027-01-01T07:14:18+00:00",
@@ -1908,6 +1924,7 @@
   "solana:CS4R7VAHsJFPepYEfsmS7ijhsKi3z24TjEgoJTG7pump": {
     "alerted_at": "2027-01-01T15:25:19+00:00",
     "liquidity": 16303.71,
+    "milestone": 2,
     "price": 6.691e-05,
     "stats": {
       "age_hours": 0.16263996164004008,
