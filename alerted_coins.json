@@ -2493,6 +2493,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:98qJqapyTtaKJHV4pCb9v2tJDTEVC7y52aLYEPZDpump": {
+    "alerted_at": "2027-01-01T23:48:17+00:00",
+    "liquidity": 10635.13,
+    "price": 3.291e-05,
+    "stats": {
+      "age_hours": 0.06612358338303036,
+      "buys": 204.0,
+      "h1": 29.29,
+      "on_launchpad": false,
+      "sells": 110.0,
+      "volume1": 5063.58
+    },
+    "symbol": "HAMMER",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
     "alerted_at": "2027-01-01T16:50:30+00:00",
     "danger_at": "2027-01-01T17:31:25+00:00",
