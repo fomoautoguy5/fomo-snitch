@@ -1658,6 +1658,7 @@
     "liquidity": 10639.58,
     "milestone": 2,
     "price": 3.177e-05,
+    "spike_at": "2027-01-01T20:13:33+00:00",
     "stats": {
       "age_hours": 0.1546876660320494,
       "buys": 1094.0,
@@ -3010,6 +3011,22 @@
     "symbol": "GI",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:D4SFv2JKehB78V1cuD2hsVzc41Gw8HLndsjp9pWtpump": {
+    "alerted_at": "2027-01-01T20:12:24+00:00",
+    "liquidity": null,
+    "price": 1.008e-05,
+    "stats": {
+      "age_hours": 0.17993670993381075,
+      "buys": 659.0,
+      "h1": 457.0,
+      "on_launchpad": true,
+      "sells": 463.0,
+      "volume1": 35444.48
+    },
+    "symbol": "DexPaid",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:D9gGtMzAm6ET22VDGngLWWaojtpTWu4nH59MYsYfXVwa": {
     "alerted_at": "2027-01-01T16:19:41+00:00",
