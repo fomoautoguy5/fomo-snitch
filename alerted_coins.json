@@ -337,6 +337,7 @@
   },
   "solana:21EBsA6ujJc49hcDXorqi4h8rzCaAEyR8sJt6shgpump": {
     "alerted_at": "2027-01-01T13:52:19+00:00",
+    "danger_at": "2027-01-01T14:44:18+00:00",
     "liquidity": null,
     "price": 5.525e-06,
     "stats": {
@@ -370,6 +371,7 @@
   },
   "solana:29Sga1aaBPAGpNfEk9Jqo8xmBLFh1fWkzTpTJt3Spump": {
     "alerted_at": "2027-01-01T14:31:42+00:00",
+    "danger_at": "2027-01-01T14:44:19+00:00",
     "liquidity": null,
     "price": 2.956e-06,
     "stats": {
@@ -761,6 +763,23 @@
     "symbol": "oracle",
     "tier": 5,
     "tier_name": "BREAKOUT"
+  },
+  "solana:4tcUUQCgdSpUqTRuyt8vYzoQKw2bWEw5J3uukgxxoTg5": {
+    "alerted_at": "2027-01-01T14:44:20+00:00",
+    "liquidity": 25979.41,
+    "price": 3.22e-05,
+    "stats": {
+      "age_hours": 0.9828979331254959,
+      "buys": 2774.0,
+      "h1": 454.0,
+      "on_launchpad": false,
+      "sells": 668.0,
+      "volume1": 88681.98
+    },
+    "symbol": "faucet",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T14:44:20+00:00"
   },
   "solana:512LkhRZDrMhNiuDSgV2txuqb9FRGj2iY5NosiNnpump": {
     "alerted_at": "2027-01-01T11:25:22+00:00",
