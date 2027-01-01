@@ -239,6 +239,14 @@ class ScamCheck(unittest.TestCase):
                 self.assertEqual("🔒 Liquidity locked" in text, bool(locked))
 
 
+    def test_only_clean_coins_count_as_clean(self):
+        self.assertTrue(bot.is_clean(([], []), True, bot.scam_line(([], []), True)))
+        self.assertTrue(bot.is_clean(([], []), True, bot.copycat_text(3, 0)))  # small copies are normal
+        for flags, locked, warning in ((None, True, None), (([], ["Hidden owner"]), True, None), ((["Bad"], []), True, None),
+                                       (([], []), None, None), (([], []), False, None), (([], []), True, bot.copycat_text(3, 1))):
+            self.assertFalse(bot.is_clean(flags, locked, warning), (flags, locked, warning))
+
+
 class FakeApi(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -544,7 +552,23 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("Blocked solana:Fake: liquidity can be pulled out", self.log)
         self.api.batch = self.api.full = {"solana/Fake": [coin("pumpswap", 25e3), coin("pumpfun", 0)]}
         self.run_bot()
-        self.assertEqual([p["content"].split(" (")[0] for p in self.api.posts], ["🎓 GRADUATED"])
+        self.assertEqual([p["content"].split("\n")[-1].split(" (")[0] for p in self.api.posts], ["🎓 GRADUATED"])
+
+    def test_clean_graduated_alert_is_highlighted(self):
+        coin = lambda dex, liquidity: pair("Grad", h1=50, liquidity=liquidity, age_hours=1, dexId=dex, volume={"h24": 9e5, "h1": 1e5},
+                                           txns={"h1": {"buys": 200, "sells": 100}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Grad"}]
+        self.api.batch = self.api.full = {"solana/Grad": [coin("pumpswap", 25e3), coin("pumpfun", 0)]}
+        for risks, clean in (([], True), ([{"name": "Mutable metadata", "level": "warn"}], False)):
+            self.api.rugcheck = {"score": 1, "risks": risks}
+            self.state.unlink(missing_ok=True)
+            self.run_bot()
+            post = self.api.posts[-1]
+            self.assertEqual(post["content"].startswith("# 🌟 NO SCAM SIGNS FOUND 🌟\n🎓 GRADUATED (HIGH RISK): TOK"), clean)
+            self.assertTrue(post["content"].endswith("@everyone"))
+            self.assertEqual(post["embeds"][0]["color"], 0xFFD700 if clean else bot.TIERS[6][1])
+            self.assertEqual(post["embeds"][0]["title"].startswith("🌟"), clean)
+        self.assertEqual(len(self.api.posts), 2)
 
     def test_sell_simulation_is_combined_with_goplus(self):
         token = metrics(chain="bnb", address=self.A)
@@ -617,7 +641,7 @@ class EndToEnd(unittest.TestCase):
         self.api.batch = self.api.full = {"solana/Pad": [pad, self.launch("Pad", txns=busy, dexId="pumpswap")]}
         self.run_bot()
         self.run_bot()
-        self.assertEqual([p["content"].split(" (")[0] for p in self.api.posts], ["🆕 JUST LAUNCHED", "🎓 GRADUATED"])
+        self.assertEqual([p["content"].split("\n")[-1].split(" (")[0] for p in self.api.posts], ["🆕 JUST LAUNCHED", "🎓 GRADUATED"])
 
     def test_launched_alerts_use_their_own_channel(self):
         second = bot.os.environ["DISCORD_WEBHOOK"] + "2"

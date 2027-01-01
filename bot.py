@@ -794,6 +794,18 @@ def build_message(t, tier, upgraded=False, reason=None, warning=None):
     }
 
 
+def is_clean(flags, locked, warning):
+    """True when every scam check answered, nothing was found, and no bigger coin has the same name."""
+    return flags == ([], []) and locked is True and "COPYCAT RISK" not in (warning or "")
+
+
+def highlight(message):
+    """Make a clean graduated coin stand out: big banner, gold colour and a star in the title."""
+    embed = message["embeds"][0]
+    return {**message, "content": f"# 🌟 NO SCAM SIGNS FOUND 🌟\n{message['content']}",
+            "embeds": [{**embed, "title": f"🌟 {embed['title']}", "color": 0xFFD700}]}
+
+
 def send_test(webhook):
     """Send an example alert, so the test covers the same layout as a real one."""
     example = {
@@ -810,7 +822,8 @@ def send_test(webhook):
         channels.setdefault(channel(tier, webhook)[1], []).append(TIERS[tier][0])
     intro = message["content"]
     for url, names in channels.items():
-        request_json(url, {**message, "content": f"{intro}\n**This channel gets:** {', '.join(names)}"})
+        sample = {**message, "content": f"{intro}\n**This channel gets:** {', '.join(names)}"}
+        request_json(url, highlight(sample) if TIERS[GRADUATED][0] in names else sample)
     print(f"Tested {len(channels)} channels")
 
 
@@ -1023,8 +1036,11 @@ def main():
                 print(f"Blocked {key}: {blocked}")
                 continue
             note = graduated_note(token) if tier == GRADUATED else None
-            alerts.append((tier, key, token, build_message(
-                token, tier, previous is not None, note, warnings(token, scanned_pairs, flags, locked))))
+            warning = warnings(token, scanned_pairs, flags, locked)
+            message = build_message(token, tier, previous is not None, note, warning)
+            if tier == GRADUATED and is_clean(flags, locked, warning):
+                message = highlight(message)
+            alerts.append((tier, key, token, message))
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
 
     sent, failed = deliver(alerts, state, webhook, dry_run)
