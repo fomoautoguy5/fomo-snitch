@@ -318,6 +318,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:21EBsA6ujJc49hcDXorqi4h8rzCaAEyR8sJt6shgpump": {
+    "alerted_at": "2027-01-01T13:52:19+00:00",
+    "liquidity": null,
+    "price": 5.525e-06,
+    "stats": {
+      "age_hours": 0.1703212779098087,
+      "buys": 920.0,
+      "h1": 138.0,
+      "on_launchpad": true,
+      "sells": 628.0,
+      "volume1": 37182.64
+    },
+    "symbol": "Skynet",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump": {
     "alerted_at": "2027-01-01T05:47:19+00:00",
     "danger_at": "2027-01-01T05:52:13+00:00",
@@ -581,6 +597,23 @@
     "symbol": "LeanWave",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:4PeyYGfut9c8YakHonYhek9YVifwATefNAmrL2FPW1GB": {
+    "alerted_at": "2027-01-01T13:53:24+00:00",
+    "liquidity": 19410.42,
+    "price": 1.627e-05,
+    "stats": {
+      "age_hours": 0.1271963149971432,
+      "buys": 841.0,
+      "h1": 169.0,
+      "on_launchpad": false,
+      "sells": 841.0,
+      "volume1": 173064.12
+    },
+    "symbol": "HNY",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T13:53:24+00:00"
   },
   "solana:4RKs3Qd43hNrqXZwYrWh9mEcL27zgzBE4dxNoP7qh5dQ": {
     "alerted_at": "2027-01-01T06:39:11+00:00",
