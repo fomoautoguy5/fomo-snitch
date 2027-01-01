@@ -919,6 +919,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DX9vJPtawgmMaxjQC5CC4cJ7D9Rn7T86mEZCJfVHpump": {
+    "alerted_at": "2027-01-01T16:31:29+00:00",
+    "liquidity": null,
+    "price": 1.332e-05,
+    "stats": {
+      "age_hours": 0.1754849602116479,
+      "buys": 931.0,
+      "h1": 476.0,
+      "on_launchpad": true,
+      "sells": 662.0,
+      "volume1": 52328.14
+    },
+    "symbol": "GAPE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DftkQ59XKTVAfPfaKNnCzisWntq5wTpmyvyFDUy2Xypy": {
     "alerted_at": "2027-01-01T10:34:16+00:00",
     "liquidity": null,
