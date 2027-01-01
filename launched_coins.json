@@ -1,1 +1,10 @@
-{}
+{
+  "bnb:0x00d94090c0c46dc3bccb91393f02eb28287b70ea": {
+    "alerted_at": "2027-01-01T04:09:13+00:00",
+    "liquidity": 20507.63,
+    "price": 7.011e-05,
+    "symbol": "CYC\ud83d\udc8e",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  }
+}
