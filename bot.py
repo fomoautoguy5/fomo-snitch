@@ -119,6 +119,9 @@ RUGCHECK_API = "https://api.rugcheck.xyz/v1"   # free scam checks for Solana
 GOPLUS_API = "https://api.gopluslabs.io/api/v1"  # free scam checks for the other chains, about 5 a minute
 HONEYPOT_API = "https://api.honeypot.is/v2"    # free; simulates selling the coin
 EVM_CHAIN_IDS = {"ethereum": 1, "bnb": 56, "base": 8453, "monad": 143}
+EVM_RPC = {chain: f"https://{name}-rpc.publicnode.com" for chain, name in  # free, read-only blockchain access
+           (("ethereum", "ethereum"), ("bnb", "bsc"), ("base", "base"))}
+YOUNG_HOURS = 7 * 24  # coins younger than this must have locked liquidity
 HONEYPOT_CHAINS = ("ethereum", "bnb", "base")
 BLOCKED_TIERS = (3, GRADUATED, LAUNCHED)  # new coins with a serious red flag are not alerted at all
 COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
@@ -333,6 +336,9 @@ def summarize(chain, pairs, now, complete=True):
         "sells5": num(dig(best, "txns", "m5", "sells")),
         "age_hours": age_hours,
         "on_launchpad": dig(best, "dexId") in LAUNCHPADS,
+        "pool": dig(best, "pairAddress"),
+        # Meteora launches with their main pool on PumpSwap are a known trick: that pool can be emptied at any time.
+        "side_pool": dig(best, "dexId") == "pumpswap" and any(dig(p, "dexId") == "meteoradbc" for p in pairs),
         "graduated_hours": graduated_hours(chain, pairs, now) if complete else None,
     }
 
@@ -579,7 +585,57 @@ def goplus_flags(data):
     return serious, minor
 
 
-def scam_line(flags):
+def burned_share(chain, pool):
+    """Share of a pool's ownership tokens sent to dead addresses, or None if the pool has no such tokens."""
+    def call(data):
+        result = dig(request_json(EVM_RPC[chain], {"jsonrpc": "2.0", "id": 1, "method": "eth_call",
+                                                   "params": [{"to": pool, "data": data}, "latest"]}, attempts=2), "result")
+        return int(result, 16) if isinstance(result, str) and re.fullmatch(r"0x[0-9a-fA-F]+", result) else None
+
+    supply = call("0x18160ddd")  # totalSupply()
+    if not supply:
+        return None
+    dead = [call("0x70a08231" + address.rjust(64, "0")) for address in ("0", "dead")]  # balanceOf(address)
+    return sum(amount or 0 for amount in dead) / supply
+
+
+def liquidity_locked(t, flags):
+    """True when nobody can pull the money out, False when somebody can, None when it cannot be confirmed."""
+    if t["on_launchpad"]:
+        return True  # held by the launchpad itself
+    if t["side_pool"]:
+        return False
+    if t["chain"] == "solana":
+        return None if flags is None else "Liquidity not locked" not in flags[1]
+    if t["chain"] not in EVM_RPC or not re.fullmatch(r"0x[0-9a-fA-F]{40}", str(t["pool"])):
+        return None
+    try:
+        share = burned_share(t["chain"], t["pool"])
+    except Exception as err:
+        print(f"WARNING: liquidity check failed: {type(err).__name__}")
+        return None
+    return None if share is None else share >= 0.9
+
+
+def is_young(t):
+    return t["age_hours"] is None or t["age_hours"] < YOUNG_HOURS
+
+
+def check_coin(t, tier):
+    """Return (scam flags, locked, reason to block this alert or None)."""
+    flags, locked = scam_check(t), None
+    if is_young(t):
+        locked = liquidity_locked(t, flags)
+        if locked is not True:
+            return flags, locked, "liquidity can be pulled out" if locked is False else "could not confirm locked liquidity"
+    if flags and flags[0] and (tier in BLOCKED_TIERS or is_young(t)):
+        return flags, locked, ", ".join(flags[0])
+    return flags, locked, None
+
+
+def scam_line(flags, locked=None):
+    if locked:
+        return "🔒 Liquidity locked\n" + scam_line(flags)
     if flags is None:
         return "🛡️ Scam check: no data yet, be extra careful"
     serious, minor = flags
@@ -744,7 +800,7 @@ def send_test(webhook):
         "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
         "buys": 20, "sells": 10, "buys5": 9, "sells5": 4, "age_hours": 72,
     }
-    message = build_message(example, 4, warning=f"{copycat_text(3, 1)}\n{scam_line(([], ['Liquidity not locked']))}")
+    message = build_message(example, 4, warning=f"{copycat_text(3, 1)}\n{scam_line(([], []), True)}")
     message["allowed_mentions"] = {"parse": []}  # a test should not ping the server
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
@@ -806,6 +862,8 @@ def deliver(alerts, state, webhook, dry_run, path=None):
                 "tier_name": TIERS[tier][0].split(" ", 1)[1],
                 "liquidity": token["liquidity"],
                 "price": token["price"],
+                # Kept so the rules can be tuned later from how each coin turned out.
+                "stats": {name: token[name] for name in ("age_hours", "volume1", "h1", "buys", "sells", "on_launchpad")},
                 "alerted_at": sent_at,
             }
         save_state(state, path)
@@ -814,8 +872,8 @@ def deliver(alerts, state, webhook, dry_run, path=None):
     return sent, failed
 
 
-def warnings(t, scanned_pairs, flags):
-    return "\n".join(filter(None, [copycat_warning(t, scanned_pairs), scam_line(flags)]))
+def warnings(t, scanned_pairs, flags, locked):
+    return "\n".join(filter(None, [copycat_warning(t, scanned_pairs), scam_line(flags, locked)]))
 
 
 # ---------- Brand-new coins ----------
@@ -892,16 +950,16 @@ def scan_new_coins(webhook, dry_run):
     alerts = []
     for key, token in passed:
         if len(alerts) < NEW_MAX_ALERTS and name_key(token["symbol"]) not in names:
-            flags = scam_check(token)
-            if flags and flags[0]:
-                print(f"Blocked {key}: {', '.join(flags[0])}")
+            flags, locked, blocked = check_coin(token, LAUNCHED)
+            if blocked:
+                print(f"Blocked {key}: {blocked}")
                 continue
             names.add(name_key(token["symbol"]))
             note = f"🆕 Launched {token['age_hours'] * 60:.0f} minutes ago, {money(token['volume1'])} traded in 1h"
             if token["on_launchpad"]:
                 note += "\n🐣 Still on its launchpad, not in open trading yet"
             alerts.append((LAUNCHED, key, token, build_message(
-                token, LAUNCHED, reason=note, warning=warnings(token, [], flags))))
+                token, LAUNCHED, reason=note, warning=warnings(token, [], flags, locked))))
     sent, failed = deliver(alerts, launched, webhook, dry_run, LAUNCHED_FILE)
     print(f"Watching {len(known)} new coins, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
@@ -959,13 +1017,13 @@ def main():
         # A coin first alerted on its launchpad (so without liquidity) is worth a second look once it graduates.
         just_graduated = tier == GRADUATED and previous == LAUNCHED and not entry.get("liquidity")
         if should_alert(tier, previous) or just_graduated:
-            flags = scam_check(token)
-            if tier in BLOCKED_TIERS and flags and flags[0]:
-                print(f"Blocked {key}: {', '.join(flags[0])}")
+            flags, locked, blocked = check_coin(token, tier)
+            if blocked:
+                print(f"Blocked {key}: {blocked}")
                 continue
             note = graduated_note(token) if tier == GRADUATED else None
             alerts.append((tier, key, token, build_message(
-                token, tier, previous is not None, note, warnings(token, scanned_pairs, flags))))
+                token, tier, previous is not None, note, warnings(token, scanned_pairs, flags, locked))))
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
 
     sent, failed = deliver(alerts, state, webhook, dry_run)

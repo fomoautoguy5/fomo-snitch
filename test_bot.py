@@ -267,6 +267,10 @@ class FakeApi(BaseHTTPRequestHandler):
     def do_POST(self):
         s = self.server
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/rpc":
+            data = body["params"][0]["data"]
+            amount = s.burned if data.endswith("dead") else 0 if data.startswith("0x70a08231") else 1000
+            return self.reply(200, {"error": "reverted"} if s.burned is None else {"result": hex(amount)})
         s.attempts += 1
         if s.discord != 204 or self.path in s.broken:
             return self.reply(404 if self.path in s.broken else s.discord)
@@ -276,7 +280,7 @@ class FakeApi(BaseHTTPRequestHandler):
 
 
 def pair(address, h1=12, liquidity=300e3, age_hours=500, **changes):
-    return {"baseToken": {"address": address, "symbol": "TOK"}, "liquidity": {"usd": liquidity},
+    return {"pairAddress": "0x" + "ab" * 20, "baseToken": {"address": address, "symbol": "TOK"}, "liquidity": {"usd": liquidity},
             "volume": {"h24": 2e6}, "priceChange": {"h1": h1, "h6": 5, "h24": 5},
             "txns": {"h1": {"buys": 20, "sells": 10}},
             "pairCreatedAt": time.time() * 1000 - age_hours * HOUR_MS, **changes}
@@ -289,7 +293,7 @@ class EndToEnd(unittest.TestCase):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
         self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
-        self.api.honeypot = None
+        self.api.honeypot, self.api.burned = None, 1000
         self.api.rugcheck, self.api.goplus = {"score": 1, "risks": []}, {"holder_count": "9"}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
@@ -304,6 +308,7 @@ class EndToEnd(unittest.TestCase):
         for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "GECKO_API", base),
                       mock.patch.object(bot, "RUGCHECK_API", base), mock.patch.object(bot, "GOPLUS_API", base),
                       mock.patch.object(bot, "HONEYPOT_API", base),
+                      mock.patch.object(bot, "EVM_RPC", dict.fromkeys(bot.EVM_RPC, base + "/rpc")),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
                       mock.patch.object(bot, "LAUNCHED_FILE", self.state.with_name("launched.json")),
@@ -492,9 +497,42 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("Blocked solana:Scout", self.log)
         self.assertEqual(len(self.api.posts), 1)
         self.assertIn("RED FLAGS: Creator history", self.api.posts[0]["embeds"][0]["description"])
-        self.api.rugcheck = None  # no data must not block
+        self.api.rugcheck = None  # a new coin needs proof, so no data blocks it until a later scan
         self.run_bot("--new")
-        self.assertIn("no data yet", self.api.posts[1]["embeds"][0]["description"])
+        self.assertIn("could not confirm locked liquidity", self.log)
+        self.api.rugcheck = {"score": 1, "risks": []}
+        self.run_bot("--new")
+        self.assertIn("🔒 Liquidity locked", self.api.posts[1]["embeds"][0]["description"])
+
+    def test_young_coins_need_locked_liquidity(self):
+        token = lambda **changes: {**bot.summarize("bnb", [pair(self.A, age_hours=5)], time.time()), **changes}
+        reason = lambda t, tier=4: bot.check_coin(t, tier)[2]
+        for burned, want in ((1000, None), (900, None), (899, "liquidity can be pulled out"), (0, "liquidity can be pulled out"),
+                             (None, "could not confirm locked liquidity")):
+            self.api.burned = burned
+            self.assertEqual(reason(token()), want, burned)
+        self.assertIsNone(reason(token(age_hours=168)))  # older coins are only marked
+        self.assertIsNone(reason(token(on_launchpad=True)))
+        self.assertEqual(reason(token(age_hours=None)), "could not confirm locked liquidity")
+        self.api.burned = 1000
+        self.assertEqual(reason(token(pool="0x" + "ab" * 32)), "could not confirm locked liquidity")
+        self.assertEqual(reason(token(chain="monad")), "could not confirm locked liquidity")
+        unlocked = {"score": 50, "risks": [{"name": "Large Amount of LP Unlocked", "level": "danger"}]}
+        solana = token(chain="solana", address="Abc")
+        self.assertIsNone(reason(solana))
+        self.api.rugcheck = unlocked
+        self.assertEqual(reason(solana), "liquidity can be pulled out")
+
+    def test_meteora_launch_with_a_pumpswap_side_pool_is_blocked(self):
+        coin = lambda dex, liquidity: pair("Fake", h1=50, liquidity=liquidity, age_hours=1, dexId=dex, volume={"h24": 9e5, "h1": 1e5},
+                                           txns={"h1": {"buys": 200, "sells": 100}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Fake"}]
+        self.api.batch = self.api.full = {"solana/Fake": [coin("pumpswap", 25e3), coin("meteoradbc", 0), coin("meteora", 5)]}
+        self.run_bot()
+        self.assertIn("Blocked solana:Fake: liquidity can be pulled out", self.log)
+        self.api.batch = self.api.full = {"solana/Fake": [coin("pumpswap", 25e3), coin("pumpfun", 0)]}
+        self.run_bot()
+        self.assertEqual([p["content"].split(" (")[0] for p in self.api.posts], ["🎓 GRADUATED"])
 
     def test_sell_simulation_is_combined_with_goplus(self):
         token = metrics(chain="bnb", address=self.A)
