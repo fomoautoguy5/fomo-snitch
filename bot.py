@@ -433,6 +433,24 @@ def graduate_allowed(t, flags, locked):
     return t["liquidity"] >= 20_000 and t["volume1"] >= 20_000 and t["buys"] >= 1.2 * t["sells"]
 
 
+def remember_whale(key, flags):
+    """Keep the warning about a huge wallet after it starts selling.
+
+    The warning disappears because the wallet is dumping, which is the worst moment to call a coin clean.
+    """
+    try:
+        first = dig(load_state(PAPER_FILE).get(key), "flags")
+    except (OSError, ValueError, AttributeError):  # only a helper, so it must never stop an alert
+        return flags
+    if not flags or not isinstance(first, list) or any(w.startswith("One wallet holds") for w in flags[0] + flags[1]):
+        return flags
+    for warning in (w for group in first if isinstance(group, list) for w in group):
+        held = re.fullmatch(r"One wallet holds (\d+)%", str(warning))
+        if held and int(held[1]) >= 20:
+            return flags[0], flags[1] + [f"A wallet that held {held[1]}% has been selling"]
+    return flags
+
+
 def looks_fake(t):
     """Bots trading tiny amounts with themselves. Real coins average $20 or more per trade."""
     trades = (t["buys"] or 0) + (t["sells"] or 0)
@@ -719,6 +737,7 @@ RUGCHECK_WORDS = {  # RugCheck's names in plain words
 WHAT_IT_MEANS = (  # start of a flag -> what could happen
     ("Linked wallets got", "They can all sell at once and crash it"),
     ("One wallet holds", "If they sell, the price crashes"),
+    ("A wallet that held", "It may still be dumping on buyers"),
     ("10 wallets hold", "If they sell, the price crashes"),
     ("A few wallets hold", "If they sell, the price crashes"),
     ("Liquidity not locked", "The owner can pull the money out at any time"),
@@ -1476,6 +1495,8 @@ def main():
                 if update:
                     alerts.append(update)
                 continue
+            if tier == GRADUATED:
+                flags = remember_whale(key, flags)
             if tier == GRADUATED and not graduate_allowed(token, flags, locked):
                 print(f"Waiting on {key}: its scam check has warnings, so it must pass the harder rules")
                 continue

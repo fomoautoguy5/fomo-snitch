@@ -734,6 +734,31 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(self.api.posts), 1)
         self.assertTrue(self.api.posts[0]["content"].startswith("# 🌟 NO SCAM SIGNS FOUND"))
 
+    def test_a_whale_that_starts_selling_is_remembered(self):
+        paper = self.state.with_name("paper.json")
+        coin = lambda dex, liquidity: pair("Smoke", h1=40, priceUsd="1", liquidity=liquidity, age_hours=0.2, dexId=dex, volume={"h24": 25e3, "h1": 25e3},
+                                           txns={"h1": {"buys": 300, "sells": 200}, "m5": {"buys": 90, "sells": 60}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Smoke"}]
+        self.api.batch = self.api.full = {"solana/Smoke": [coin("pumpswap", 14e3), coin("pumpfun", 0)]}
+        whale = {"name": "Single holder ownership", "level": "warn", "value": "36.0%"}
+        self.api.rugcheck = {"score": 1, "risks": [whale]}
+        self.run_bot()
+        self.assertEqual(json.loads(paper.read_text(encoding="utf-8"))["solana:Smoke"]["flags"], [[], ["One wallet holds 36%"]])
+        self.api.rugcheck = {"score": 1, "risks": []}  # it sold, so the scam check now looks clean
+        self.run_bot()
+        self.assertEqual(self.api.posts, [])
+        self.api.batch = self.api.full = {"solana/Smoke": [coin("pumpswap", 25e3), coin("pumpfun", 0)]}
+        self.run_bot()  # big enough for the harder rules, but never called clean
+        self.assertEqual(len(self.api.posts), 1)
+        self.assertNotIn("NO SCAM SIGNS", self.api.posts[0]["content"])
+        self.assertIn("A wallet that held 36% has been selling", self.api.posts[0]["embeds"][0]["description"])
+        for first, count in (([[], ["One wallet holds 19%"]], 0), ([["One wallet holds 58%"], []], 1), (None, 0), ("x", 0)):
+            paper.write_text(json.dumps({"solana:Smoke": {"flags": first}}), encoding="utf-8")
+            self.assertEqual(len(bot.remember_whale("solana:Smoke", ([], []))[1]), count, first)
+        self.assertIsNone(bot.remember_whale("solana:Smoke", None))
+        paper.write_text("broken", encoding="utf-8")
+        self.assertEqual(bot.remember_whale("solana:Smoke", ([], [])), ([], []))
+
     def test_linked_wallets_block_a_new_coin(self):
         coin = lambda dex: pair("Dump", h1=50, liquidity=25e3, age_hours=0.2, dexId=dex, volume={"h24": 9e4, "h1": 5e4},
                                 txns={"h1": {"buys": 200, "sells": 100}})
