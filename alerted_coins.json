@@ -72,6 +72,13 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0xfcc4d8c12f45064ce838ee279a55aa1f34eae031": {
+    "alerted_at": "2027-01-01T02:07:30+00:00",
+    "liquidity": 104216.52,
+    "symbol": "QQ\u4eba\u751f",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "ethereum:0x38e68a37e401f7271568cecaac63c6b1e19130b4": {
     "alerted_at": "2027-01-01T00:27:48+00:00",
     "liquidity": 2860078.2,
@@ -99,6 +106,13 @@
     "symbol": "P27",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": {
+    "alerted_at": "2027-01-01T02:05:30+00:00",
+    "liquidity": 132593.07,
+    "symbol": "PINO",
+    "tier": 4,
+    "tier_name": "HEADS UP"
   },
   "solana:6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": {
     "alerted_at": "2027-01-01T01:00:25+00:00",
