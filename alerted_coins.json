@@ -685,6 +685,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T11:46:25+00:00"
   },
+  "solana:3FKKtAfaMnzbdkXF2JKUzD8tmtwX9UAbMCisb8Hopump": {
+    "alerted_at": "2027-01-01T19:58:28+00:00",
+    "liquidity": 9329.02,
+    "price": 2.518e-05,
+    "stats": {
+      "age_hours": 12.510711787078115,
+      "buys": 549.0,
+      "h1": 2.88,
+      "on_launchpad": false,
+      "sells": 412.0,
+      "volume1": 25262.67
+    },
+    "symbol": "BUTTCOIN",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:3GAmijjvR5ALoGahLVwsG2K4iXJcKGUAArNe5uPkpump": {
     "alerted_at": "2027-01-01T03:56:13+00:00",
     "danger_at": "2027-01-01T04:42:26+00:00",
@@ -1463,6 +1479,7 @@
   },
   "solana:7bK4jRMa3aY85wJMQEQqWsmY9mmrRT32AFWZ23cBpump": {
     "alerted_at": "2027-01-01T19:39:09+00:00",
+    "danger_at": "2027-01-01T19:58:27+00:00",
     "liquidity": 29386.23,
     "mega_at": "2027-01-01T19:39:09+00:00",
     "price": 9.786e-05,
