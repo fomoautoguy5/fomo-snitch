@@ -5414,6 +5414,7 @@
   },
   "solana:cityaNPgbcg9hSp3LMCxZuEbgMJ6vhJTvR3wswvznSL": {
     "alerted_at": "2027-01-01T22:53:20+00:00",
+    "danger_at": "2027-01-01T22:57:20+00:00",
     "liquidity": 9504.76,
     "price": 2.505e-05,
     "stats": {
