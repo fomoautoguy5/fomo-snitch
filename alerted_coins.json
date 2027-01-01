@@ -1356,6 +1356,22 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:AjfBxCAoJo5eJd7PE7CFgfSGgH9wsu24ta8EJ4UEpump": {
+    "alerted_at": "2027-01-01T13:41:16+00:00",
+    "liquidity": 288170.92,
+    "price": 0.01935,
+    "stats": {
+      "age_hours": 29.528022652202182,
+      "buys": 2073.0,
+      "h1": 10.26,
+      "on_launchpad": false,
+      "sells": 699.0,
+      "volume1": 13413.2
+    },
+    "symbol": "UGR",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:Avn8xi7uKaASfmeduDMCo9woZRXfNVqCMQ7iQ3n8pump": {
     "alerted_at": "2027-01-01T11:57:42+00:00",
     "liquidity": 9682.88,
