@@ -810,6 +810,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:DHaY4FbHkdgEJSPY6kCvAzGJcPz4CfcMkSft6mE6nGhm": {
+    "alerted_at": "2027-01-01T08:45:21+00:00",
+    "liquidity": 30727.85,
+    "price": 0.0001749,
+    "stats": {
+      "age_hours": 0.3529549629820718,
+      "buys": 3023.0,
+      "h1": 1435.0,
+      "on_launchpad": false,
+      "sells": 1017.0,
+      "volume1": 225479.96
+    },
+    "symbol": "SYDNEY",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T08:45:21+00:00"
+  },
   "solana:DRux3V5TJxEEVVzPEbBn5W8cG9cx9pztGvhfpu1wkqgU": {
     "alerted_at": "2027-01-01T04:30:18+00:00",
     "danger_at": "2027-01-01T04:32:16+00:00",
@@ -1160,6 +1177,7 @@
   },
   "solana:H3FH4rThQxTukzh9LDHqRtVQpbmohJ72twfMSyLvpump": {
     "alerted_at": "2027-01-01T08:32:15+00:00",
+    "danger_at": "2027-01-01T08:45:20+00:00",
     "liquidity": null,
     "price": 1.296e-05,
     "stats": {
