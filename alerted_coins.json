@@ -1255,6 +1255,7 @@
   },
   "solana:7kvrunBusPb2pVsU5HKXaVV1kmdznvQNM8K4kp3Ppump": {
     "alerted_at": "2027-01-01T16:07:23+00:00",
+    "danger_at": "2027-01-01T16:26:22+00:00",
     "liquidity": null,
     "price": 7.855e-06,
     "stats": {
