@@ -143,8 +143,25 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0xdbef02ee0459439a3fddd113ea997b34ce0a7777": {
+    "alerted_at": "2027-01-01T08:43:43+00:00",
+    "liquidity": 84138.85,
+    "price": 0.000839,
+    "stats": {
+      "age_hours": 144.50428800026575,
+      "buys": 273.0,
+      "h1": 24.51,
+      "on_launchpad": false,
+      "sells": 244.0,
+      "volume1": 66774.54
+    },
+    "symbol": "GMC",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "bnb:0xf8a40ef58141b7954e96f24c59db3aa3d9447777": {
     "alerted_at": "2027-01-01T08:13:14+00:00",
+    "good_at": "2027-01-01T08:43:44+00:00",
     "liquidity": 304788.67,
     "price": 0.01155,
     "spike_at": "2027-01-01T08:24:15+00:00",
@@ -484,6 +501,7 @@
   },
   "solana:7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump": {
     "alerted_at": "2027-01-01T08:15:20+00:00",
+    "danger_at": "2027-01-01T08:43:42+00:00",
     "liquidity": 10419.42,
     "price": 3.103e-05,
     "stats": {
@@ -1182,6 +1200,22 @@
     "symbol": "MOONCOIN",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:e7t6zV15HLXkz5mYFUPD96wfbPaESDNWBuux3asP1Mt": {
+    "alerted_at": "2027-01-01T08:42:22+00:00",
+    "liquidity": null,
+    "price": 2.045e-06,
+    "stats": {
+      "age_hours": 0.2592209549744924,
+      "buys": 792.0,
+      "h1": 17.86,
+      "on_launchpad": true,
+      "sells": 657.0,
+      "volume1": 35511.56
+    },
+    "symbol": "FART",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump": {
     "alerted_at": "2027-01-01T06:00:38+00:00",
