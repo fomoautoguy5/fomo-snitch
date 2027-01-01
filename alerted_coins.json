@@ -572,6 +572,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7z1LLt2eRw898MQotcTeVGgi5cgKbA6beKLAETKtM7dA": {
+    "alerted_at": "2027-01-01T09:49:19+00:00",
+    "liquidity": 17457.88,
+    "price": 1.349e-05,
+    "stats": {
+      "age_hours": 0.05334568666087257,
+      "buys": 294.0,
+      "h1": 120.0,
+      "on_launchpad": false,
+      "sells": 276.0,
+      "volume1": 71888.84
+    },
+    "symbol": "POPPY",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T09:49:19+00:00"
+  },
   "solana:8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
     "alerted_at": "2027-01-01T00:35:25+00:00",
     "liquidity": 67457.25,
@@ -860,6 +877,22 @@
       "volume1": 39026.44
     },
     "symbol": "Zoe",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:CeKSvQQGJns5M5e9xQ3nsfuTLqHiQA1RNfoCQbXMpump": {
+    "alerted_at": "2027-01-01T09:48:17+00:00",
+    "liquidity": null,
+    "price": 1.06e-05,
+    "stats": {
+      "age_hours": 0.16985709018177456,
+      "buys": 788.0,
+      "h1": 506.0,
+      "on_launchpad": true,
+      "sells": 592.0,
+      "volume1": 45314.69
+    },
+    "symbol": "BASKET",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
