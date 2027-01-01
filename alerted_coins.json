@@ -1115,6 +1115,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7eDMHPWyAXNF2Co5qH8p9tsy5rYv6RfxGxFrMVEfZsAW": {
+    "alerted_at": "2027-01-01T15:45:21+00:00",
+    "liquidity": 40626.4,
+    "price": 0.0003034,
+    "stats": {
+      "age_hours": 0.6830921675761541,
+      "buys": 2270.0,
+      "h1": 2419.0,
+      "on_launchpad": false,
+      "sells": 1395.0,
+      "volume1": 285542.91
+    },
+    "symbol": "SAMOYED",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T15:45:21+00:00"
+  },
   "solana:7faZHtqsLvbAzMZaHM6Yi4qXrKQEAU5eMjBt4Ftrpump": {
     "alerted_at": "2027-01-01T12:56:17+00:00",
     "danger_at": "2027-01-01T13:10:25+00:00",
