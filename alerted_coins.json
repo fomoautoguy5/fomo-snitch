@@ -190,20 +190,20 @@
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "bnb:0x92aa03137385f18539301349dcfc9ebc923ffb10": {
-    "alerted_at": "2027-01-01T17:45:23+00:00",
-    "liquidity": 3415897.93,
-    "price": 0.01801,
+    "alerted_at": "2027-01-01T22:26:31+00:00",
+    "liquidity": 3486578.63,
+    "price": 0.0192,
     "stats": {
-      "age_hours": 14918.05397098581,
-      "buys": 380.0,
-      "h1": 19.44,
+      "age_hours": 14922.739627616009,
+      "buys": 565.0,
+      "h1": 9.3,
       "on_launchpad": false,
-      "sells": 157.0,
-      "volume1": 226095.12
+      "sells": 298.0,
+      "volume1": 267699.7
     },
     "symbol": "SKYAI",
-    "tier": 4,
-    "tier_name": "HEADS UP"
+    "tier": 1,
+    "tier_name": "SAFE TREND"
   },
   "bnb:0xaec945e04baf28b135fa7c640f624f8d90f1c3a6": {
     "alerted_at": "2027-01-01T00:27:49+00:00",
@@ -597,21 +597,20 @@
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:2a3h56nrvmazsszXV94mooazRw8kkcDpAuxwMFzSpump": {
-    "alerted_at": "2027-01-01T21:57:24+00:00",
-    "liquidity": null,
-    "milestone": 5,
-    "price": 7.781e-06,
+    "alerted_at": "2027-01-01T22:26:32+00:00",
+    "liquidity": 12902.63,
+    "price": 4.534e-05,
     "stats": {
-      "age_hours": 0.1704435744550493,
-      "buys": 560.0,
-      "h1": 348.0,
-      "on_launchpad": true,
-      "sells": 464.0,
-      "volume1": 28809.62
+      "age_hours": 0.6579609493414561,
+      "buys": 382.0,
+      "h1": 83.93,
+      "on_launchpad": false,
+      "sells": 414.0,
+      "volume1": 17786.61
     },
     "symbol": "CLAUDETERM",
-    "tier": 7,
-    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:2aFapjGw2zu1oPRKMSgkrQCChsrgWV9AFWBszciEnx9A": {
     "alerted_at": "2027-01-01T16:45:28+00:00",
@@ -2611,6 +2610,23 @@
     "symbol": "Tekius",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:A2LJhN7W2VJNUx1Zkmhq9z4GMgc3cpdfrA4PpfAnSkuw": {
+    "alerted_at": "2027-01-01T22:26:30+00:00",
+    "liquidity": 16473.95,
+    "price": 1.239e-05,
+    "stats": {
+      "age_hours": 0.04990539378590054,
+      "buys": 263.0,
+      "h1": 112.0,
+      "on_launchpad": false,
+      "sells": 260.0,
+      "volume1": 62548.44
+    },
+    "symbol": "CLAUDETERM",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T22:26:30+00:00"
   },
   "solana:A2QUs5M9s9y3DeQuk2f4ti9bPnyGtcKqEG686yU97VyY": {
     "alerted_at": "2027-01-01T09:41:23+00:00",
