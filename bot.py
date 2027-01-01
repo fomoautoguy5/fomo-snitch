@@ -28,6 +28,7 @@ STATE_FILE = Path(__file__).resolve().parent / "alerted_coins.json"
 # The two scans run at the same time, so each file is only ever written by one of them.
 LAUNCHED_FILE = Path(__file__).resolve().parent / "launched_coins.json"      # written by --new, read by both
 NEW_COINS_FILE = Path(__file__).resolve().parent / "recent_new_coins.json"  # --new's memory of the last hour
+PAPER_FILE = Path(__file__).resolve().parent / "paper_trades.json"  # pretend trades, used to tune the rules
 BATCH_SIZE = 30
 LOOKUP_WORKERS = 5
 LOOKUP_BUDGET = 90  # seconds; stops a slow API from using up the whole run
@@ -418,13 +419,22 @@ def early_graduate(t):
     hours, buys, sells = t.get("graduated_hours"), t["buys"], t["sells"]
     if None in (hours, t["liquidity"], t.get("volume1"), t["h1"], buys, sells, t.get("buys5")):
         return False
-    return (hours <= 1 and t["liquidity"] >= 8_000 and t["volume1"] >= 5_000 and t["h1"] > 0
+    return (hours <= 1 and t["liquidity"] >= 8_000 and t["volume1"] >= 10_000 and t["h1"] > 0
             and buys >= 30 and buys >= 0.8 * sells and t["buys5"] >= 10)
 
 
-def needs_spotless_check(t, tier):
-    """True for a graduate that only passed the easier rules."""
-    return tier == GRADUATED and classify({**t, "buys5": None}) != GRADUATED
+def graduate_allowed(t, flags, locked):
+    """The better the scam check, the easier the rules. Serious flags never get this far."""
+    if flags == ([], []) and locked is True:
+        return True
+    # Any warning at all: only when the coin is clearly bigger and buyers clearly lead.
+    return t["liquidity"] >= 20_000 and t["volume1"] >= 20_000 and t["buys"] >= 1.2 * t["sells"]
+
+
+def looks_fake(t):
+    """Bots trading tiny amounts with themselves. Real coins average $20 or more per trade."""
+    trades = (t["buys"] or 0) + (t["sells"] or 0)
+    return t["volume1"] is not None and trades >= 100 and t["volume1"] / trades < 10
 
 
 def launch_ok(t):
@@ -582,8 +592,11 @@ def dont_buy(key, t, flags, locked):
         return None
     note = f"⛔ Up {t['m5']:.0f}% in 5 minutes and {t['h1']:.0f}% in 1h"
     message = build_message(t, DONT_BUY, reason=note, warning=scam_line((serious + minor, [])))
-    message["content"] = message["content"].removesuffix(" @everyone")
-    return DONT_BUY, key, t, {**message, "allowed_mentions": {"parse": []}}
+    return DONT_BUY, key, t, without_ping(message)
+
+
+def without_ping(message):
+    return {**message, "content": message["content"].removesuffix(" @everyone"), "allowed_mentions": {"parse": []}}
 
 
 def limit_dont_buy(alerts, state, now):
@@ -833,6 +846,8 @@ def check_coin(t, tier):
     """Return (scam flags, locked, reason to block this alert or None)."""
     if is_young(t) and t["side_pool"] and not t["on_launchpad"]:
         return None, False, "liquidity can be pulled out"  # already certain, so save the lookup
+    if tier in BLOCKED_TIERS and looks_fake(t):
+        return None, None, "the trading looks fake"
     flags, locked = scam_check(t), None
     if is_young(t):
         locked = liquidity_locked(t, flags)
@@ -1286,11 +1301,68 @@ def scan_new_coins(webhook, dry_run):
             note = f"🆕 Launched {token['age_hours'] * 60:.0f} minutes ago, {money(token['volume1'])} traded in 1h"
             if token["on_launchpad"]:
                 note += "\n🐣 Still on its launchpad, not in open trading yet"
-            alerts.append((LAUNCHED, key, token, build_message(
-                token, LAUNCHED, reason=note, warning=warnings(token, [], flags, locked))))
+            message = build_message(token, LAUNCHED, reason=note, warning=warnings(token, [], flags, locked))
+            # Nearly all launchpad alerts crashed, so they are posted without a ping.
+            alerts.append((LAUNCHED, key, token, without_ping(message) if token["on_launchpad"] else message))
     sent, failed = deliver(alerts, launched, webhook, dry_run, LAUNCHED_FILE)
     print(f"Watching {len(known)} new coins, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
+
+
+# ---------- Pretend trades ----------
+
+PAPER_MINUTES = 60
+PAPER_CHECKS = (1, 2, 3, 5, 10, 15, 30, 45, 60)
+PAPER_LEVELS = (0.3, 0.5, 0.7, 0.8, 1.25, 1.5, 2, 3, 5, 10)
+PAPER_NEW = 8       # per scan, because each one needs a scam check
+PAPER_DAYS = 4
+
+
+def track_paper(grouped, complete, now):
+    """Pretend to buy every fresh Solana graduate, alerted or not, and note what its price does for an hour.
+
+    This shows which numbers winners really share, including for coins the rules skipped. No money is involved.
+    """
+    book = {key: e for key, e in load_state(PAPER_FILE).items() if now - e["at"] < PAPER_DAYS * 86400}
+    added = 0
+    for key in sorted(complete):
+        if added == PAPER_NEW or key in book or not key.startswith("solana:"):
+            continue
+        t = summarize("solana", grouped[key], now)
+        if (t["graduated_hours"] is None or t["graduated_hours"] > 0.5 or t["side_pool"] or not t["price"]
+                or (t["liquidity"] or 0) < 6_000 or (t["volume1"] or 0) < 3_000):
+            continue
+        flags = scam_check(t)
+        numbers = ("liquidity", "volume1", "volume5", "m5", "h1", "buys", "sells", "buys5", "sells5", "graduated_hours", "age_hours")
+        book[key] = {"symbol": t["symbol"][:20], "at": round(now), "price": None, "listed": t["price"], "stats": {n: t[n] for n in numbers},
+                     "flags": flags, "locked": liquidity_locked(t, flags), "path": {}, "hit": {}, "max": 1, "min": 1}
+        added += 1
+
+    active = [key for key, e in book.items() if now - e["at"] <= PAPER_MINUTES * 60 + 90]
+    for i in range(0, len(active), 50):
+        ids = [key.split(":", 1)[1] for key in active[i:i + 50]]
+        if i:
+            time.sleep(1.1)
+        prices = request_json(f"{LIVE_PRICE_API}?ids={','.join(ids)}", attempts=1, timeout=10)
+        for address in ids:
+            price = num(dig(prices, address, "usdPrice"))
+            if price:
+                note_price(book[f"solana:{address}"], price, now)
+    save_state(book, PAPER_FILE)
+    print(f"Pretend trades: {added} new, {len(active)} being watched, {len(book)} in total")
+
+
+def note_price(e, price, now):
+    if e["price"] is None:
+        e["price"] = price  # the live price, since that is what a buyer would pay
+    times, minute = price / e["price"], round((now - e["at"]) / 60, 1)
+    e["max"], e["min"] = max(e["max"], round(times, 3)), min(e["min"], round(times, 3))
+    for level in PAPER_LEVELS:
+        if str(level) not in e["hit"] and (times >= level if level > 1 else times <= level):
+            e["hit"][str(level)] = minute
+    for check in PAPER_CHECKS:
+        if str(check) not in e["path"] and minute >= check - 0.5:
+            e["path"][str(check)] = round(times, 3)
 
 
 # ---------- Main ----------
@@ -1354,8 +1426,8 @@ def main():
                 if update:
                     alerts.append(update)
                 continue
-            if needs_spotless_check(token, tier) and not (flags == ([], []) and locked is True):
-                print(f"Waiting on {key}: passed only the easier rules, and its scam check is not spotless")
+            if tier == GRADUATED and not graduate_allowed(token, flags, locked):
+                print(f"Waiting on {key}: its scam check has warnings, so it must pass the harder rules")
                 continue
             note = graduated_note(token) if tier == GRADUATED else None
             warning = warnings(token, scanned_pairs, flags, locked)
@@ -1379,6 +1451,11 @@ def main():
 
     sent, failed = deliver(alerts, state, webhook, dry_run)
     print(f"Checked {len(grouped)} tokens, {matched} matched a tier, {sent} alerts sent, {failed} failed")
+    if not dry_run:
+        try:
+            track_paper(grouped, complete, now)
+        except Exception as err:  # alerts matter more than statistics
+            print(f"WARNING: pretend trades failed: {type(err).__name__} {err}")
     return 1 if failed else 0
 
 

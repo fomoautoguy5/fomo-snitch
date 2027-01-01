@@ -10,6 +10,10 @@ on:
         description: Also send a test message to Discord
         type: boolean
         default: false
+      export_results:
+        description: Save the pretend trades as a download
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +39,13 @@ jobs:
           path: recent_new_coins.json
           key: new-coins-${{ github.run_id }}-read
           restore-keys: new-coins-
+
+      # Pretend trades, used to tune the rules.
+      - uses: actions/cache@v5
+        with:
+          path: paper_trades.json
+          key: paper-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: paper-
 
       - name: Send test message
         if: ${{ inputs.test_message }}
@@ -77,6 +88,14 @@ jobs:
             sleep $(( attempt * 2 ))
           done
           exit 1
+
+      - name: Export pretend trades
+        if: ${{ inputs.export_results }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-trades
+          path: paper_trades.json
+          retention-days: 7
 
   new-coins:
     runs-on: ubuntu-latest

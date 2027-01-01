@@ -75,14 +75,25 @@ class Tiers(unittest.TestCase):
         self.assertEqual(bot.classify(metrics(h1=25, buys=200, sells=100, age_hours=2, volume1=1e5, graduated_hours=1)), 2)
 
     def test_early_graduate(self):
-        base = metrics(liquidity=8e3, volume24=None, volume1=5e3, h1=0.1, h6=None, h24=None,
+        base = metrics(liquidity=8e3, volume24=None, volume1=10e3, h1=0.1, h6=None, h24=None,
                        buys=80, sells=100, buys5=10, age_hours=2, graduated_hours=1)
         self.check(base, 6, [{"h1": 900}, {"graduated_hours": 0.01}], [
-            {"graduated_hours": 1.1}, {"graduated_hours": None}, {"liquidity": 7_999}, {"volume1": 4_999}, {"h1": 0}, {"h1": None},
+            {"graduated_hours": 1.1}, {"graduated_hours": None}, {"liquidity": 7_999}, {"volume1": 9_999}, {"h1": 0}, {"h1": None},
             {"buys": 79}, {"buys": 29, "sells": 10}, {"buys5": 9}, {"buys5": None}])
-        self.assertTrue(bot.needs_spotless_check(base, 6))
-        self.assertFalse(bot.needs_spotless_check({**base, "liquidity": 10e3, "volume1": 10e3, "h1": 5, "buys": 90}, 6))
-        self.assertFalse(bot.needs_spotless_check(metrics(), 1))
+        warned = ([], ["Hidden owner"])
+        self.assertTrue(bot.graduate_allowed(base, ([], []), True))
+        self.assertFalse(bot.graduate_allowed(base, warned, True))
+        big = {**base, "liquidity": 20e3, "volume1": 20e3, "buys": 120, "sells": 100}
+        self.assertTrue(bot.graduate_allowed(big, warned, True))
+        for change in ({"liquidity": 19_999}, {"volume1": 19_999}, {"buys": 119}):
+            self.assertFalse(bot.graduate_allowed({**big, **change}, warned, True), change)
+
+    def test_fake_trading(self):
+        coin = lambda **changes: metrics(volume1=9_990, buys=600, sells=400, side_pool=False, on_launchpad=False, **changes)
+        self.assertTrue(bot.looks_fake(coin()))
+        self.assertEqual(bot.check_coin(coin(), 6)[2], "the trading looks fake")
+        for change in ({"volume1": 10_000}, {"volume1": None}, {"buys": 50, "sells": 49}, {"buys": None, "sells": None}):
+            self.assertFalse(bot.looks_fake({**coin(), **change}), change)
 
     def test_danger_limits(self):
         entry = {"liquidity": 100e3}
@@ -422,6 +433,7 @@ class EndToEnd(unittest.TestCase):
                       mock.patch.object(bot, "EVM_RPC", dict.fromkeys(bot.EVM_RPC, base + "/rpc")),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
+                      mock.patch.object(bot, "PAPER_FILE", self.state.with_name("paper.json")),
                       mock.patch.object(bot, "LAUNCHED_FILE", self.state.with_name("launched.json")),
                       mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", **dict.fromkeys(bot.CHANNELS.values(), "")}),
                       mock.patch.object(bot.time, "sleep")):
@@ -681,7 +693,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(self.run_bot(), 0)
 
     def test_easier_rules_need_a_spotless_scam_check(self):
-        coin = lambda dex: pair("Early", h1=2, liquidity=8500, age_hours=0.2, dexId=dex, volume={"h24": 6e3, "h1": 6e3},
+        coin = lambda dex: pair("Early", h1=2, liquidity=8500, age_hours=0.2, dexId=dex, volume={"h24": 1e4, "h1": 1e4},
                                 txns={"h1": {"buys": 60, "sells": 50}, "m5": {"buys": 30, "sells": 20}})
         self.api.boosts = [{"chainId": "solana", "tokenAddress": "Early"}]
         self.api.batch = self.api.full = {"solana/Early": [coin("pumpswap"), coin("pumpfun")]}
@@ -728,6 +740,27 @@ class EndToEnd(unittest.TestCase):
             self.assertFalse(bot.already_crashed(metrics(price=1)))
         with mock.patch.object(bot, "request_json", side_effect=OSError):
             self.assertFalse(bot.already_crashed(metrics(price=1)))
+
+    def test_pretend_trades(self):
+        paper = self.state.with_name("paper.json")
+        coin = lambda dex, liquidity=9e3: pair("Pap", h1=-20, liquidity=liquidity, age_hours=0.2, dexId=dex, priceUsd="1",
+                                               volume={"h24": 9e3, "h1": 9e3}, txns={"h1": {"buys": 90, "sells": 100}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Pap"}]
+        self.api.batch = self.api.full = {"solana/Pap": [coin("pumpswap"), coin("pumpfun")]}
+        self.api.live = {"Pap": {"usdPrice": 2}}
+        start = time.time()
+        for minutes, price in ((0, 2), (1, 3), (3, 4.2), (20, 0.5), (70, 50)):
+            self.api.live = {"Pap": {"usdPrice": price}}
+            with mock.patch.object(bot.time, "time", lambda: start + minutes * 60):
+                self.run_bot()
+        self.assertEqual(self.api.posts, [])  # the rules skip it, but it is still tracked
+        e = json.loads(paper.read_text(encoding="utf-8"))["solana:Pap"]
+        self.assertEqual((e["price"], e["max"], e["min"], e["flags"], e["locked"]), (2, 2.1, 0.25, [[], []], True))
+        self.assertEqual((e["hit"]["1.5"], e["hit"]["2"], e["hit"]["0.3"]), (1, 3, 20))
+        self.assertEqual((e["path"]["1"], e["path"]["3"], e["path"]["15"]), (1.5, 2.1, 0.25))
+        paper.write_text("broken", encoding="utf-8")
+        self.assertEqual(self.run_bot(), 0)
+        self.assertIn("pretend trades failed", self.log)
 
     def test_at_most_three_graduates_per_scan(self):
         names = [f"G{i}" for i in range(5)]
