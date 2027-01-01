@@ -40,10 +40,19 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 bot.py
 
+      # After the main alerts, because GeckoTerminal's limit makes this take about a minute.
+      - name: List brand-new coins
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 bot.py --new
+
       - name: Save alerted coins
         if: ${{ always() }}
         run: |
-          git add alerted_coins.json
+          git add alerted_coins.json new_coins.json
           last_commit=$(git log -1 --format=%ct)
           if ! git diff --cached --quiet; then
             message="Update alerted coins [skip ci]"

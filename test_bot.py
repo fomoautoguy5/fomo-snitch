@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 import unittest
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
@@ -206,6 +207,8 @@ class FakeApi(BaseHTTPRequestHandler):
             return self.reply(400)
         if kind == "latest":
             return self.reply(200, {"pairs": s.search})
+        if self.path.endswith("/new_pools"):
+            return self.reply(200, {"data": s.new.get(self.path.split("/")[2], [])})
         if kind == "networks":
             return self.reply(200, {"data": s.trending.get(self.path.split("/")[2], [])})
         if kind == "token-boosts":
@@ -240,7 +243,7 @@ class EndToEnd(unittest.TestCase):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
         self.api.paths, self.api.posts, self.api.attempts = [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
-        self.api.trending, self.api.search = {}, []
+        self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
         self.api.batch = self.api.full = {}
         threading.Thread(target=self.api.serve_forever, args=(0.02,), daemon=True).start()
@@ -252,6 +255,7 @@ class EndToEnd(unittest.TestCase):
         base = f"http://127.0.0.1:{self.api.server_port}"
         for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "GECKO_API", base),
                       mock.patch.object(bot, "STATE_FILE", self.state),
+                      mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
                       mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook"}),
                       mock.patch.object(bot.time, "sleep")):
             patch.start()
@@ -379,6 +383,54 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(self.run_bot(), 0)
         self.assertEqual(len(self.api.posts), 2)
         self.assertNotIn("this name", self.api.posts[1]["embeds"][0]["description"])
+
+    def new_pool(self, network, address, minutes, name="TOK / SOL"):
+        created = datetime.fromtimestamp(time.time() - minutes * 60, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return {"attributes": {"name": name, "pool_created_at": created},
+                "relationships": {"base_token": {"data": {"id": f"{network}_{address}"}}}}
+
+    def test_new_coins_are_listed_once_in_one_silent_message(self):
+        self.api.new = {"solana": [self.new_pool("solana", "Fresh", 1, "[x](http://bad) / SOL"), self.new_pool("solana", "OldCoin", 2),
+                                   self.new_pool("solana", "OldPool", 61), self.new_pool("solana", "../evil", 1),
+                                   {"attributes": {"pool_created_at": "soon"}}, {}, None],
+                        "bsc": [self.new_pool("bsc", self.A, 5)]}
+        self.api.batch = {"solana/OldCoin": [pair("OldCoin", age_hours=500)], f"bsc/{self.A}": [pair(self.A, age_hours=0.1)]}
+        self.assertEqual(self.run_bot("--new", "--dry-run"), 0)
+        self.assertEqual(self.api.posts, [])
+        self.api.discord = 500
+        self.assertEqual(self.run_bot("--new"), 1)  # not saved, so the next run retries
+        self.api.discord = 204
+        self.assertEqual(self.run_bot("--new"), 0)
+        self.assertEqual(self.run_bot("--new"), 0)
+        self.assertEqual(len(self.api.posts), 1)
+        message = self.api.posts[0]
+        self.assertEqual((message["flags"], message["allowed_mentions"]), (4096, {"parse": []}))
+        self.assertIn("2 new coins", message["content"])
+        self.assertEqual([e["title"] for e in message["embeds"]], ["solana", "bnb"])
+        self.assertIn("/tokens/solana/Fresh) · 1m old", message["embeds"][0]["description"])
+        self.assertNotIn("(http://bad", message["embeds"][0]["description"].replace("\\(", ""))
+        self.assertIn(f"/tokens/bnb/{self.A}", message["embeds"][1]["description"])
+        self.assertFalse(self.state.exists())  # the main alerts are not affected
+
+        self.api.new["solana"].append(self.new_pool("solana", "Next", 0))
+        self.run_bot("--new")
+        self.assertIn("1 new coin**", self.api.posts[1]["content"])
+
+    def test_new_coins_outages(self):
+        self.api.new = {"bsc": [self.new_pool("bsc", self.A, 5)]}
+        self.api.broken = {"tokens"}  # the age cannot be checked
+        self.assertEqual(self.run_bot("--new"), 0)
+        self.assertEqual(self.api.posts, [])
+        self.api.broken = {"networks"}
+        with self.assertRaises(RuntimeError):
+            self.run_bot("--new")
+
+    def test_new_coin_message_fits_discord(self):
+        now = time.time()
+        coins = [(f"{chain}:{'0x' + 'a' * 42}", "*" * 50, now - 3600) for chain in bot.GECKO_NETWORKS for _ in range(20)]
+        message = bot.build_new_message(coins, now)
+        self.assertLess(sum(len(e["title"]) + len(e["description"]) for e in message["embeds"]), 6000)
+        self.assertTrue(all(len(e["description"]) <= 4096 and "+10 more" in e["description"] for e in message["embeds"]))
 
     def saved(self):
         return json.loads(self.state.read_text(encoding="utf-8"))[f"bnb:{self.A.lower()}"]

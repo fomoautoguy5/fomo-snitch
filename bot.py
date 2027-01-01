@@ -4,6 +4,7 @@ Alerts only: no wallet, no trading, no AI calls. Standard library only.
 
     python bot.py             scan and send alerts to DISCORD_WEBHOOK
     python bot.py --dry-run   scan and print; sends and saves nothing
+    python bot.py --new       send one silent message listing brand-new coins (add --dry-run to only print)
     python bot.py --test      send one clearly labelled example alert to DISCORD_WEBHOOK
 """
 
@@ -23,6 +24,7 @@ from pathlib import Path
 
 API = "https://api.dexscreener.com"
 STATE_FILE = Path(__file__).resolve().parent / "alerted_coins.json"
+NEW_COINS_FILE = Path(__file__).resolve().parent / "new_coins.json"
 BATCH_SIZE = 30
 LOOKUP_WORKERS = 5
 LOOKUP_BUDGET = 90  # seconds; stops a slow API from using up the whole run
@@ -74,6 +76,11 @@ LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moons
 LAUNCHPAD_SUFFIXES = ("pump", "bonk")  # Solana address endings, for when the launchpad pair is not listed
 GRADUATED_HOURS = 3
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
+
+NEW_MINUTES = 60     # a coin counts as brand new for this long
+NEW_PER_CHAIN = 10   # keeps the message readable and under Discord's 6,000 characters
+GECKO_PAUSE = 10     # seconds between requests; GeckoTerminal blocks faster use
+SILENT = 1 << 12     # Discord flag: show the message without a notification
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
 COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
@@ -409,20 +416,22 @@ def copycat_text(others, bigger):
 
 # ---------- State ----------
 
-def load_state():
+def load_state(path=None):
     # A corrupt file raises on purpose: starting empty would repeat every old alert.
-    if not STATE_FILE.exists():
+    path = path or STATE_FILE
+    if not path.exists():
         return {}
-    state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    state = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(state, dict):
-        raise ValueError(f"{STATE_FILE.name} must contain a JSON object")
+        raise ValueError(f"{path.name} must contain a JSON object")
     return state
 
 
-def save_state(state):
-    tmp = STATE_FILE.with_suffix(".tmp")
+def save_state(state, path=None):
+    path = path or STATE_FILE
+    tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    tmp.replace(STATE_FILE)
+    tmp.replace(path)
 
 
 # ---------- Discord ----------
@@ -514,11 +523,19 @@ def count(value):
     return "n/a" if value is None else f"{value:.0f}"
 
 
+def clean_symbol(symbol, length=40):
+    # Symbols are chosen by strangers, so strip line breaks and escape markdown.
+    return re.sub(r"([\\*_~`|>\[\]()<#@:])", r"\\\1", " ".join(symbol.split())[:length])
+
+
+def fomo_link(chain, address):
+    return f"https://fomo.family/tokens/{chain}/{address}"
+
+
 def build_message(t, tier, upgraded=False, reason=None, warning=None):
     badge, color = TIERS[tier]
-    # Symbols are chosen by strangers, so strip line breaks and escape markdown.
-    symbol = re.sub(r"([\\*_~`|>\[\]()<#@:])", r"\\\1", " ".join(t["symbol"].split())[:40])
-    link = f"https://fomo.family/tokens/{t['chain']}/{t['address']}"
+    symbol = clean_symbol(t["symbol"])
+    link = fomo_link(t["chain"], t["address"])
     heading = f"{badge}{' (UPGRADE)' if upgraded else ''}: {symbol} on {t['chain']}"
 
     def field(name, value, inline=True):
@@ -563,6 +580,86 @@ def send_test(webhook):
     request_json(webhook, message)
 
 
+# ---------- Brand-new coins ----------
+
+def fetch_new_coins(now):
+    """Return [(token_key, symbol, created_seconds), ...] for coins whose first pool just opened."""
+    found, failures = {}, 0
+    for chain, network in GECKO_NETWORKS.items():
+        time.sleep(GECKO_PAUSE)
+        try:
+            rows = dig(request_json(f"{GECKO_API}/networks/{network}/new_pools", attempts=3), "data")
+        except Exception as err:
+            failures += 1
+            print(f"WARNING: {chain} new coin list failed: {err}")
+            continue
+        fresh = {}
+        for row in rows if isinstance(rows, list) else []:
+            token_id, name = dig(row, "relationships", "base_token", "data", "id"), dig(row, "attributes", "name")
+            try:
+                created = datetime.fromisoformat(dig(row, "attributes", "pool_created_at").replace("Z", "+00:00")).timestamp()
+            except (AttributeError, TypeError, ValueError):
+                continue
+            address = token_id.partition("_")[2] if isinstance(token_id, str) else ""
+            if re.fullmatch(r"[A-Za-z0-9]+", address) and now - created <= NEW_MINUTES * 60:
+                # Pool names look like "SYMBOL / SOL".
+                fresh[address] = (str(name or "UNKNOWN").split(" / ")[0], created)
+        if not fresh:
+            continue
+        # Old coins open new pools too, so drop any coin DexScreener has known for longer.
+        # Coins it does not list yet are kept, because they can be only seconds old.
+        try:
+            pairs = request_json(f"{API}/tokens/v1/{FOMO_TO_DEX.get(chain, chain)}/{','.join(list(fresh)[:BATCH_SIZE])}")
+        except Exception as err:
+            print(f"WARNING: could not check the age of new {chain} coins: {err}")
+            continue
+        old = {key for key, pair in own_pairs(pairs, chain, {token_key(chain, a) for a in fresh})
+               if (created_ms(pair) or now * 1000) / 1000 < now - NEW_MINUTES * 60}
+        for address, (symbol, created) in fresh.items():
+            key = f"{chain}:{address}"
+            if token_key(chain, address) not in old:
+                found[token_key(chain, address)] = (key, symbol, created)
+    if failures == len(GECKO_NETWORKS):
+        raise RuntimeError("every new coin list failed")
+    return found
+
+
+def build_new_message(coins, now):
+    """One message listing the newest coins on each chain."""
+    embeds = []
+    for chain in GECKO_NETWORKS:
+        mine = sorted((c for c in coins if c[0].startswith(chain + ":")), key=lambda c: -c[2])
+        lines = [f"[{clean_symbol(symbol, 12) or 'UNKNOWN'}]({fomo_link(chain, key.partition(':')[2])}) · "
+                 f"{max(0, now - created) / 60:.0f}m old" for key, symbol, created in mine[:NEW_PER_CHAIN]]
+        if len(mine) > NEW_PER_CHAIN:
+            lines.append(f"+{len(mine) - NEW_PER_CHAIN} more")
+        if lines:
+            embeds.append({"title": chain, "color": 0x95A5A6, "description": "\n".join(lines)})
+    return {"content": f"🆕 **JUST LAUNCHED: {len(coins)} new coin{'' if len(coins) == 1 else 's'}**\n"
+                       "Minutes old and NOT checked at all. Most die fast and many are scams.",
+            "allowed_mentions": {"parse": []}, "flags": SILENT, "embeds": embeds}
+
+
+def send_new_coins(webhook, dry_run):
+    now = time.time()
+    seen = {key: at for key, at in load_state(NEW_COINS_FILE).items() if now - (num(at) or 0) < 2 * NEW_MINUTES * 60}
+    found = {key: coin for key, coin in fetch_new_coins(now).items() if key not in seen}
+    print(f"{len(found)} brand-new coins")
+    if not found:
+        return 0
+    message = build_new_message(list(found.values()), time.time())
+    if dry_run:
+        print(json.dumps(message, indent=2, ensure_ascii=False))
+        return 0
+    try:
+        request_json(webhook, message)
+    except Exception as err:
+        print(f"ERROR: new coin message failed: {type(err).__name__} {getattr(err, 'code', None) or ''}")
+        return 1
+    save_state({**seen, **dict.fromkeys(found, int(now))}, NEW_COINS_FILE)
+    return 0
+
+
 # ---------- Main ----------
 
 def main():
@@ -578,6 +675,9 @@ def main():
         send_test(webhook)
         print("Test message sent")
         return 0
+
+    if "--new" in sys.argv:
+        return send_new_coins(webhook, dry_run)
 
     state = load_state()
     tokens = fetch_active_tokens()
