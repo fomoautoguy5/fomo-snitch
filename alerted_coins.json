@@ -75,6 +75,7 @@
   },
   "bnb:0xfcc4d8c12f45064ce838ee279a55aa1f34eae031": {
     "alerted_at": "2027-01-01T02:07:30+00:00",
+    "danger_at": "2027-01-01T02:30:19+00:00",
     "liquidity": 104216.52,
     "symbol": "QQ\u4eba\u751f",
     "tier": 7,
@@ -208,6 +209,7 @@
   },
   "solana:Gk6PGiMhuWQ39mkH4CfR3CATBSKezksaq8sFHCTFcam5": {
     "alerted_at": "2027-01-01T02:27:12+00:00",
+    "danger_at": "2027-01-01T02:30:19+00:00",
     "liquidity": 23274.35,
     "price": 2.134e-05,
     "symbol": "FREE",
