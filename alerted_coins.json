@@ -20,6 +20,13 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x4f2e45e2c31972b8e9d2da41d62a529465e07777": {
+    "alerted_at": "2027-01-01T01:34:48+00:00",
+    "liquidity": 25697.22,
+    "symbol": "PUP",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0xaec945e04baf28b135fa7c640f624f8d90f1c3a6": {
     "alerted_at": "2027-01-01T00:27:49+00:00",
     "liquidity": 187565.39,
@@ -40,6 +47,13 @@
     "symbol": "BANANA",
     "tier": 1,
     "tier_name": "SAFE TREND"
+  },
+  "ethereum:0x397dfe26a1c480e74feca48be5405a7734031185": {
+    "alerted_at": "2027-01-01T01:34:49+00:00",
+    "liquidity": 38126.05,
+    "symbol": "RAT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": {
     "alerted_at": "2027-01-01T01:00:25+00:00",
