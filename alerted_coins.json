@@ -2452,6 +2452,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:PmDva5uVyBHWyuLX6rro1yCJaa3wwo7cTkH2yTNpump": {
+    "alerted_at": "2027-01-01T13:42:18+00:00",
+    "liquidity": 1251646.58,
+    "price": 0.3653,
+    "stats": {
+      "age_hours": 0.3901987597015169,
+      "buys": 22.0,
+      "h1": 1432691.0,
+      "on_launchpad": false,
+      "sells": 9.0,
+      "volume1": 626708.48
+    },
+    "symbol": "FCR",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
+  },
   "solana:T3wrDqCecKiZa239Dhj1aoNpxyzhapuPu1RV2xPpump": {
     "alerted_at": "2027-01-01T09:50:18+00:00",
     "liquidity": 298978.07,
