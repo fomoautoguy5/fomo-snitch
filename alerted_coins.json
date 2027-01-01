@@ -1982,6 +1982,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BYCoxfA46gEhMHPJEEMc5cHMBBRQqA8yUBVfo5yjpump": {
+    "alerted_at": "2027-01-01T16:25:23+00:00",
+    "liquidity": 11903.64,
+    "price": 3.907e-05,
+    "stats": {
+      "age_hours": 0.10033951381842296,
+      "buys": 774.0,
+      "h1": 54.32,
+      "on_launchpad": false,
+      "sells": 258.0,
+      "volume1": 17382.75
+    },
+    "symbol": "MERT",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:BaYV3wWRgwKkhGsVT4XLpeT5hQWHB3x2EewehuuApump": {
     "alerted_at": "2027-01-01T06:30:27+00:00",
     "danger_at": "2027-01-01T07:47:15+00:00",
