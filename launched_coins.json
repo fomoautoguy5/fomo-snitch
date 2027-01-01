@@ -54,5 +54,21 @@
     "symbol": "CHUNGUS",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump": {
+    "alerted_at": "2027-01-01T07:04:17+00:00",
+    "liquidity": null,
+    "price": 1.219e-05,
+    "stats": {
+      "age_hours": 0.17256704052289326,
+      "buys": 992.0,
+      "h1": 560.0,
+      "on_launchpad": true,
+      "sells": 659.0,
+      "volume1": 49720.12
+    },
+    "symbol": "FOG",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
