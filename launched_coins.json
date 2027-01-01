@@ -135,6 +135,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7zPPt27mNu22uEmdETtRZ38jqwZdYVUjKDsMrr4apump": {
+    "alerted_at": "2027-01-01T10:55:27+00:00",
+    "liquidity": null,
+    "price": 2.802e-06,
+    "stats": {
+      "age_hours": 0.1796035533481174,
+      "buys": 586.0,
+      "h1": 14.61,
+      "on_launchpad": true,
+      "sells": 479.0,
+      "volume1": 25767.21
+    },
+    "symbol": "BUTTCOIN",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8dwQYGt8wErWkgPyHxpEZFj7Rb2RUW56vw25tT8dpump": {
     "alerted_at": "2027-01-01T08:52:40+00:00",
     "liquidity": null,
