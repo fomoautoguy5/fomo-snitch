@@ -827,6 +827,7 @@
   },
   "solana:4b7GGGJdHuBXE2zPUNaAqddYZmzZxK8Yp2xMNNU1pump": {
     "alerted_at": "2027-01-01T15:37:18+00:00",
+    "danger_at": "2027-01-01T15:40:23+00:00",
     "liquidity": 10299.51,
     "price": 2.814e-05,
     "stats": {
@@ -3026,6 +3027,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:KZtVsXRLSQWqNDm5dBJyzFZRBWya47JRjduB4oQpump": {
+    "alerted_at": "2027-01-01T15:40:24+00:00",
+    "liquidity": 10847.22,
+    "price": 3.322e-05,
+    "stats": {
+      "age_hours": 0.08091428293122185,
+      "buys": 544.0,
+      "h1": 32.17,
+      "on_launchpad": false,
+      "sells": 145.0,
+      "volume1": 11846.52
+    },
+    "symbol": "GROK5",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:NE7qvMd2KbDxwgNZeqV1hq349JNyZU45LmZaV5Npump": {
     "alerted_at": "2027-01-01T13:23:15+00:00",
     "danger_at": "2027-01-01T14:01:16+00:00",
@@ -3090,6 +3107,22 @@
     "symbol": "DOR",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:Wut1LRwK7awNKWaz3hx9FU5RjxigEG9RPbsne4spump": {
+    "alerted_at": "2027-01-01T15:39:22+00:00",
+    "liquidity": null,
+    "price": 9.204e-06,
+    "stats": {
+      "age_hours": 0.24580864588419596,
+      "buys": 627.0,
+      "h1": 347.0,
+      "on_launchpad": true,
+      "sells": 432.0,
+      "volume1": 26520.25
+    },
+    "symbol": "MITOSIS",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:dF7SsTk48JaGrKGA26XQRmd7Y4PBygyLCTBjVEzpump": {
     "alerted_at": "2027-01-01T13:22:17+00:00",
