@@ -247,6 +247,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:H834rHC4yZFeiRivzmCpKK4JidZMg38R8bBLLyuwPvFE": {
+    "alerted_at": "2027-01-01T09:05:18+00:00",
+    "liquidity": null,
+    "price": 8.141e-06,
+    "stats": {
+      "age_hours": 0.18383627235889435,
+      "buys": 1542.0,
+      "h1": 203.0,
+      "on_launchpad": true,
+      "sells": 1281.0,
+      "volume1": 65573.42
+    },
+    "symbol": "MARGARET",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:e7t6zV15HLXkz5mYFUPD96wfbPaESDNWBuux3asP1Mt": {
     "alerted_at": "2027-01-01T08:42:22+00:00",
     "liquidity": null,
