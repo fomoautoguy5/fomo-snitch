@@ -334,6 +334,22 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:1NsBzmmomsmufgdmcX79QfvfKP7G5Kg5Z6kDatHpump": {
+    "alerted_at": "2027-01-01T18:45:24+00:00",
+    "liquidity": 9643.44,
+    "price": 2.672e-05,
+    "stats": {
+      "age_hours": 52.01695911294884,
+      "buys": 291.0,
+      "h1": 2.67,
+      "on_launchpad": false,
+      "sells": 268.0,
+      "volume1": 19218.75
+    },
+    "symbol": "THROATZILLA",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:1cjYomxTYkd2eZ6pQbG3snyH66iKEnMgQiwvz7ipump": {
     "alerted_at": "2027-01-01T09:03:23+00:00",
     "danger_at": "2027-01-01T09:24:19+00:00",
