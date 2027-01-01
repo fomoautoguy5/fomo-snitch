@@ -544,6 +544,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T16:45:28+00:00"
   },
+  "solana:2f3Qu5PPYpXJajcH9N2LybtaRifqsqjRhaBV4wf2Upps": {
+    "alerted_at": "2027-01-01T19:48:19+00:00",
+    "liquidity": 61842.21,
+    "price": 0.0001811,
+    "stats": {
+      "age_hours": 0.9883055614100562,
+      "buys": 1984.0,
+      "h1": 1073.0,
+      "on_launchpad": false,
+      "sells": 912.0,
+      "volume1": 155438.63
+    },
+    "symbol": "NI",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T19:48:19+00:00"
+  },
   "solana:2gHvWLhfxCvGktUMjnsUWWP6NLZEVNJ9RZ58fGqtmfyF": {
     "alerted_at": "2027-01-01T13:43:35+00:00",
     "liquidity": 32988.98,
@@ -3322,6 +3339,7 @@
   },
   "solana:EXA7w6WrNXXmWKy7k1MSSL1GvhkMyDUfue6P2zKhpump": {
     "alerted_at": "2027-01-01T12:00:27+00:00",
+    "danger_at": "2027-01-01T19:48:18+00:00",
     "liquidity": null,
     "milestone": 2,
     "price": 1.01e-05,
