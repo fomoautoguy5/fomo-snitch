@@ -133,6 +133,7 @@
   "solana:3GAmijjvR5ALoGahLVwsG2K4iXJcKGUAArNe5uPkpump": {
     "alerted_at": "2027-01-01T03:56:13+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 4.319e-06,
     "symbol": "OWNER",
     "tier": 7,
