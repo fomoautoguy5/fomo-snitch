@@ -341,6 +341,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump": {
+    "alerted_at": "2027-01-01T05:24:00+00:00",
+    "liquidity": 18254.13,
+    "price": 4.9e-05,
+    "stats": {
+      "age_hours": 4.10864394724369,
+      "buys": 388.0,
+      "h1": 307.0,
+      "on_launchpad": false,
+      "sells": 429.0,
+      "volume1": 39463.28
+    },
+    "symbol": "GI",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:DRux3V5TJxEEVVzPEbBn5W8cG9cx9pztGvhfpu1wkqgU": {
     "alerted_at": "2027-01-01T04:30:18+00:00",
     "danger_at": "2027-01-01T04:32:16+00:00",
