@@ -564,6 +564,7 @@
     "liquidity": 10674.14,
     "milestone": 5,
     "price": 3.206e-05,
+    "spike_at": "2027-01-01T06:05:28+00:00",
     "symbol": "AGENT4",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
