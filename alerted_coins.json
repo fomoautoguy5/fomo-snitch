@@ -622,6 +622,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:57MQ1E3GQNiLVkCxbws6ziQESrnhozpCf7JzpPBHpump": {
+    "alerted_at": "2027-01-01T12:16:28+00:00",
+    "liquidity": null,
+    "price": 1.028e-05,
+    "stats": {
+      "age_hours": 0.3318750331799189,
+      "buys": 527.0,
+      "h1": 487.0,
+      "on_launchpad": true,
+      "sells": 377.0,
+      "volume1": 25673.24
+    },
+    "symbol": "xQc",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
     "alerted_at": "2027-01-01T01:55:15+00:00",
     "liquidity": 63209.13,
@@ -1645,6 +1661,7 @@
     "good_at": "2027-01-01T08:42:22+00:00",
     "liquidity": 40058.22,
     "price": 0.0002812,
+    "spike_at": "2027-01-01T12:18:24+00:00",
     "stats": {
       "age_hours": 20.79861577557193,
       "buys": 4540.0,
