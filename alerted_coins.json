@@ -6,6 +6,13 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "base:0x3c8c57c866fd96261c869beacd6f21f65ebb0f32": {
+    "alerted_at": "2027-01-01T01:54:32+00:00",
+    "liquidity": 22840.9,
+    "symbol": "KEN",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "base:0xdbd70109f819d1050386e5a22d6aec824e29cc71": {
     "alerted_at": "2027-01-01T01:26:03+00:00",
     "liquidity": 27044.19,
