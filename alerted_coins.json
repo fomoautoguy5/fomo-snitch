@@ -909,6 +909,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8qhncbyPqQFDWdiJcyydAn8DWMU17Hd1bnxpKvQgPs86": {
+    "alerted_at": "2027-01-01T12:31:18+00:00",
+    "liquidity": 10107.99,
+    "price": 2.914e-05,
+    "stats": {
+      "age_hours": 24.520492845773695,
+      "buys": 260.0,
+      "h1": 17.23,
+      "on_launchpad": false,
+      "sells": 213.0,
+      "volume1": 10128.24
+    },
+    "symbol": "ser",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:98LwSU5eGmL97p6X4KPJ5qg6UjFa6pkcy6ZTqzmYT5JP": {
     "alerted_at": "2027-01-01T03:22:55+00:00",
     "danger_at": "2027-01-01T03:35:15+00:00",
