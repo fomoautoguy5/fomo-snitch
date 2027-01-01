@@ -9,5 +9,5 @@
   "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watcher" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Watcher"] }],
   // "0" only records what it would have sent.
-  "vars": { "SEND": "0" }
+  "vars": { "SEND": "1" }
 }
