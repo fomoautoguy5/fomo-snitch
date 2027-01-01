@@ -3163,6 +3163,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Bh48nmLMaSCZGGhDZbRchUyweTdSvm3iUWkTvHM9pump": {
+    "alerted_at": "2027-01-01T22:53:19+00:00",
+    "liquidity": 10785.31,
+    "price": 3.264e-05,
+    "stats": {
+      "age_hours": 0.026724552512168886,
+      "buys": 325.0,
+      "h1": 37.69,
+      "on_launchpad": false,
+      "sells": 314.0,
+      "volume1": 17406.19
+    },
+    "symbol": "WAR",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:BifQAmaWqigJEXmrGdz43a59QXZNVCvXsmPQxJiXpump": {
     "alerted_at": "2027-01-01T22:08:19+00:00",
     "liquidity": 21816.77,
@@ -5393,6 +5409,22 @@
     "symbol": "MITOSIS",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:cityaNPgbcg9hSp3LMCxZuEbgMJ6vhJTvR3wswvznSL": {
+    "alerted_at": "2027-01-01T22:53:20+00:00",
+    "liquidity": 9504.76,
+    "price": 2.505e-05,
+    "stats": {
+      "age_hours": 0.16339121917883556,
+      "buys": 1088.0,
+      "h1": 2.16,
+      "on_launchpad": false,
+      "sells": 978.0,
+      "volume1": 43643.57
+    },
+    "symbol": "MyCity",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:dF7SsTk48JaGrKGA26XQRmd7Y4PBygyLCTBjVEzpump": {
     "alerted_at": "2027-01-01T13:22:17+00:00",
