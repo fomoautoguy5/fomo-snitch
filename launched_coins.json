@@ -327,6 +327,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:8GDWMkMYqy1Hi65thMap7yd65UZP2sMUJKv5mNivpump": {
+    "alerted_at": "2027-01-01T13:55:26+00:00",
+    "liquidity": null,
+    "price": 1.301e-05,
+    "stats": {
+      "age_hours": 0.1818915961186091,
+      "buys": 1279.0,
+      "h1": 378.0,
+      "on_launchpad": true,
+      "sells": 1010.0,
+      "volume1": 67987.86
+    },
+    "symbol": "HNY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8LFGWRzXgEMW5rFiiZTMr52Byk5S3qUchH5Q2dr4pump": {
     "alerted_at": "2027-01-01T12:48:27+00:00",
     "liquidity": null,
