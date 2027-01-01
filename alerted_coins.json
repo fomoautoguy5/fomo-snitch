@@ -1478,6 +1478,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:6PgQTnhQUUfyMC5HKcu7uyobKDKyEZ2mFYJo7R4sQr4c": {
+    "alerted_at": "2027-01-01T22:16:24+00:00",
+    "liquidity": 14673.18,
+    "price": 5.783e-05,
+    "stats": {
+      "age_hours": 29.37485638903247,
+      "buys": 1893.0,
+      "h1": 144.0,
+      "on_launchpad": false,
+      "sells": 1783.0,
+      "volume1": 73220.11
+    },
+    "symbol": "BABYSIR",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:6TFbzPGvBxxD466daYxBusVutVbkR4uZQ9wkiJ5yMmHS": {
     "alerted_at": "2027-01-01T08:47:30+00:00",
     "liquidity": 19849.56,
