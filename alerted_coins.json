@@ -2684,6 +2684,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Ghvr1fjbz2AQr8GJEa4PiwZGKQd3dUuKrZJxTECppump": {
+    "alerted_at": "2027-01-01T15:19:21+00:00",
+    "liquidity": 9480.17,
+    "price": 2.511e-05,
+    "stats": {
+      "age_hours": 0.1965100899669859,
+      "buys": 484.0,
+      "h1": 3.58,
+      "on_launchpad": false,
+      "sells": 470.0,
+      "volume1": 22071.81
+    },
+    "symbol": "TURTLE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:GjeZxGPSa53ReRkbQumToTcVJbWW51hWrgewrXWRpump": {
     "alerted_at": "2027-01-01T10:47:18+00:00",
     "liquidity": null,
