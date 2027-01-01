@@ -163,6 +163,7 @@
     "alerted_at": "2027-01-01T09:07:36+00:00",
     "liquidity": 425498.51,
     "price": 0.02222,
+    "spike_at": "2027-01-01T09:24:20+00:00",
     "stats": {
       "age_hours": 1.0761806412537893,
       "buys": 3708.0,
@@ -200,6 +201,7 @@
   },
   "solana:1cjYomxTYkd2eZ6pQbG3snyH66iKEnMgQiwvz7ipump": {
     "alerted_at": "2027-01-01T09:03:23+00:00",
+    "danger_at": "2027-01-01T09:24:19+00:00",
     "liquidity": null,
     "price": 5.492e-06,
     "stats": {
