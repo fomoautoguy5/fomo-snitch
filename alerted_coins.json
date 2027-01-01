@@ -3185,6 +3185,7 @@
     "liquidity": 10785.31,
     "milestone": 2,
     "price": 3.264e-05,
+    "spike_at": "2027-01-01T23:05:21+00:00",
     "stats": {
       "age_hours": 0.026724552512168886,
       "buys": 325.0,
@@ -5429,6 +5430,22 @@
     "symbol": "MITOSIS",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:azHfUFZCbCEog9EaUEwFkwRZfGTH6RFWoqpd1Qhpump": {
+    "alerted_at": "2027-01-01T23:05:22+00:00",
+    "liquidity": 9607.96,
+    "price": 2.709e-05,
+    "stats": {
+      "age_hours": 0.2591660005516476,
+      "buys": 161.0,
+      "h1": 14.74,
+      "on_launchpad": false,
+      "sells": 107.0,
+      "volume1": 6829.92
+    },
+    "symbol": "0",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:cityaNPgbcg9hSp3LMCxZuEbgMJ6vhJTvR3wswvznSL": {
     "alerted_at": "2027-01-01T22:53:20+00:00",
