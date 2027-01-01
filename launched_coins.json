@@ -343,6 +343,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:AWyuegv3BTLWukFvxgzbghX2kZoxpuNVEshBMmhpump": {
+    "alerted_at": "2027-01-01T12:41:21+00:00",
+    "liquidity": null,
+    "price": 2.735e-06,
+    "stats": {
+      "age_hours": 0.39341747211085426,
+      "buys": 437.0,
+      "h1": 48.44,
+      "on_launchpad": true,
+      "sells": 364.0,
+      "volume1": 27652.57
+    },
+    "symbol": "Pip",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:AYz3EbKS9JuKZg9ZG4aKNSB6DDSgEW4hfckVmGDGpump": {
     "alerted_at": "2027-01-01T11:03:17+00:00",
     "liquidity": null,
