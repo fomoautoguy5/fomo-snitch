@@ -247,6 +247,14 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:EDXV1JA3HWzjEdV9X8jETmp5yGphWRA9PzkNHcGqLexN": {
+    "alerted_at": "2027-01-01T03:37:32+00:00",
+    "liquidity": 20866.67,
+    "price": 0.0001636,
+    "symbol": "WRS",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:EPcm5qw1RoMcqAE1854rTvthkY721yLXKqwB3ReKpump": {
     "alerted_at": "2027-01-01T01:32:40+00:00",
     "danger_at": "2027-01-01T02:15:18+00:00",
@@ -257,6 +265,7 @@
   },
   "solana:EYndZLtHuMiBEJvtNgrHwYM7tTTqz2V25qdpYGKarz2T": {
     "alerted_at": "2027-01-01T03:07:15+00:00",
+    "danger_at": "2027-01-01T03:37:32+00:00",
     "liquidity": 25376.12,
     "milestone": 2,
     "price": 1.575e-05,
