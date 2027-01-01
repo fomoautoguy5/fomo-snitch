@@ -123,6 +123,7 @@
   },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
+    "danger_at": "2027-01-01T03:35:14+00:00",
     "liquidity": 67011.21,
     "price": 9.93e-05,
     "symbol": "oracle",
@@ -183,6 +184,7 @@
   },
   "solana:98LwSU5eGmL97p6X4KPJ5qg6UjFa6pkcy6ZTqzmYT5JP": {
     "alerted_at": "2027-01-01T03:22:55+00:00",
+    "danger_at": "2027-01-01T03:35:15+00:00",
     "liquidity": 22767.48,
     "price": 0.0001935,
     "symbol": "Primed",
@@ -238,6 +240,7 @@
   },
   "solana:E2LAf7eT1JVUArWd2xgx3qg6viW3Pj9kisRas2WtpZhH": {
     "alerted_at": "2027-01-01T03:27:20+00:00",
+    "danger_at": "2027-01-01T03:35:16+00:00",
     "liquidity": 92922.69,
     "price": 5.32e-05,
     "symbol": "FCR",
@@ -255,6 +258,7 @@
   "solana:EYndZLtHuMiBEJvtNgrHwYM7tTTqz2V25qdpYGKarz2T": {
     "alerted_at": "2027-01-01T03:07:15+00:00",
     "liquidity": 25376.12,
+    "milestone": 2,
     "price": 1.575e-05,
     "symbol": "BOOTY",
     "tier": 7,
