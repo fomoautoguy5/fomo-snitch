@@ -459,6 +459,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:ANEkAd7xY3p9B5BDaFUNUqf7wgTMhtd9Lnysc93X8En3": {
+    "alerted_at": "2027-01-01T07:39:18+00:00",
+    "liquidity": 33037.33,
+    "price": 0.0001859,
+    "stats": {
+      "age_hours": 0.5405667671892378,
+      "buys": 3613.0,
+      "h1": 1846.0,
+      "on_launchpad": false,
+      "sells": 1225.0,
+      "volume1": 308137.13
+    },
+    "symbol": "AGENT2",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T07:39:18+00:00"
+  },
   "solana:AiCxxV2u9XrBo5GBS1SkvQ44S4ieXTkPbdmjNdZBTjrh": {
     "alerted_at": "2027-01-01T04:26:27+00:00",
     "danger_at": "2027-01-01T04:56:15+00:00",
