@@ -82,7 +82,7 @@ LAUNCHPAD_SUFFIXES = ("pump", "bonk")  # Solana address endings, for when the la
 GRADUATED_HOURS = 3
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
-NEW_MINUTES = (5, 60)   # old enough to have survived the first dumps, young enough to be new
+NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
 NEW_MAX_ALERTS = 2      # per scan, most traded first
 GECKO_PAUSE = 10        # seconds between requests; GeckoTerminal blocks faster use
 
@@ -336,11 +336,12 @@ def launch_ok(t):
         return False
     if t["on_launchpad"]:
         # DexScreener shows no liquidity for these, so ask for more trading instead.
-        big_enough = t["volume1"] >= 10_000 and t["buys"] >= 100
+        big_enough = t["volume1"] >= 25_000 and t["buys"] >= 250
     else:
-        big_enough = (t["liquidity"] or 0) >= 10_000 and t["volume1"] >= 5_000 and t["buys"] >= 25
-    return (big_enough and t["h1"] > 0 and t["buys"] > t["sells"]
-            and t["buys5"] >= 2 and t["buys5"] >= t["sells5"])
+        big_enough = (t["liquidity"] or 0) >= 15_000 and t["volume1"] >= 15_000 and t["buys"] >= 75
+    # Almost no sells can mean holders are unable to sell, and a rise above 1,000% is usually a fake price.
+    return (big_enough and 0 < t["h1"] <= 1000 and t["sells"] >= 20 and t["buys"] >= 1.1 * t["sells"]
+            and t["buys5"] >= 10 and t["buys5"] >= t["sells5"])
 
 
 def should_alert(tier, previous_tier):

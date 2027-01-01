@@ -422,10 +422,10 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("DANGER", self.api.posts[1]["content"])
 
     def test_new_coins_that_must_not_alert(self):
-        coins = {"Young": self.launch("Young", 3), "Sells": self.launch("Sells", txns={"h1": {"buys": 200, "sells": 200}, "m5": {"buys": 10, "sells": 10}}),
+        coins = {"Young": self.launch("Young", 8), "Sells": self.launch("Sells", txns={"h1": {"buys": 200, "sells": 200}, "m5": {"buys": 10, "sells": 10}}),
                  "Falling": self.launch("Falling", h1=-5),
                  "Dead": self.launch("Dead", txns={"h1": {"buys": 200, "sells": 100}, "m5": {"buys": 0, "sells": 0}}), "Empty": self.launch("Empty", volume=None), "Old": self.launch("Old")}
-        self.api.new = {"solana": [self.new_pool("solana", a, 3 if a == "Young" else 20) for a in coins]}
+        self.api.new = {"solana": [self.new_pool("solana", a, 8 if a == "Young" else 20) for a in coins]}
         self.api.batch = {f"solana/{a}": [p] for a, p in coins.items()}
         self.api.full = {**self.api.batch, "solana/Old": [coins["Old"], pair("Old", liquidity=1, age_hours=900)]}
         self.run_bot("--new")
@@ -456,8 +456,9 @@ class EndToEnd(unittest.TestCase):
 
     def test_launchpad_coins_need_more_trading_but_no_liquidity(self):
         pad = {"dexId": "pumpfun", "liquidity": None}
-        coin = self.launch("Pad", volume=10e3)
-        small = self.launch("Small", volume=9e3, symbol="SMALL")
+        busy = {"h1": {"buys": 250, "sells": 200}, "m5": {"buys": 10, "sells": 10}}
+        coin = self.launch("Pad", volume=25e3, txns=busy)
+        small = self.launch("Small", volume=24e3, symbol="SMALL", txns=busy)
         rugged = self.launch("Rug", symbol="RUG")
         coins = {"Pad": {**coin, **pad}, "Small": {**small, **pad}, "Rug": {**rugged, "liquidity": {"usd": 0}}}
         self.api.new = {"solana": [self.new_pool("solana", a, 20) for a in coins]}
@@ -470,10 +471,12 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(self.api.posts), 1)
 
     def test_launch_limits(self):
-        base = metrics(liquidity=10e3, volume1=5e3, h1=0.1, buys=25, sells=24, buys5=2, sells5=2, on_launchpad=False)
+        base = metrics(liquidity=15e3, volume1=15e3, h1=0.1, buys=77, sells=70, buys5=10, sells5=10, on_launchpad=False)
         self.assertTrue(bot.launch_ok(base))
-        for change in ({"liquidity": 9_999}, {"liquidity": None}, {"volume1": 4_999}, {"h1": 0}, {"buys": 24, "sells": 1},
-                       {"sells": 25}, {"buys5": 1, "sells5": 0}, {"sells5": 3}, {"buys5": None}):
+        self.assertTrue(bot.launch_ok({**base, "h1": 1000, "buys": 75, "sells": 20}))
+        for change in ({"liquidity": 14_999}, {"liquidity": None}, {"volume1": 14_999}, {"h1": 0}, {"h1": 1001},
+                       {"buys": 74, "sells": 20}, {"sells": 19}, {"sells": 71}, {"buys5": 9, "sells5": 0}, {"sells5": 11},
+                       {"buys5": None}):
             self.assertFalse(bot.launch_ok({**base, **change}), change)
 
     def test_new_coins_one_per_name_and_two_per_scan(self):
