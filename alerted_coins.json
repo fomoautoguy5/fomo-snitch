@@ -382,6 +382,7 @@
   },
   "solana:4LmG6kCZeoAfJCgSPoD3xk77m63wrk6csajdndQYpump": {
     "alerted_at": "2027-01-01T10:44:17+00:00",
+    "danger_at": "2027-01-01T10:49:16+00:00",
     "liquidity": 9412.4,
     "price": 2.549e-05,
     "stats": {
@@ -1445,6 +1446,22 @@
     "symbol": "UOAF",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:GjeZxGPSa53ReRkbQumToTcVJbWW51hWrgewrXWRpump": {
+    "alerted_at": "2027-01-01T10:47:18+00:00",
+    "liquidity": null,
+    "price": 9.496e-06,
+    "stats": {
+      "age_hours": 0.2592124587959713,
+      "buys": 428.0,
+      "h1": 441.0,
+      "on_launchpad": true,
+      "sells": 340.0,
+      "volume1": 26094.45
+    },
+    "symbol": "LAYER",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:Gk6PGiMhuWQ39mkH4CfR3CATBSKezksaq8sFHCTFcam5": {
     "alerted_at": "2027-01-01T02:27:12+00:00",
