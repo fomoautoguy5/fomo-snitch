@@ -240,6 +240,7 @@
   },
   "solana:8XHaV9QayR7TuznHmPRwJe98JrZXTeW1iyqu9fRTUc55": {
     "alerted_at": "2027-01-01T03:02:58+00:00",
+    "danger_at": "2027-01-01T04:58:15+00:00",
     "liquidity": 127188.43,
     "price": 7.784e-05,
     "symbol": "NASA bill",
