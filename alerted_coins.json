@@ -988,6 +988,7 @@
   },
   "solana:C6frjjhoiWyiumg9yREFc8U89xe5kwvtqH3HPjXJpump": {
     "alerted_at": "2027-01-01T10:26:21+00:00",
+    "danger_at": "2027-01-01T11:18:16+00:00",
     "liquidity": null,
     "price": 1.153e-05,
     "stats": {
@@ -1417,6 +1418,24 @@
     "symbol": "SAM",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:EzY6CwMzUDE68LLcfYcgS9kkkzjQZjvmucJFVyYp6fe8": {
+    "alerted_at": "2027-01-01T11:18:17+00:00",
+    "liquidity": 28736.48,
+    "mega_at": "2027-01-01T11:18:17+00:00",
+    "price": 3.626e-05,
+    "spike_at": "2027-01-01T11:18:17+00:00",
+    "stats": {
+      "age_hours": 0.04763207263416714,
+      "buys": 422.0,
+      "h1": 486.0,
+      "on_launchpad": false,
+      "sells": 393.0,
+      "volume1": 81592.91
+    },
+    "symbol": "FOREX",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
   },
   "solana:FJTVW1ExKJmgQ4dBkBimLiq1SiiRMFP3qbH3f175cgx7": {
     "alerted_at": "2027-01-01T05:43:53+00:00",
