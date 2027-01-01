@@ -13,6 +13,13 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x1a18bd986fb206decd2a2845bf39e6f777657777": {
+    "alerted_at": "2027-01-01T01:52:16+00:00",
+    "liquidity": 50473.92,
+    "symbol": "\u5f00\u95e8\u7ea2",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0x31a29a0be2bcbb9ff6d04144f250001f1a757777": {
     "alerted_at": "2027-01-01T00:40:14+00:00",
     "liquidity": 42775.57,
@@ -41,6 +48,13 @@
     "symbol": "C98",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "bnb:0xb34c9d5d2b733c5b75b3223ed0e035b04140b4f0": {
+    "alerted_at": "2027-01-01T01:52:15+00:00",
+    "liquidity": 39522.14,
+    "symbol": "SKYAI",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "bnb:0xb487d832447727e6c150018f7cdabfbf87783b94": {
     "alerted_at": "2027-01-01T01:32:41+00:00",
