@@ -284,6 +284,14 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:AiCxxV2u9XrBo5GBS1SkvQ44S4ieXTkPbdmjNdZBTjrh": {
+    "alerted_at": "2027-01-01T04:26:27+00:00",
+    "liquidity": 40742.63,
+    "price": 4.011e-05,
+    "symbol": "DIABLO",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
+  },
   "solana:B6NXsruTaMCZv8PR2v12H9kzknfjh5HAyHe7sUGmHxyR": {
     "alerted_at": "2027-01-01T01:44:59+00:00",
     "danger_at": "2027-01-01T03:40:19+00:00",
@@ -486,5 +494,13 @@
     "symbol": "free",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:qvhttebDRnj3wakfwX4axgmUNpNXmwVd9QyrsV55AHD": {
+    "alerted_at": "2027-01-01T04:26:28+00:00",
+    "liquidity": 102910.5,
+    "price": 5.924e-05,
+    "symbol": "FCR",
+    "tier": 5,
+    "tier_name": "BREAKOUT"
   }
 }
