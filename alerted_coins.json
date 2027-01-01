@@ -1312,6 +1312,7 @@
   },
   "solana:7BzUAaGjvQQQEPceHwah6WCop96puEam3WchxNicpump": {
     "alerted_at": "2027-01-01T19:08:27+00:00",
+    "danger_at": "2027-01-01T19:53:19+00:00",
     "liquidity": null,
     "price": 1.99e-06,
     "stats": {
@@ -3713,6 +3714,7 @@
   },
   "solana:FZXd8D9hZye3SvxH9hGoGM5fakwUCgfcXc2DJbcvpnf5": {
     "alerted_at": "2027-01-01T18:52:45+00:00",
+    "good_at": "2027-01-01T19:53:20+00:00",
     "liquidity": 15301.68,
     "mega_at": "2027-01-01T18:52:45+00:00",
     "milestone": 2,
