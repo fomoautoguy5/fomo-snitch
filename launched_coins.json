@@ -1335,6 +1335,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:W6tBsKarPcM3dQ4JYZyfccq7KBpypxNLfLjX1Vdpump": {
+    "alerted_at": "2027-01-01T16:22:19+00:00",
+    "liquidity": 22670.26,
+    "price": 0.0001312,
+    "stats": {
+      "age_hours": 0.34919704384273953,
+      "buys": 302.0,
+      "h1": 69.44,
+      "on_launchpad": false,
+      "sells": 187.0,
+      "volume1": 16467.5
+    },
+    "symbol": "VETO",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Wut1LRwK7awNKWaz3hx9FU5RjxigEG9RPbsne4spump": {
     "alerted_at": "2027-01-01T15:39:22+00:00",
     "liquidity": null,
