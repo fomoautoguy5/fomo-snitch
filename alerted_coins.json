@@ -2460,6 +2460,7 @@
   },
   "solana:Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump": {
     "alerted_at": "2027-01-01T17:35:01+00:00",
+    "danger_at": "2027-01-01T18:19:22+00:00",
     "liquidity": 10594.91,
     "price": 3.121e-05,
     "spike_at": "2027-01-01T18:11:15+00:00",
