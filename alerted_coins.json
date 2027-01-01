@@ -31,6 +31,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "base:0xadfdb1da570f84d0f21b41cd6a40d8155a66948c": {
+    "alerted_at": "2027-01-01T08:09:12+00:00",
+    "liquidity": 221238.93,
+    "price": 0.009069,
+    "stats": {
+      "age_hours": 11195.184877065156,
+      "buys": 6.0,
+      "h1": 11.38,
+      "on_launchpad": false,
+      "sells": 3.0,
+      "volume1": 9106.75
+    },
+    "symbol": "CHOKIDAR",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "base:0xdbd70109f819d1050386e5a22d6aec824e29cc71": {
     "alerted_at": "2027-01-01T01:26:03+00:00",
     "liquidity": 27044.19,
@@ -571,6 +587,22 @@
     "symbol": "SANCTUARY",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:CUYsxad5CR2ZzbWLAqkqnoB7UsfV5YXek8374bVLJcQy": {
+    "alerted_at": "2027-01-01T08:08:15+00:00",
+    "liquidity": null,
+    "price": 8.367e-06,
+    "stats": {
+      "age_hours": 0.18262384818659888,
+      "buys": 771.0,
+      "h1": 182.0,
+      "on_launchpad": true,
+      "sells": 585.0,
+      "volume1": 39026.44
+    },
+    "symbol": "Zoe",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:CnAiUrBTYmUXSKzU7YyrFLFztZHt8xU6ud1npj8Zpump": {
     "alerted_at": "2027-01-01T05:04:17+00:00",
