@@ -407,7 +407,23 @@ def classify(t):
     if (at_least("liquidity", 50_000) and at_least("volume24", 100_000)
             and between("h1", 25, 200) and traded and buys >= 1.15 * sells):
         return 5
+    if early_graduate(t):
+        return GRADUATED
     return None
+
+
+def early_graduate(t):
+    """Easier GRADUATED rules for the first hour. main() only accepts them with a spotless scam check."""
+    hours, buys, sells = t.get("graduated_hours"), t["buys"], t["sells"]
+    if None in (hours, t["liquidity"], t.get("volume1"), t["h1"], buys, sells, t.get("buys5")):
+        return False
+    return (hours <= 1 and t["liquidity"] >= 8_000 and t["volume1"] >= 5_000 and t["h1"] > 0
+            and buys >= 30 and buys >= 0.8 * sells and t["buys5"] >= 10)
+
+
+def needs_spotless_check(t, tier):
+    """True for a graduate that only passed the easier rules."""
+    return tier == GRADUATED and classify({**t, "buys5": None}) != GRADUATED
 
 
 def launch_ok(t):
@@ -1161,7 +1177,7 @@ def fresh_graduates(state, now):
             for key, pair in rows:
                 t = summarize("solana", [pair], now)
                 # A little under the GRADUATED limits, because this first look may be a smaller pool.
-                if not t["on_launchpad"] and (t["liquidity"] or 0) >= 8_000 and (t["volume1"] or 0) >= 8_000:
+                if not t["on_launchpad"] and (t["liquidity"] or 0) >= 6_000 and (t["volume1"] or 0) >= 4_000:
                     found[key.split(":", 1)[1]] = t["volume1"]
     best = sorted(found, key=found.get, reverse=True)[:40]
     print(f"Fresh graduates: {len(best)} of {len(addresses)} new solana coins")
@@ -1291,6 +1307,9 @@ def main():
                 update = dont_buy(key, token, flags, locked) if is_mega_spike(entry, token) else None
                 if update:
                     alerts.append(update)
+                continue
+            if needs_spotless_check(token, tier) and not (flags == ([], []) and locked is True):
+                print(f"Waiting on {key}: passed only the easier rules, and its scam check is not spotless")
                 continue
             note = graduated_note(token) if tier == GRADUATED else None
             warning = warnings(token, scanned_pairs, flags, locked)

@@ -74,6 +74,16 @@ class Tiers(unittest.TestCase):
             self.assertEqual((bot.classify(coin), bot.classify({**coin, "graduated_hours": None})), (6, without))
         self.assertEqual(bot.classify(metrics(h1=25, buys=200, sells=100, age_hours=2, volume1=1e5, graduated_hours=1)), 2)
 
+    def test_early_graduate(self):
+        base = metrics(liquidity=8e3, volume24=None, volume1=5e3, h1=0.1, h6=None, h24=None,
+                       buys=80, sells=100, buys5=10, age_hours=2, graduated_hours=1)
+        self.check(base, 6, [{"h1": 900}, {"graduated_hours": 0.01}], [
+            {"graduated_hours": 1.1}, {"graduated_hours": None}, {"liquidity": 7_999}, {"volume1": 4_999}, {"h1": 0}, {"h1": None},
+            {"buys": 79}, {"buys": 29, "sells": 10}, {"buys5": 9}, {"buys5": None}])
+        self.assertTrue(bot.needs_spotless_check(base, 6))
+        self.assertFalse(bot.needs_spotless_check({**base, "liquidity": 10e3, "volume1": 10e3, "h1": 5, "buys": 90}, 6))
+        self.assertFalse(bot.needs_spotless_check(metrics(), 1))
+
     def test_danger_limits(self):
         entry = {"liquidity": 100e3}
         self.assertIsNone(bot.danger_reason(entry, metrics(h1=-49.9, liquidity=50_001)))
@@ -648,6 +658,20 @@ class EndToEnd(unittest.TestCase):
         memory.write_text("broken", encoding="utf-8")
         self.api.broken = {"networks"}
         self.assertEqual(self.run_bot(), 0)
+
+    def test_easier_rules_need_a_spotless_scam_check(self):
+        coin = lambda dex: pair("Early", h1=2, liquidity=8500, age_hours=0.2, dexId=dex, volume={"h24": 6e3, "h1": 6e3},
+                                txns={"h1": {"buys": 60, "sells": 50}, "m5": {"buys": 30, "sells": 20}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Early"}]
+        self.api.batch = self.api.full = {"solana/Early": [coin("pumpswap"), coin("pumpfun")]}
+        self.api.rugcheck = {"score": 1, "risks": [{"name": "Mutable metadata", "level": "warn"}]}
+        self.run_bot()
+        self.assertEqual(self.api.posts, [])
+        self.assertIn("Waiting on solana:Early", self.log)
+        self.api.rugcheck = {"score": 1, "risks": []}
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 1)
+        self.assertTrue(self.api.posts[0]["content"].startswith("# 🌟 NO SCAM SIGNS FOUND"))
 
     def test_at_most_three_graduates_per_scan(self):
         names = [f"G{i}" for i in range(5)]
