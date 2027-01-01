@@ -1045,6 +1045,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T09:41:23+00:00"
   },
+  "solana:A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": {
+    "alerted_at": "2027-01-01T12:32:48+00:00",
+    "liquidity": 21793.3,
+    "price": 6.913e-05,
+    "stats": {
+      "age_hours": 9.430790376861891,
+      "buys": 452.0,
+      "h1": 54.14,
+      "on_launchpad": false,
+      "sells": 222.0,
+      "volume1": 39490.98
+    },
+    "symbol": "DIABLO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:A8QBjY2yVws9YmHJGwwqH1y8hkGWzRvu5qtkEkuwJEyt": {
     "alerted_at": "2027-01-01T07:08:16+00:00",
     "danger_at": "2027-01-01T07:10:23+00:00",
@@ -1520,6 +1536,7 @@
   },
   "solana:EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe": {
     "alerted_at": "2027-01-01T09:52:52+00:00",
+    "danger_at": "2027-01-01T12:32:47+00:00",
     "liquidity": 11975.26,
     "milestone": 2,
     "price": 3.959e-05,
