@@ -496,6 +496,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:E9J7YaYSBCL8HVixmizVra95xiTcFmDTaNtkfd8q7777": {
+    "alerted_at": "2027-01-01T06:43:32+00:00",
+    "liquidity": 19707.73,
+    "price": 1.717e-05,
+    "stats": {
+      "age_hours": 0.05697702533668942,
+      "buys": 404.0,
+      "h1": 194.0,
+      "on_launchpad": false,
+      "sells": 346.0,
+      "volume1": 66758.14
+    },
+    "symbol": "MARSCITY",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T06:43:32+00:00"
+  },
   "solana:EDXV1JA3HWzjEdV9X8jETmp5yGphWRA9PzkNHcGqLexN": {
     "alerted_at": "2027-01-01T03:37:32+00:00",
     "danger_at": "2027-01-01T03:40:20+00:00",
