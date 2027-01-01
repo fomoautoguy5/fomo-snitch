@@ -3250,7 +3250,7 @@
   "solana:Bh48nmLMaSCZGGhDZbRchUyweTdSvm3iUWkTvHM9pump": {
     "alerted_at": "2027-01-01T22:53:19+00:00",
     "liquidity": 10785.31,
-    "milestone": 2,
+    "milestone": 5,
     "price": 3.264e-05,
     "spike_at": "2027-01-01T23:05:21+00:00",
     "stats": {
