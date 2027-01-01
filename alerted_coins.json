@@ -2180,6 +2180,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:8Q6sxSMfpAyL7vdRfF2zWHH3Z4jyGbCEmM83meV5pump": {
+    "alerted_at": "2027-01-01T23:25:26+00:00",
+    "liquidity": 10940.45,
+    "price": 3.458e-05,
+    "stats": {
+      "age_hours": 0.09969629638724857,
+      "buys": 283.0,
+      "h1": 40.34,
+      "on_launchpad": false,
+      "sells": 57.0,
+      "volume1": 6532.43
+    },
+    "symbol": "GOATLON",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8QMjSMNUbPoBTvcN4RiLrV5T7dBaGSRyAwRLQvqPpump": {
     "alerted_at": "2027-01-01T21:12:21+00:00",
     "danger_at": "2027-01-01T21:16:20+00:00",
