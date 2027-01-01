@@ -2539,6 +2539,24 @@
     "tier": 11,
     "tier_name": "MEGA SPIKE"
   },
+  "solana:FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": {
+    "alerted_at": "2027-01-01T15:53:26+00:00",
+    "liquidity": 31603.93,
+    "mega_at": "2027-01-01T15:53:26+00:00",
+    "price": 0.0001327,
+    "spike_at": "2027-01-01T15:53:26+00:00",
+    "stats": {
+      "age_hours": 11.367744535605112,
+      "buys": 342.0,
+      "h1": 56.16,
+      "on_launchpad": false,
+      "sells": 256.0,
+      "volume1": 36781.22
+    },
+    "symbol": "GG",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
+  },
   "solana:FJTVW1ExKJmgQ4dBkBimLiq1SiiRMFP3qbH3f175cgx7": {
     "alerted_at": "2027-01-01T05:43:53+00:00",
     "danger_at": "2027-01-01T05:45:15+00:00",
