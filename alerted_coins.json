@@ -435,6 +435,23 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:9FosbPm9TqzJCyrryPAJ6khpnVmRE2xAgj5xxcdi5YdS": {
+    "alerted_at": "2027-01-01T07:46:14+00:00",
+    "liquidity": 24416.45,
+    "price": 2.873e-05,
+    "stats": {
+      "age_hours": 0.6193504551384184,
+      "buys": 2243.0,
+      "h1": 402.0,
+      "on_launchpad": false,
+      "sells": 435.0,
+      "volume1": 58255.85
+    },
+    "symbol": "Katniss",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T07:46:14+00:00"
+  },
   "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
     "alerted_at": "2027-01-01T01:26:02+00:00",
     "danger_at": "2027-01-01T01:43:01+00:00",
@@ -556,6 +573,7 @@
   },
   "solana:CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump": {
     "alerted_at": "2027-01-01T07:04:17+00:00",
+    "danger_at": "2027-01-01T07:46:13+00:00",
     "liquidity": null,
     "milestone": 2,
     "price": 1.219e-05,
@@ -806,6 +824,22 @@
     "symbol": "ABIO",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
+    "alerted_at": "2027-01-01T07:45:20+00:00",
+    "liquidity": null,
+    "price": 3.142e-06,
+    "stats": {
+      "age_hours": 0.16668190393182966,
+      "buys": 813.0,
+      "h1": 75.53,
+      "on_launchpad": true,
+      "sells": 712.0,
+      "volume1": 35781.57
+    },
+    "symbol": "RENTR",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:GUZoujddApQBhd5pUHcap5E5F8Kij6fNa5mpUBsausdi": {
     "alerted_at": "2027-01-01T02:02:24+00:00",
