@@ -772,6 +772,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:EsFhxXxbuvWbNUVbhmdXkCfVXV9n69ULfrHVBmiPCMmE": {
+    "alerted_at": "2027-01-01T08:02:14+00:00",
+    "liquidity": 40058.22,
+    "price": 0.0002812,
+    "stats": {
+      "age_hours": 20.79861577557193,
+      "buys": 4540.0,
+      "h1": 28.56,
+      "on_launchpad": false,
+      "sells": 1869.0,
+      "volume1": 42742.83
+    },
+    "symbol": "SAM",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
+  },
   "solana:FJTVW1ExKJmgQ4dBkBimLiq1SiiRMFP3qbH3f175cgx7": {
     "alerted_at": "2027-01-01T05:43:53+00:00",
     "danger_at": "2027-01-01T05:45:15+00:00",
