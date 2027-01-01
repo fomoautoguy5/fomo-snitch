@@ -23,6 +23,7 @@
   },
   "base:0x776b26eb5805a21d6f87179a1f6a1a4d99bc9f39": {
     "alerted_at": "2027-01-01T02:52:18+00:00",
+    "danger_at": "2027-01-01T06:16:17+00:00",
     "liquidity": 2078743.84,
     "price": 0.00204,
     "symbol": "Muse",
@@ -162,6 +163,22 @@
       "volume1": 27600.89
     },
     "symbol": "G.O.A.T",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:2QdssqtHorHBGmAwa65TjJ6k8K5ub6omZAYNnfdWpump": {
+    "alerted_at": "2027-01-01T06:16:17+00:00",
+    "liquidity": 12527.45,
+    "price": 4.347e-05,
+    "stats": {
+      "age_hours": 0.09873762640688155,
+      "buys": 213.0,
+      "h1": 85.27,
+      "on_launchpad": false,
+      "sells": 178.0,
+      "volume1": 12303.78
+    },
+    "symbol": "MARGARET",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
