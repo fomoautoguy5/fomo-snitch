@@ -183,6 +183,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4ZyTUPPSsRkKAE2VvhhgDGZP7m1ndFeo3uZGp6cPpump": {
+    "alerted_at": "2027-01-01T13:14:25+00:00",
+    "liquidity": null,
+    "price": 7.961e-06,
+    "stats": {
+      "age_hours": 0.17408706095483567,
+      "buys": 699.0,
+      "h1": 215.0,
+      "on_launchpad": true,
+      "sells": 568.0,
+      "volume1": 40626.66
+    },
+    "symbol": "MOLEY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:512LkhRZDrMhNiuDSgV2txuqb9FRGj2iY5NosiNnpump": {
     "alerted_at": "2027-01-01T11:25:22+00:00",
     "liquidity": null,
