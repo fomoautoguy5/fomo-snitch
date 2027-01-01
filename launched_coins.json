@@ -983,6 +983,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:CVUkpv5MBQgopPutZGcujM9TbjV17Ae5teU2x4Aypump": {
+    "alerted_at": "2027-01-01T20:56:22+00:00",
+    "liquidity": 18454.76,
+    "price": 8.843e-05,
+    "stats": {
+      "age_hours": 0.32323451426294114,
+      "buys": 211.0,
+      "h1": 54.33,
+      "on_launchpad": false,
+      "sells": 167.0,
+      "volume1": 76024.54
+    },
+    "symbol": "LP",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:CeKSvQQGJns5M5e9xQ3nsfuTLqHiQA1RNfoCQbXMpump": {
     "alerted_at": "2027-01-01T09:48:17+00:00",
     "liquidity": null,
