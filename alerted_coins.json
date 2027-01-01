@@ -254,6 +254,7 @@
   "solana:no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump": {
     "alerted_at": "2027-01-01T02:52:34+00:00",
     "liquidity": 15883.56,
+    "milestone": 2,
     "price": 5.764e-05,
     "symbol": "free",
     "tier": 6,
