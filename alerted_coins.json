@@ -3443,6 +3443,22 @@
     "tier": 11,
     "tier_name": "MEGA SPIKE"
   },
+  "solana:FCcEyV27jgrvfEvDjAD5DbrsJ4tYS1mdmvk2ebwnpump": {
+    "alerted_at": "2027-01-01T19:32:14+00:00",
+    "liquidity": 12940.12,
+    "price": 4.563e-05,
+    "stats": {
+      "age_hours": 0.08920827832486894,
+      "buys": 537.0,
+      "h1": 75.36,
+      "on_launchpad": false,
+      "sells": 148.0,
+      "volume1": 12635.84
+    },
+    "symbol": "Hackat",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:FCpUYHp9GAGshNNM6xvToPMU6QKC9DKVfJazq1fPFABj": {
     "alerted_at": "2027-01-01T19:01:54+00:00",
     "danger_at": "2027-01-01T19:09:31+00:00",
