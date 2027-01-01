@@ -755,6 +755,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:GE1wCtpPXT2MfKfU6w5padjHUSw59Was1757NGGaf5RC": {
+    "alerted_at": "2027-01-01T07:34:18+00:00",
+    "liquidity": 11336.96,
+    "price": 3.451e-05,
+    "stats": {
+      "age_hours": 0.19971369544665019,
+      "buys": 898.0,
+      "h1": 46.43,
+      "on_launchpad": false,
+      "sells": 868.0,
+      "volume1": 40664.86
+    },
+    "symbol": "ABIO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:GUZoujddApQBhd5pUHcap5E5F8Kij6fNa5mpUBsausdi": {
     "alerted_at": "2027-01-01T02:02:24+00:00",
     "danger_at": "2027-01-01T02:08:00+00:00",
