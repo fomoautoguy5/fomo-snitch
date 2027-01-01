@@ -242,7 +242,9 @@ class ScamCheck(unittest.TestCase):
         report = {"score": 9, "risks": [risk("Creator history of rugged tokens", "danger"), risk("Large Amount of LP Unlocked", "danger"),
                                         risk("Low Liquidity", "danger"), risk("Copycat token", "warn"), risk("High [x](bad)", "warn")]}
         self.assertEqual(bot.rugcheck_flags(report),
-                         (["Creator history of rugged tokens"], ["Liquidity not locked", "High x(bad)"]))
+                         (["The creator has made scam coins before"], ["Liquidity not locked", "High x(bad)"]))
+        for value, want in (("86.71%", "One wallet holds 87%"), ("", "One wallet holds a lot of it"), (None, "One wallet holds a lot of it")):
+            self.assertEqual(bot.rugcheck_flags({"score": 1, "risks": [{**risk("Single holder ownership", "danger"), "value": value}]}), ([want], []))
         self.assertEqual(bot.rugcheck_flags({"score": 1, "risks": None}), ([], []))
         for junk in (None, [], {}, {"error": "x"}, {"score": 1, "risks": "x"}):
             self.assertIsNone(bot.rugcheck_flags(junk))
@@ -269,14 +271,33 @@ class ScamCheck(unittest.TestCase):
     def test_only_a_clean_result_is_highlighted(self):
         self.assertTrue(bot.scam_line(([], []), True).startswith("### ✅"))
         self.assertNotIn("locked", bot.scam_line(([], [])))  # not checked for older coins, so not claimed
-        for flags, want in ((None, "no data yet"), (([], ["Hidden owner"]), "⚠️ Scam check: Hidden owner"),
-                            ((["Bad"], []), "🚩 RED FLAGS: Bad")):
+        for flags, want in ((None, "no data yet"), (([], ["Hidden owner"]), "⚠️ Watch out:**\n• Hidden owner. Someone may still control this coin"),
+                            ((["Bad"], []), "### 🚩 RED FLAGS, BE VERY CAREFUL\n**• Bad**")):
             for locked in (True, None):
                 text = bot.scam_line(flags, locked)
                 self.assertIn(want, text)
                 self.assertNotIn("PASSED", text)
                 self.assertEqual("🔒 Liquidity locked" in text, bool(locked))
 
+
+    def test_warnings_say_what_could_happen(self):
+        text = bot.scam_line((["A few wallets hold over 80%", "10 wallets hold over 70%", "One wallet holds 87%"], ["Liquidity not locked"]))
+        self.assertEqual(text.splitlines()[1], "**• One wallet holds 87%. If they sell, the price crashes**")
+        self.assertEqual(text.splitlines()[2:], ["**• Liquidity not locked. The owner can pull the money out at any time**"])  # each danger once
+        self.assertEqual(len(bot.scam_line(([], ["Aa", "Bb", "Cc", "Dd"])).splitlines()), 4)  # short enough to read fast
+        self.assertIn("The owner can pull the money out at any time", bot.scam_line(([], ["Liquidity not locked"])))
+
+    def test_crash_warnings(self):
+        lines = lambda tier=6, **changes: (bot.crash_warnings(metrics(**changes), tier) or "").count("\n**") + bool(bot.crash_warnings(metrics(**changes), tier))
+        self.assertEqual(lines(), 0)
+        self.assertIn("up 100% in 1h", bot.crash_warnings(metrics(h1=100), 6))
+        self.assertIn("up 30% in 5 minutes", bot.crash_warnings(metrics(h1=100, m5=30), 6))
+        self.assertIn("Small pool", bot.crash_warnings(metrics(liquidity=19_999), 6))
+        self.assertEqual(lines(h1=99, m5=29, liquidity=20e3), 0)
+        self.assertEqual(lines(h1=100, liquidity=11e3), 2)
+        self.assertEqual(lines(h1=None, m5=None, liquidity=None), 0)
+        self.assertEqual(lines(tier=bot.MEGA_SPIKE, h1=900, m5=90), 0)
+        self.assertEqual(lines(tier=bot.DANGER, h1=900, liquidity=1e3), 0)
 
     def test_only_clean_coins_count_as_clean(self):
         self.assertTrue(bot.is_clean(([], []), True, bot.scam_line(([], []), True)))
@@ -555,7 +576,7 @@ class EndToEnd(unittest.TestCase):
         self.run_bot()
         self.assertIn("Blocked solana:Scout", self.log)
         self.assertEqual(len(self.api.posts), 1)
-        self.assertIn("RED FLAGS: Creator history", self.api.posts[0]["embeds"][0]["description"])
+        self.assertIn("**• The creator has made scam coins before. They could do it again**", self.api.posts[0]["embeds"][0]["description"])
         self.api.rugcheck = None  # a new coin needs proof, so no data blocks it until a later scan
         self.run_bot("--new")
         self.assertIn("could not confirm locked liquidity", self.log)

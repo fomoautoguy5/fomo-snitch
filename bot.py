@@ -631,6 +631,28 @@ def scam_check(t):
     return flags
 
 
+RUGCHECK_WORDS = {  # RugCheck's names in plain words
+    "Creator history of rugged tokens": "The creator has made scam coins before",
+    "Top 10 holders high ownership": "10 wallets hold over 70%",
+    "High holder concentration": "10 wallets hold over 50%",
+    "High ownership": "A few wallets hold over 80%",
+    "Mutable metadata": "The creator can change its name and picture",
+}
+WHAT_IT_MEANS = (  # start of a flag -> what could happen
+    ("One wallet holds", "If they sell, the price crashes"),
+    ("10 wallets hold", "If they sell, the price crashes"),
+    ("A few wallets hold", "If they sell, the price crashes"),
+    ("Liquidity not locked", "The owner can pull the money out at any time"),
+    (CANNOT_SELL, "Your money could get stuck"),
+    ("The creator has made", "They could do it again"),
+    ("Creator linked to", "They could do it again"),
+    ("Hidden owner", "Someone may still control this coin"),
+    ("Trading can be paused", "You could get stuck holding it"),
+    ("More coins can be created", "That can crash the price"),
+    ("Code is hidden", "Nobody can check what it does"),
+)
+
+
 def rugcheck_flags(report):
     risks = dig(report, "risks")
     if not isinstance(report, dict) or "score" not in report or not isinstance(risks, (list, type(None))):
@@ -643,7 +665,11 @@ def rugcheck_flags(report):
         elif name.startswith(("Low Liquidity", "Low amount of LP", "Copycat")):
             continue  # already covered by the bot's own checks
         else:
-            (serious if dig(risk, "level") == "danger" else minor).append(name)
+            share = num(str(dig(risk, "value") or "").rstrip("%"))
+            text = RUGCHECK_WORDS.get(name, name)
+            if name == "Single holder ownership":
+                text = f"One wallet holds {share:.0f}%" if share else "One wallet holds a lot of it"
+            (serious if dig(risk, "level") == "danger" else minor).append(text)
     return list(dict.fromkeys(serious)), list(dict.fromkeys(minor))
 
 
@@ -742,9 +768,38 @@ def scam_line(flags, locked=None):
     if flags is None:
         return "🛡️ Scam check: no data yet, be extra careful"
     serious, minor = flags
+    # The clearest warnings first: those that say what could happen.
+    lines, said = [], set()
+    for flag in sorted(serious, key=flag_rank) + sorted(minor, key=flag_rank):
+        meaning = dict(WHAT_IT_MEANS).get(flag_start(flag))
+        if meaning is None or meaning not in said:  # each danger once, so one cannot crowd out the others
+            said.add(meaning)
+            lines.append(f"{flag}. {meaning}" if meaning else flag)
+    lines = lines[:3]
     if serious:
-        return f"**🚩 RED FLAGS: {', '.join((serious + minor)[:4])}**"
-    return f"⚠️ Scam check: {', '.join(minor[:4])}"
+        return "### 🚩 RED FLAGS, BE VERY CAREFUL\n" + "\n".join(f"**• {line}**" for line in lines)
+    return "**⚠️ Watch out:**\n" + "\n".join(f"• {line}" for line in lines)
+
+
+def flag_start(flag):
+    return next((start for start, _ in WHAT_IT_MEANS if flag.startswith(start)), None)
+
+
+def flag_rank(flag):
+    return [*(start for start, _ in WHAT_IT_MEANS), None].index(flag_start(flag))
+
+
+def crash_warnings(t, tier):
+    """Warnings from the coin's own numbers, for coins that could drop fast even if they are not a scam."""
+    lines = []
+    if tier not in (DANGER, SPIKE, MEGA_SPIKE):  # those already say it
+        if (t.get("m5") or 0) >= 30:
+            lines.append(f"🎢 Already up {t['m5']:.0f}% in 5 minutes. It could drop right back")
+        elif (t["h1"] or 0) >= 100:
+            lines.append(f"🎢 Already up {t['h1']:.0f}% in 1h. It could drop right back")
+    if tier != DANGER and t["liquidity"] and t["liquidity"] < 20_000:
+        lines.append(f"🫧 Small pool ({money(t['liquidity'])}). A few big sells can crash it")
+    return "\n".join(f"**{line}**" for line in lines) or None
 
 
 # ---------- State ----------
@@ -873,7 +928,7 @@ def build_message(t, tier, upgraded=False, reason=None, warning=None):
             "title": heading,
             "url": link,
             "color": color,
-            "description": "\n".join(filter(None, [warning, f"ℹ️ {MEANINGS[tier][0]}", f"👉 {MEANINGS[tier][1]}", reason, coin_tips(t, tier)])),
+            "description": "\n".join(filter(None, [warning, crash_warnings(t, tier), f"ℹ️ {MEANINGS[tier][0]}", f"👉 {MEANINGS[tier][1]}", reason, coin_tips(t, tier)])),
             "fields": [
                 field("Token", symbol),
                 field("Chain", t["chain"]),
@@ -910,7 +965,7 @@ def send_test(webhook):
     """Send an example alert, so the test covers the same layout as a real one."""
     example = {
         "chain": "solana", "address": "So11111111111111111111111111111111111111112", "symbol": "EXAMPLE", "price": 0.00002046,
-        "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
+        "liquidity": 12_345, "volume24": 654_321, "h1": 123, "h6": 4.5, "h24": 6.7,
         "buys": 20, "sells": 10, "buys5": 9, "sells5": 4, "age_hours": 72,
     }
     message = build_message(example, 4, warning=f"{copycat_text(3, 1)}\n{scam_line(([], []), True)}")
