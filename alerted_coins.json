@@ -2371,6 +2371,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T12:52:18+00:00"
   },
+  "solana:CqvASq6rCA6sSu6JNSHnRMieayDzHwH2ExGSd3sfRx8h": {
+    "alerted_at": "2027-01-01T16:58:38+00:00",
+    "liquidity": 21583.0,
+    "price": 1.628e-05,
+    "stats": {
+      "age_hours": 0.09981436967849731,
+      "buys": 851.0,
+      "h1": 124.0,
+      "on_launchpad": false,
+      "sells": 240.0,
+      "volume1": 68034.19
+    },
+    "symbol": "SpaceX",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T16:58:38+00:00"
+  },
   "solana:CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2": {
     "alerted_at": "2027-01-01T13:58:21+00:00",
     "liquidity": 10005.08,
@@ -2490,6 +2507,7 @@
   },
   "solana:DNCzi64ecLh5dFwEa7fNtGSHd2o3W413qu1JuLJ9pump": {
     "alerted_at": "2027-01-01T16:51:29+00:00",
+    "danger_at": "2027-01-01T16:58:37+00:00",
     "liquidity": null,
     "price": 4.862e-06,
     "stats": {
@@ -2866,6 +2884,22 @@
     "symbol": "FOREX",
     "tier": 11,
     "tier_name": "MEGA SPIKE"
+  },
+  "solana:F5ewjPSkUEWJ1MZsikzEcsvwjaxrEUtzvUDQ8Mdtpump": {
+    "alerted_at": "2027-01-01T16:56:19+00:00",
+    "liquidity": null,
+    "price": 4.214e-06,
+    "stats": {
+      "age_hours": 0.18043462369177077,
+      "buys": 830.0,
+      "h1": 82.92,
+      "on_launchpad": true,
+      "sells": 551.0,
+      "volume1": 34023.44
+    },
+    "symbol": "Sift",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW": {
     "alerted_at": "2027-01-01T16:34:28+00:00",
@@ -3322,6 +3356,22 @@
       "volume1": 43504.81
     },
     "symbol": "Sonny",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:H2Q4i4ZBpV5DCrxPGfefWGkbvWj5om7bSLzYVxDLpump": {
+    "alerted_at": "2027-01-01T16:56:20+00:00",
+    "liquidity": null,
+    "price": 7.325e-06,
+    "stats": {
+      "age_hours": 0.6996012903584374,
+      "buys": 338.0,
+      "h1": 324.0,
+      "on_launchpad": true,
+      "sells": 303.0,
+      "volume1": 25673.9
+    },
+    "symbol": "CLOAK",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
