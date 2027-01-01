@@ -252,6 +252,14 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:EdrTUuBFPUbPPYw6BLVmWmNPA4f4jS4UL8JnfwSf2Q5F": {
+    "alerted_at": "2027-01-01T03:16:03+00:00",
+    "liquidity": 24730.43,
+    "price": 0.0002281,
+    "symbol": "free",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:FP9XJsHbZW6q44zuSGjzLsJoA34QrsfFkg8ZHRboaLsd": {
     "alerted_at": "2027-01-01T01:24:04+00:00",
     "danger_at": "2027-01-01T02:19:37+00:00",
