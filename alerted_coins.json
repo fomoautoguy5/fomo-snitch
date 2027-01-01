@@ -692,6 +692,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T07:46:14+00:00"
   },
+  "solana:9J5uzuAMawcBgeHqeSkkXFEBkY89FfuEv6TBGEwgpump": {
+    "alerted_at": "2027-01-01T09:49:15+00:00",
+    "liquidity": null,
+    "price": 9.291e-06,
+    "stats": {
+      "age_hours": 0.17656586170196534,
+      "buys": 1030.0,
+      "h1": 90.61,
+      "on_launchpad": true,
+      "sells": 902.0,
+      "volume1": 46603.11
+    },
+    "symbol": "Goober",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
     "alerted_at": "2027-01-01T01:26:02+00:00",
     "danger_at": "2027-01-01T01:43:01+00:00",
@@ -1412,6 +1428,22 @@
     "symbol": "MOONCOIN",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:T3wrDqCecKiZa239Dhj1aoNpxyzhapuPu1RV2xPpump": {
+    "alerted_at": "2027-01-01T09:50:18+00:00",
+    "liquidity": 298978.07,
+    "price": 0.008935,
+    "stats": {
+      "age_hours": 0.09431233472294277,
+      "buys": 8.0,
+      "h1": 14923.0,
+      "on_launchpad": false,
+      "sells": 3.0,
+      "volume1": 137274.15
+    },
+    "symbol": "GTFS",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
   },
   "solana:e7t6zV15HLXkz5mYFUPD96wfbPaESDNWBuux3asP1Mt": {
     "alerted_at": "2027-01-01T08:42:22+00:00",
