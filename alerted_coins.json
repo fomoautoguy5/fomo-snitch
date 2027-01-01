@@ -1021,6 +1021,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:5BniviyG3ai6qHNBzofwciVPN7dWFctiTyggXhCFpump": {
+    "alerted_at": "2027-01-01T18:16:18+00:00",
+    "liquidity": null,
+    "price": 8.014e-06,
+    "stats": {
+      "age_hours": 0.18261083821455637,
+      "buys": 568.0,
+      "h1": 54.88,
+      "on_launchpad": true,
+      "sells": 481.0,
+      "volume1": 36109.43
+    },
+    "symbol": "bet",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
     "alerted_at": "2027-01-01T01:55:15+00:00",
     "liquidity": 63209.13,
@@ -3713,7 +3729,7 @@
   "solana:H85jjTT6ixYy6vNB4N53Zz4tgdhvqgNLqoMk7zeMpump": {
     "alerted_at": "2027-01-01T17:52:28+00:00",
     "liquidity": 10826.59,
-    "milestone": 2,
+    "milestone": 5,
     "price": 3.263e-05,
     "spike_at": "2027-01-01T18:08:21+00:00",
     "stats": {
@@ -3727,6 +3743,24 @@
     "symbol": "LM",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:H8n9HFcycp83UdkZ5AJ2GMMJA8bNJ6URua6ci1QmHRBK": {
+    "alerted_at": "2027-01-01T18:17:16+00:00",
+    "liquidity": 15011.76,
+    "mega_at": "2027-01-01T18:17:16+00:00",
+    "price": 4.783e-05,
+    "spike_at": "2027-01-01T18:17:16+00:00",
+    "stats": {
+      "age_hours": 0.5940202614996168,
+      "buys": 5185.0,
+      "h1": 91.55,
+      "on_launchpad": false,
+      "sells": 5124.0,
+      "volume1": 351447.38
+    },
+    "symbol": "LM",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
   },
   "solana:H9EE9VLnJVrDjZAhLPQ1D6JbFsDLzmtSLjBVC88gLLnv": {
     "alerted_at": "2027-01-01T09:45:48+00:00",
