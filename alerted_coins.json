@@ -148,6 +148,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump": {
+    "alerted_at": "2027-01-01T05:47:19+00:00",
+    "liquidity": 11314.66,
+    "price": 3.577e-05,
+    "stats": {
+      "age_hours": 0.42749758859475456,
+      "buys": 579.0,
+      "h1": 46.86,
+      "on_launchpad": false,
+      "sells": 448.0,
+      "volume1": 27600.89
+    },
+    "symbol": "G.O.A.T",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:3GAmijjvR5ALoGahLVwsG2K4iXJcKGUAArNe5uPkpump": {
     "alerted_at": "2027-01-01T03:56:13+00:00",
     "danger_at": "2027-01-01T04:42:26+00:00",
