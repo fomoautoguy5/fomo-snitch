@@ -1,0 +1,13 @@
+{
+  "name": "fomo-fast",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "send_metrics": false,
+  // Only restarts the 5 second loop if it ever stops.
+  "triggers": { "crons": ["* * * * *"] },
+  "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watcher" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Watcher"] }],
+  // "0" only records what it would have sent.
+  "vars": { "SEND": "0" }
+}

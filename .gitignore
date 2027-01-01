@@ -2,3 +2,6 @@ __pycache__/
 *.tmp
 recent_new_coins.json
 paper_trades.json
+.wrangler/
+node_modules/
+.dev.vars

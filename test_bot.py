@@ -366,6 +366,8 @@ class FakeApi(BaseHTTPRequestHandler):
         kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
+        if kind == "fast":
+            return self.reply(200, s.fast.pop(0) if s.fast else {"coins": {}})
         if self.path.endswith("/report"):
             return self.reply(200, s.rugcheck)
         if kind == "IsHoneypot?address=" + self.path.split("address=")[-1]:
@@ -426,7 +428,7 @@ class EndToEnd(unittest.TestCase):
         self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.honeypot, self.api.burned = None, 1000
-        self.api.live, self.api.graduations = {}, {}
+        self.api.live, self.api.graduations, self.api.fast = {}, {}, []
         self.api.rugcheck, self.api.goplus = {"score": 1, "risks": []}, {"holder_count": "9"}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
@@ -814,6 +816,33 @@ class EndToEnd(unittest.TestCase):
         paper.write_text("broken", encoding="utf-8")
         self.assertEqual(self.run_bot(), 0)
         self.assertIn("pretend trades failed", self.log)
+
+    def test_coins_from_the_fast_bot_are_not_alerted_twice(self):
+        coin = lambda price: [pair("Quick", h1=50, liquidity=25e3, age_hours=0.2, dexId=dex, priceUsd=str(price), volume={"h24": 5e4, "h1": 5e4},
+                                   txns={"h1": {"buys": 200, "sells": 100}}) for dex in ("pumpswap", "pumpfun")]
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Quick"}]
+        self.api.batch = self.api.full = {"solana/Quick": coin(1)}
+        alert = {"symbol": "TOK", "at": time.time() * 1000, "price": 1, "liquidity": 25e3, "volume1": 6e3, "h1": 9, "buys": 50, "sells": 40, "ageHours": 0.1}
+        feed = lambda **coins: {"coins": coins}
+        with mock.patch.dict("os.environ", {"FAST_ALERTS_URL": bot.API + "/fast"}):
+            self.api.fast = [feed(), feed(Quick=alert)]  # sent while this scan was running
+            self.run_bot()
+            self.assertEqual(self.api.posts, [])
+            saved = json.loads(self.state.read_text(encoding="utf-8"))["solana:Quick"]
+            self.assertEqual((saved["tier"], saved["price"], saved["fast"], saved["stats"]["volume1"]), (6, 1, True, 6000))
+            self.api.batch = self.api.full = {"solana/Quick": coin(2.1)}
+            self.api.fast = [feed(Quick=alert)]
+            self.run_bot()  # but its updates do come
+            self.assertEqual([p["content"].split(":")[0] for p in self.api.posts], ["📈 UP SINCE ALERT"])
+            self.state.unlink()
+            self.api.posts.clear()
+            self.api.fast = [feed(Quick={"at": "x"}, **{"b/d": alert}), {"coins": []}]
+            self.run_bot()  # nonsense is ignored
+            self.assertEqual(len(self.api.posts), 1)
+            self.api.broken = {"fast"}
+            self.assertEqual(self.run_bot(), 0)
+            self.assertIn("fast alerts could not be read", self.log)
+            self.assertNotIn("/fast", self.log)
 
     def test_at_most_three_graduates_per_scan(self):
         names = [f"G{i}" for i in range(5)]

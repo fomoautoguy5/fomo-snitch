@@ -64,6 +64,7 @@ jobs:
           DISCORD_WEBHOOK_GRADUATED: ${{ secrets.DISCORD_WEBHOOK_GRADUATED }}
           DISCORD_WEBHOOK_LAUNCHED: ${{ secrets.DISCORD_WEBHOOK_LAUNCHED }}
           DISCORD_WEBHOOK_UPDATES: ${{ secrets.DISCORD_WEBHOOK_UPDATES }}
+          FAST_ALERTS_URL: ${{ secrets.FAST_ALERTS_URL }}
         run: python3 bot.py
 
       - name: Save alerted coins

@@ -1434,6 +1434,38 @@ def note_price(e, price, now):
             e["path"][str(check)] = round(times, 3)
 
 
+# ---------- The fast bot ----------
+
+def add_fast_alerts(state, now):
+    """Take over coins the fast bot (the "fast" folder) already alerted: no second alert here, but all updates. Returns their keys."""
+    url = os.environ.get("FAST_ALERTS_URL", "").strip()
+    if not url:
+        return set()
+    try:
+        coins = dig(request_json(url, attempts=1, timeout=8), "coins")
+    except Exception as err:  # never the message: it could show the address
+        print(f"WARNING: fast alerts could not be read: {type(err).__name__} {getattr(err, 'code', None) or ''}")
+        return set()
+    added = set()
+    for address, alert in coins.items() if isinstance(coins, dict) else ():
+        key, at, price = token_key("solana", address), num(dig(alert, "at")), num(dig(alert, "price"))
+        if not at or not price or now - at / 1000 > 86400 or not re.fullmatch(r"[A-Za-z0-9]+", address):
+            continue
+        if key in state and dig(state[key], "tier") != LAUNCHED:
+            continue
+        state[key] = {
+            "symbol": str(alert.get("symbol") or "UNKNOWN")[:40], "tier": GRADUATED, "tier_name": TIERS[GRADUATED][0].split(" ", 1)[1],
+            "liquidity": num(alert.get("liquidity")), "price": price, "fast": True,
+            "stats": {"age_hours": num(alert.get("ageHours")), "on_launchpad": False,
+                      **{name: num(alert.get(name)) for name in ("volume1", "h1", "buys", "sells")}},
+            "alerted_at": datetime.fromtimestamp(at / 1000, timezone.utc).isoformat(timespec="seconds"),
+        }
+        added.add(key)
+    if added:
+        print(f"Took over {len(added)} coins from the fast bot")
+    return added
+
+
 # ---------- Main ----------
 
 def main():
@@ -1455,6 +1487,7 @@ def main():
 
     # The main file is newer when a coin is in both, because follow-up alerts are saved there.
     state = {**load_state(LAUNCHED_FILE), **load_state()}
+    taken = add_fast_alerts(state, time.time())
     tokens = fetch_active_tokens()
     now = time.time()
     add_watched(tokens, state, now)
@@ -1520,6 +1553,12 @@ def main():
     # Highlighted graduates go before the other graduates.
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), not alert[3]["content"].startswith("# "), alert[1]))
 
+    if any(tier == GRADUATED for tier, *_ in alerts):  # the fast bot may have sent one during this scan
+        late = add_fast_alerts(state, now)
+        alerts = [a for a in alerts if a[0] != GRADUATED or a[1] not in late]
+        taken |= late
+    if taken and not dry_run:
+        save_state(state)
     sent, failed = deliver(alerts, state, webhook, dry_run)
     print(f"Checked {len(grouped)} tokens, {matched} matched a tier, {sent} alerts sent, {failed} failed")
     if not dry_run:
