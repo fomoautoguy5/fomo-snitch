@@ -359,6 +359,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:vJ8TkLmKH38iJDTRZJ47VwBvMsRN212N2Kf9shYpump": {
+    "alerted_at": "2027-01-01T09:50:20+00:00",
+    "liquidity": null,
+    "price": 5.109e-06,
+    "stats": {
+      "age_hours": 0.38816623257266153,
+      "buys": 482.0,
+      "h1": 182.0,
+      "on_launchpad": true,
+      "sells": 411.0,
+      "volume1": 26376.0
+    },
+    "symbol": "TAGD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:zk6u1c1cSEKYTUK91F4UE7bYwvqLtsYrNzBUuMMpump": {
     "alerted_at": "2027-01-01T09:02:22+00:00",
     "liquidity": null,
