@@ -225,6 +225,14 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:8jNorQhrhanF4SBaZmDToQoDy5GwbJ16eppXqZMjuLn9": {
+    "alerted_at": "2027-01-01T04:09:13+00:00",
+    "liquidity": 26648.22,
+    "price": 0.0002568,
+    "symbol": "SHAUN",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:98LwSU5eGmL97p6X4KPJ5qg6UjFa6pkcy6ZTqzmYT5JP": {
     "alerted_at": "2027-01-01T03:22:55+00:00",
     "danger_at": "2027-01-01T03:35:15+00:00",
@@ -325,6 +333,14 @@
     "symbol": "InuYear",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:EScBmpnctybzejPrjzP6QTqzzUqAySUrEEg6JZFV8B4P": {
+    "alerted_at": "2027-01-01T04:09:14+00:00",
+    "liquidity": 25345.64,
+    "price": 0.0001311,
+    "symbol": "SANCTUARY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:EYndZLtHuMiBEJvtNgrHwYM7tTTqz2V25qdpYGKarz2T": {
     "alerted_at": "2027-01-01T03:07:15+00:00",
@@ -435,6 +451,7 @@
   "solana:mGutpEwWMtbuUbGfPx93ukcJAr9CW1jUHnEaYp8vazR": {
     "alerted_at": "2027-01-01T02:55:13+00:00",
     "liquidity": 83181.17,
+    "milestone": 2,
     "price": 0.0002548,
     "symbol": "free",
     "tier": 3,
@@ -443,7 +460,7 @@
   "solana:no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump": {
     "alerted_at": "2027-01-01T02:52:34+00:00",
     "liquidity": 15883.56,
-    "milestone": 2,
+    "milestone": 5,
     "price": 5.764e-05,
     "symbol": "free",
     "tier": 6,
