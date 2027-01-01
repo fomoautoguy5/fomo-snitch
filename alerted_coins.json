@@ -1141,6 +1141,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:59J589fFuVXWobgfSSdBYEYVpKqrsmGL6VaG41Yfpump": {
+    "alerted_at": "2027-01-01T20:33:16+00:00",
+    "liquidity": 9878.64,
+    "price": 2.665e-05,
+    "stats": {
+      "age_hours": 0.16837513552771674,
+      "buys": 568.0,
+      "h1": 5.61,
+      "on_launchpad": false,
+      "sells": 565.0,
+      "volume1": 28001.56
+    },
+    "symbol": "POOP",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5BniviyG3ai6qHNBzofwciVPN7dWFctiTyggXhCFpump": {
     "alerted_at": "2027-01-01T18:16:18+00:00",
     "danger_at": "2027-01-01T18:35:46+00:00",
