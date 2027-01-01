@@ -3408,7 +3408,7 @@
   "solana:CExYSP82e9D4NnogT15BK4HTUDi6Ut7ArZYAT7Jipump": {
     "alerted_at": "2027-01-01T22:08:20+00:00",
     "liquidity": 10128.5,
-    "milestone": 2,
+    "milestone": 5,
     "price": 2.919e-05,
     "spike_at": "2027-01-01T22:43:30+00:00",
     "stats": {
