@@ -2017,6 +2017,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7yAtCRYC9Nan3VQatc9BcFDtM8MHRUaeYbvLGLWSpump": {
+    "alerted_at": "2027-01-01T23:21:18+00:00",
+    "liquidity": 10100.75,
+    "price": 2.927e-05,
+    "stats": {
+      "age_hours": 0.1688843684726291,
+      "buys": 321.0,
+      "h1": 17.07,
+      "on_launchpad": false,
+      "sells": 288.0,
+      "volume1": 17033.99
+    },
+    "symbol": "FAFO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:7z1LLt2eRw898MQotcTeVGgi5cgKbA6beKLAETKtM7dA": {
     "alerted_at": "2027-01-01T09:49:19+00:00",
     "liquidity": 17457.88,
