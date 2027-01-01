@@ -618,6 +618,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4KUkHNmRqaNPUnw9r74ciXcrR71Ks4CqbK9fuGfPpump": {
+    "alerted_at": "2027-01-01T15:13:16+00:00",
+    "liquidity": null,
+    "price": 1.003e-05,
+    "stats": {
+      "age_hours": 0.19378403782844544,
+      "buys": 870.0,
+      "h1": 484.0,
+      "on_launchpad": true,
+      "sells": 789.0,
+      "volume1": 38518.63
+    },
+    "symbol": "BARRY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4LmG6kCZeoAfJCgSPoD3xk77m63wrk6csajdndQYpump": {
     "alerted_at": "2027-01-01T10:44:17+00:00",
     "danger_at": "2027-01-01T10:49:16+00:00",
@@ -803,6 +819,7 @@
   },
   "solana:4vRQKSNoVnr3gtisJEN5zgHawCkSQXday242LeFBpump": {
     "alerted_at": "2027-01-01T15:10:29+00:00",
+    "danger_at": "2027-01-01T15:13:34+00:00",
     "liquidity": null,
     "price": 7.207e-06,
     "stats": {
