@@ -160,6 +160,7 @@
   },
   "solana:3or4e5s6mgK67YUzweUnuDwfqRbDUhNrHz9KzLXopbBL": {
     "alerted_at": "2027-01-01T03:00:41+00:00",
+    "danger_at": "2027-01-01T04:54:16+00:00",
     "liquidity": 116347.55,
     "price": 6.974e-05,
     "symbol": "P27",
