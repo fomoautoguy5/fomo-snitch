@@ -188,6 +188,7 @@
     "liquidity": 10144.86,
     "milestone": 2,
     "price": 2.916e-05,
+    "spike_at": "2027-01-01T08:10:22+00:00",
     "stats": {
       "age_hours": 0.4432189304298825,
       "buys": 1639.0,
@@ -341,6 +342,22 @@
     "symbol": "$LEANBOY",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
+    "alerted_at": "2027-01-01T08:09:34+00:00",
+    "liquidity": null,
+    "price": 1.15e-05,
+    "stats": {
+      "age_hours": 0.17788581603103215,
+      "buys": 606.0,
+      "h1": 328.0,
+      "on_launchpad": true,
+      "sells": 440.0,
+      "volume1": 30737.51
+    },
+    "symbol": "ACC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:6ZfS7XrSSTo3HEeTo7fcUXxNNxSYW6RP9Hawq4giB5TA": {
     "alerted_at": "2027-01-01T01:42:14+00:00",
