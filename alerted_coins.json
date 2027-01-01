@@ -1410,6 +1410,24 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7bK4jRMa3aY85wJMQEQqWsmY9mmrRT32AFWZ23cBpump": {
+    "alerted_at": "2027-01-01T19:39:09+00:00",
+    "liquidity": 29386.23,
+    "mega_at": "2027-01-01T19:39:09+00:00",
+    "price": 9.786e-05,
+    "spike_at": "2027-01-01T19:39:09+00:00",
+    "stats": {
+      "age_hours": 5433.723953131239,
+      "buys": 424.0,
+      "h1": 994.0,
+      "on_launchpad": false,
+      "sells": 388.0,
+      "volume1": 51647.17
+    },
+    "symbol": "TinyWorld",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
+  },
   "solana:7eDMHPWyAXNF2Co5qH8p9tsy5rYv6RfxGxFrMVEfZsAW": {
     "alerted_at": "2027-01-01T15:45:21+00:00",
     "liquidity": 40626.4,
