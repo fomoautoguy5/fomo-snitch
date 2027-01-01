@@ -220,6 +220,7 @@
   "solana:8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump": {
     "alerted_at": "2027-01-01T03:50:35+00:00",
     "liquidity": 14835.79,
+    "milestone": 2,
     "price": 5.546e-05,
     "symbol": "Mogwarts",
     "tier": 6,
@@ -336,6 +337,7 @@
   },
   "solana:EP38ELsMPMEVMnhiP47nxGXwiGUuLCbU7EdEhe4cXucb": {
     "alerted_at": "2027-01-01T04:12:11+00:00",
+    "danger_at": "2027-01-01T04:18:14+00:00",
     "liquidity": 13348.95,
     "milestone": 2,
     "price": 9.497e-05,
@@ -468,6 +470,7 @@
   },
   "solana:mGutpEwWMtbuUbGfPx93ukcJAr9CW1jUHnEaYp8vazR": {
     "alerted_at": "2027-01-01T02:55:13+00:00",
+    "danger_at": "2027-01-01T04:18:14+00:00",
     "liquidity": 83181.17,
     "milestone": 2,
     "price": 0.0002548,
