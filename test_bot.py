@@ -204,6 +204,8 @@ class FakeApi(BaseHTTPRequestHandler):
         kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
+        if kind == "latest":
+            return self.reply(200, {"pairs": s.search})
         if kind == "networks":
             return self.reply(200, {"data": s.trending.get(self.path.split("/")[2], [])})
         if kind == "token-boosts":
@@ -238,7 +240,7 @@ class EndToEnd(unittest.TestCase):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
         self.api.paths, self.api.posts, self.api.attempts = [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
-        self.api.trending = {}
+        self.api.trending, self.api.search = {}, []
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
         self.api.batch = self.api.full = {}
         threading.Thread(target=self.api.serve_forever, args=(0.02,), daemon=True).start()
@@ -349,6 +351,34 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(self.run_bot(), 0)  # either site can be down
         self.api.broken = {"networks"}
         self.assertEqual(self.run_bot(), 0)
+
+    def test_copycat_warning(self):
+        def other(address, liquidity, symbol="$tok", chain="solana"):
+            return {"chainId": chain, "baseToken": {"address": address, "symbol": symbol}, "liquidity": {"usd": liquidity}}
+        rows = [other(self.A.upper().replace("X", "x", 1), 9e9, chain="bsc"),  # this coin itself
+                other("Copy1", 5e3), other("Copy1", 6e3), other("Big", 9e6), other("Dust", 999),
+                other("Else", 9e6, "TOKEN"), other(None, 9e6), {"baseToken": None}, None]
+        token = metrics(chain="bnb", address=self.A, symbol="TOK", liquidity=300e3)
+        for search, scanned, want in ((rows, [], "COPYCAT RISK: 1 bigger coin has this name"),
+                                      (rows[:3], [], "🪞 1 smaller coin has this name."),
+                                      (rows[1:2], [other("Copy2", 5e3)], "🪞 2 smaller coins have this name."),
+                                      (rows[:1], [], None), (None, [], None)):
+            self.api.search = search
+            text = bot.copycat_warning(token, scanned)
+            self.assertIn(want, text) if want else self.assertIsNone(text)
+        self.assertIsNone(bot.copycat_warning({**token, "symbol": "UNKNOWN"}, rows))
+        bot.copycat_warning({**token, "symbol": "a&b/../#羊"}, [])
+        self.assertTrue(self.api.paths[-1].endswith("?q=a%26b%2F..%2F%23%E7%BE%8A"))
+
+        self.api.search = rows
+        self.serve(pair(self.A))
+        self.run_bot()
+        self.assertIn("COPYCAT RISK", self.api.posts[0]["embeds"][0]["description"].splitlines()[0])
+        self.api.broken = {"latest"}  # a failed search must not block an alert
+        self.state.unlink()
+        self.assertEqual(self.run_bot(), 0)
+        self.assertEqual(len(self.api.posts), 2)
+        self.assertNotIn("this name", self.api.posts[1]["embeds"][0]["description"])
 
     def saved(self):
         return json.loads(self.state.read_text(encoding="utf-8"))[f"bnb:{self.A.lower()}"]

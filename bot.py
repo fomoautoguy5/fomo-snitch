@@ -15,6 +15,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -75,6 +76,7 @@ GRADUATED_HOURS = 3
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
+COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
 DANGER_H1 = -25         # percent price change in 1 hour
 DANGER_LIQUIDITY = 0.6  # 60% or less of the liquidity at the alert (a 40% loss)
 
@@ -357,6 +359,54 @@ def danger_reason(entry, t):
     return "\n".join(reasons) or None
 
 
+# ---------- Copycats ----------
+
+def name_key(symbol):
+    return " ".join(str(symbol or "").split()).lstrip("$").casefold()
+
+
+def same_name_coins(t, pairs):
+    """Return {token_key: liquidity} for other coins in pairs that use this coin's name."""
+    own, found = token_key(t["chain"], t["address"]), {}
+    for pair in pairs:
+        chain, address = dig(pair, "chainId"), dig(pair, "baseToken", "address")
+        if not isinstance(chain, str) or not isinstance(address, str):
+            continue
+        key = token_key(DEX_TO_FOMO.get(chain, chain), address)
+        liquidity = num(dig(pair, "liquidity", "usd")) or 0
+        if (key != own and liquidity >= COPYCAT_LIQUIDITY
+                and name_key(dig(pair, "baseToken", "symbol")) == name_key(t["symbol"])):
+            found[key] = max(liquidity, found.get(key, 0))
+    return found
+
+
+def copycat_warning(t, scanned_pairs):
+    """Warn when other coins use the same name. It cannot tell which one is the original."""
+    if name_key(t["symbol"]) in ("", "unknown"):
+        return None
+    try:
+        query = urllib.parse.quote(t["symbol"][:40], safe="")
+        rows = dig(request_json(f"{API}/latest/dex/search?q={query}", attempts=2, timeout=10), "pairs")
+    except Exception as err:
+        print(f"WARNING: copycat search failed: {type(err).__name__}")
+        rows = None
+    others = same_name_coins(t, [*scanned_pairs, *(rows if isinstance(rows, list) else [])])
+    if not others:
+        return None
+    bigger = sum(liquidity > (t["liquidity"] or 0) for liquidity in others.values())
+    return copycat_text(len(others), bigger)
+
+
+def copycat_text(others, bigger):
+    """Loud only when a bigger coin has the name, since popular names nearly always have small copies."""
+    def coins(n, kind):
+        return f"{n} {kind} coin{' has' if n == 1 else 's have'} this name"
+
+    if bigger:
+        return f"**⚠️ COPYCAT RISK: {coins(bigger, 'bigger')}. Match the address!**"
+    return f"🪞 {coins(others, 'smaller')}. Match the address"
+
+
 # ---------- State ----------
 
 def load_state():
@@ -464,7 +514,7 @@ def count(value):
     return "n/a" if value is None else f"{value:.0f}"
 
 
-def build_message(t, tier, upgraded=False, reason=None):
+def build_message(t, tier, upgraded=False, reason=None, warning=None):
     badge, color = TIERS[tier]
     # Symbols are chosen by strangers, so strip line breaks and escape markdown.
     symbol = re.sub(r"([\\*_~`|>\[\]()<#@:])", r"\\\1", " ".join(t["symbol"].split())[:40])
@@ -481,7 +531,7 @@ def build_message(t, tier, upgraded=False, reason=None):
             "title": heading,
             "url": link,
             "color": color,
-            "description": "\n".join(filter(None, [f"ℹ️ {MEANINGS[tier][0]}", f"👉 {MEANINGS[tier][1]}", reason, coin_tips(t, tier)])),
+            "description": "\n".join(filter(None, [warning, f"ℹ️ {MEANINGS[tier][0]}", f"👉 {MEANINGS[tier][1]}", reason, coin_tips(t, tier)])),
             "fields": [
                 field("Token", symbol),
                 field("Chain", t["chain"]),
@@ -507,7 +557,7 @@ def send_test(webhook):
         "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
         "buys": 20, "sells": 10, "buys5": 9, "sells5": 4, "age_hours": 72,
     }
-    message = build_message(example, 4)
+    message = build_message(example, 4, warning=copycat_text(3, 1))
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
     request_json(webhook, message)
@@ -536,6 +586,7 @@ def main():
     grouped, complete = fetch_pairs(tokens)
     print("Tokens to check: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
 
+    scanned_pairs = [pair for pairs in grouped.values() for pair in pairs]
     now, matched, alerts = time.time(), 0, []
     for key, pairs in grouped.items():
         token = summarize(key.split(":", 1)[0], pairs, now, key in complete)
@@ -544,7 +595,8 @@ def main():
         if key in complete and is_watched(entry, now):
             reason = danger_reason(entry, token)
             if reason:
-                alerts.append((DANGER, key, token, build_message(token, DANGER, reason=reason)))
+                alerts.append((DANGER, key, token, build_message(
+                    token, DANGER, reason=reason, warning=copycat_warning(token, scanned_pairs))))
                 continue
         tier = classify(token)
         if tier is None:
@@ -553,7 +605,8 @@ def main():
         previous = dig(entry, "tier")
         if should_alert(tier, previous):
             note = graduated_note(token) if tier == GRADUATED else None
-            alerts.append((tier, key, token, build_message(token, tier, previous is not None, note)))
+            alerts.append((tier, key, token, build_message(
+                token, tier, previous is not None, note, copycat_warning(token, scanned_pairs))))
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
 
     sent, failed = 0, 0
