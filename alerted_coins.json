@@ -1,4 +1,11 @@
 {
+  "bnb:0x31a29a0be2bcbb9ff6d04144f250001f1a757777": {
+    "alerted_at": "2027-01-01T00:40:14+00:00",
+    "liquidity": 42775.57,
+    "symbol": "\u4e09\u7f8a\u5f00\u6cf0",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
+  },
   "bnb:0xaec945e04baf28b135fa7c640f624f8d90f1c3a6": {
     "alerted_at": "2027-01-01T00:27:49+00:00",
     "liquidity": 187565.39,
