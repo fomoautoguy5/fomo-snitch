@@ -543,6 +543,7 @@
   },
   "solana:qvhttebDRnj3wakfwX4axgmUNpNXmwVd9QyrsV55AHD": {
     "alerted_at": "2027-01-01T04:26:28+00:00",
+    "danger_at": "2027-01-01T04:50:18+00:00",
     "liquidity": 102910.5,
     "price": 5.924e-05,
     "symbol": "FCR",
