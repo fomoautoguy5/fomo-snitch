@@ -68,7 +68,7 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
         "An early nudge, not a strong signal. Watch if it keeps climbing first."),
     5: ("Jumped 25%+ in 1h with more buys than sells.",
         "Big jumps often pull back. Check if it's still rising or already falling."),
-    LAUNCHED: ("Under an hour old, and already has real trading and more buyers than sellers.",
+    LAUNCHED: ("Under an hour old, going up, and people are still buying it.",
                "Most new coins die or are scams. Check you can sell it, and who holds the most."),
     GRADUATED: ("Just moved from its launchpad to open trading, and it's pumping.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
@@ -81,7 +81,7 @@ LAUNCHPAD_SUFFIXES = ("pump", "bonk")  # Solana address endings, for when the la
 GRADUATED_HOURS = 3
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
-NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
+NEW_MINUTES = (5, 60)   # old enough to have survived the first dumps, young enough to be new
 NEW_MAX_ALERTS = 2      # per scan, most traded first
 GECKO_PAUSE = 10        # seconds between requests; GeckoTerminal blocks faster use
 
@@ -284,6 +284,7 @@ def summarize(chain, pairs, now, complete=True):
         "buys5": num(dig(best, "txns", "m5", "buys")),
         "sells5": num(dig(best, "txns", "m5", "sells")),
         "age_hours": age_hours,
+        "on_launchpad": dig(best, "dexId") in LAUNCHPADS,
         "graduated_hours": graduated_hours(chain, pairs, now) if complete else None,
     }
 
@@ -330,10 +331,15 @@ def classify(t):
 def launch_ok(t):
     """Rules for JUST LAUNCHED, apart from age."""
     # The 5 minute check matters: many fake launches are traded by bots for a few minutes, then abandoned.
-    return (None not in (t["liquidity"], t["volume1"], t["h1"], t["buys"], t["sells"], t["buys5"], t["sells5"])
-            and t["liquidity"] >= 20_000 and t["volume1"] >= 25_000 and t["h1"] > 0
-            and t["buys"] >= 150 and t["buys"] >= 1.25 * t["sells"]
-            and t["buys5"] >= 10 and t["buys5"] >= t["sells5"])
+    if None in (t["volume1"], t["h1"], t["buys"], t["sells"], t["buys5"], t["sells5"]):
+        return False
+    if t["on_launchpad"]:
+        # DexScreener shows no liquidity for these, so ask for more trading instead.
+        big_enough = t["volume1"] >= 10_000 and t["buys"] >= 100
+    else:
+        big_enough = (t["liquidity"] or 0) >= 10_000 and t["volume1"] >= 5_000 and t["buys"] >= 25
+    return (big_enough and t["h1"] > 0 and t["buys"] > t["sells"]
+            and t["buys5"] >= 2 and t["buys5"] >= t["sells5"])
 
 
 def should_alert(tier, previous_tier):
@@ -698,6 +704,8 @@ def scan_new_coins(webhook, dry_run):
         if len(alerts) < NEW_MAX_ALERTS and name_key(token["symbol"]) not in names:
             names.add(name_key(token["symbol"]))
             note = f"🆕 Launched {token['age_hours'] * 60:.0f} minutes ago, {money(token['volume1'])} traded in 1h"
+            if token["on_launchpad"]:
+                note += "\n🐣 Still on its launchpad, not in open trading yet"
             alerts.append((LAUNCHED, key, token, build_message(
                 token, LAUNCHED, reason=note, warning=copycat_warning(token, []))))
     sent, failed = deliver(alerts, state, webhook, dry_run)

@@ -420,14 +420,36 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("DANGER", self.api.posts[1]["content"])
 
     def test_new_coins_that_must_not_alert(self):
-        coins = {"Young": self.launch("Young", 5), "Sells": self.launch("Sells", txns={"h1": {"buys": 200, "sells": 199}, "m5": {"buys": 10, "sells": 10}}),
+        coins = {"Young": self.launch("Young", 3), "Sells": self.launch("Sells", txns={"h1": {"buys": 200, "sells": 200}, "m5": {"buys": 10, "sells": 10}}),
                  "Falling": self.launch("Falling", h1=-5),
                  "Dead": self.launch("Dead", txns={"h1": {"buys": 200, "sells": 100}, "m5": {"buys": 0, "sells": 0}}), "Empty": self.launch("Empty", volume=None), "Old": self.launch("Old")}
-        self.api.new = {"solana": [self.new_pool("solana", a, 5 if a == "Young" else 20) for a in coins]}
+        self.api.new = {"solana": [self.new_pool("solana", a, 3 if a == "Young" else 20) for a in coins]}
         self.api.batch = {f"solana/{a}": [p] for a, p in coins.items()}
         self.api.full = {**self.api.batch, "solana/Old": [coins["Old"], pair("Old", liquidity=1, age_hours=900)]}
         self.run_bot("--new")
         self.assertEqual(self.api.posts, [])
+
+    def test_launchpad_coins_need_more_trading_but_no_liquidity(self):
+        pad = {"dexId": "pumpfun", "liquidity": None}
+        coin = self.launch("Pad", volume=10e3)
+        small = self.launch("Small", volume=9e3, symbol="SMALL")
+        rugged = self.launch("Rug", symbol="RUG")
+        coins = {"Pad": {**coin, **pad}, "Small": {**small, **pad}, "Rug": {**rugged, "liquidity": {"usd": 0}}}
+        self.api.new = {"solana": [self.new_pool("solana", a, 20) for a in coins]}
+        self.api.batch = self.api.full = {f"solana/{a}": [p] for a, p in coins.items()}
+        self.assertEqual(self.run_bot("--new"), 0)
+        self.assertEqual(len(self.api.posts), 1)
+        self.assertIn("Still on its launchpad", self.api.posts[0]["embeds"][0]["description"])
+        self.api.boosts = []
+        self.assertEqual(self.run_bot(), 0)  # no false DANGER from the missing liquidity
+        self.assertEqual(len(self.api.posts), 1)
+
+    def test_launch_limits(self):
+        base = metrics(liquidity=10e3, volume1=5e3, h1=0.1, buys=25, sells=24, buys5=2, sells5=2, on_launchpad=False)
+        self.assertTrue(bot.launch_ok(base))
+        for change in ({"liquidity": 9_999}, {"liquidity": None}, {"volume1": 4_999}, {"h1": 0}, {"buys": 24, "sells": 1},
+                       {"sells": 25}, {"buys5": 1, "sells5": 0}, {"sells5": 3}, {"buys5": None}):
+            self.assertFalse(bot.launch_ok({**base, **change}), change)
 
     def test_new_coins_one_per_name_and_two_per_scan(self):
         coins = {a: self.launch(a, symbol=s, volume=v) for a, s, v in
