@@ -453,6 +453,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:29T8YceV4TNDPA92UjSULafzohdXmTCaQ6vW5hpvpump": {
+    "alerted_at": "2027-01-01T21:26:23+00:00",
+    "danger_at": "2027-01-01T21:28:23+00:00",
+    "liquidity": null,
+    "price": 9.056e-06,
+    "stats": {
+      "age_hours": 0.4442446953720517,
+      "buys": 441.0,
+      "h1": 341.0,
+      "on_launchpad": true,
+      "sells": 302.0,
+      "volume1": 25417.32
+    },
+    "symbol": "LAND",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump": {
     "alerted_at": "2027-01-01T07:58:17+00:00",
     "danger_at": "2027-01-01T08:45:50+00:00",
@@ -957,6 +974,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T06:39:11+00:00"
+  },
+  "solana:4XwwAtu2MZ3Bwr5BixVqKpWq7pCeYiYysX9MXtGEpump": {
+    "alerted_at": "2027-01-01T21:28:24+00:00",
+    "liquidity": 11455.16,
+    "price": 3.724e-05,
+    "stats": {
+      "age_hours": 0.1681274547841814,
+      "buys": 542.0,
+      "h1": 44.57,
+      "on_launchpad": false,
+      "sells": 309.0,
+      "volume1": 13145.33
+    },
+    "symbol": "StormDoge",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:4YwZvUz8P1nKaPdbYqn73zNBpDZYbGqHnEiySa7Apump": {
     "alerted_at": "2027-01-01T08:12:21+00:00",
