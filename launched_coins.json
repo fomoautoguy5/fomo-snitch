@@ -615,6 +615,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9wJShPDB98zouHH1w4XbHTaeoXUupQeBrqD4ELKspump": {
+    "alerted_at": "2027-01-01T17:59:17+00:00",
+    "liquidity": null,
+    "price": 1.448e-05,
+    "stats": {
+      "age_hours": 0.1712996217277315,
+      "buys": 1136.0,
+      "h1": 58.11,
+      "on_launchpad": true,
+      "sells": 973.0,
+      "volume1": 56730.85
+    },
+    "symbol": "Tekius",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A8QBjY2yVws9YmHJGwwqH1y8hkGWzRvu5qtkEkuwJEyt": {
     "alerted_at": "2027-01-01T07:08:16+00:00",
     "liquidity": null,
