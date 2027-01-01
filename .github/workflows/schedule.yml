@@ -40,14 +40,14 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 bot.py
 
-      # After the main alerts, because GeckoTerminal's limit makes this take about a minute.
+      # After the main alerts, because GeckoTerminal's limit is per minute and the scan above uses it up.
       - name: List brand-new coins
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 4
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: python3 bot.py --new
+        run: sleep 65 && python3 bot.py --new
 
       - name: Save alerted coins
         if: ${{ always() }}
