@@ -39,6 +39,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x4ac5ea69fc270dca009436f2cd9c8a1903fe7777": {
+    "alerted_at": "2027-01-01T11:56:19+00:00",
+    "liquidity": 35173.88,
+    "price": 0.0002073,
+    "stats": {
+      "age_hours": 0.1869732540845871,
+      "buys": 305.0,
+      "h1": 2.06,
+      "on_launchpad": false,
+      "sells": 126.0,
+      "volume1": 42870.6
+    },
+    "symbol": "\u559c\u6c14\u7f8a\u7f8a",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0xf8a40ef58141b7954e96f24c59db3aa3d9447777": {
     "alerted_at": "2027-01-01T08:13:14+00:00",
     "liquidity": 304788.67,
