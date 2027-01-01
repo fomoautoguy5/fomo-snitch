@@ -259,6 +259,23 @@ class ScamCheck(unittest.TestCase):
         for junk in (None, [], {}, {"error": "x"}, {"score": 1, "risks": "x"}):
             self.assertIsNone(bot.rugcheck_flags(junk))
 
+    def test_insiders(self):
+        network = lambda *amounts: [{"tokenAmount": a} for a in amounts]
+        for change, want in (
+                ({}, ([], [])), ({"insiderNetworks": network(99)}, ([], [])),
+                ({"insiderNetworks": network(100)}, ([], ["Linked wallets got 10% of the coins"])),
+                ({"insiderNetworks": network(249, 200)}, ([], ["Linked wallets got 25% of the coins"])),
+                ({"insiderNetworks": network(449, 449)}, (["Linked wallets got 45% of the coins"], [])),
+                ({"insiderNetworks": network(5000)}, ([], [])), ({"token": {}, "insiderNetworks": network(449)}, ([], [])),
+                ({"topHolders": [{"owner": "pool", "pct": 40}, *({"owner": str(i), "pct": 3.5} for i in range(12))]}, ([], ["10 wallets hold 35%"])),
+                ({"topHolders": [{"owner": str(i), "pct": 3.4} for i in range(12)]}, ([], [])),
+                ({"totalHolders": 149}, ([], ["Only 149 holders"])), ({"totalHolders": 0}, ([], [])),
+                ({"insiderNetworks": "x", "topHolders": [None, {}], "totalHolders": "x", "knownAccounts": None}, ([], []))):
+            report = {"token": {"supply": 1000}, "insiderNetworks": None, "topHolders": [], "totalHolders": 150,
+                      "knownAccounts": {"pool": {"type": "AMM"}}, **change}
+            self.assertEqual(bot.insider_flags(report), want, change)
+        self.assertEqual(bot.insider_flags({"score": 1}), ([], []))
+
     def test_goplus(self):
         clean = {"is_honeypot": "0", "holder_count": "50", "sell_tax": "0", "is_open_source": "1"}
         wallet = lambda percent, **more: [{"address": "0x12", "percent": str(percent), "tag": "", "is_contract": 0, "is_locked": 0, **more}]
@@ -333,7 +350,7 @@ class FakeApi(BaseHTTPRequestHandler):
         kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
-        if self.path.endswith("/report/summary"):
+        if self.path.endswith("/report"):
             return self.reply(200, s.rugcheck)
         if kind == "IsHoneypot?address=" + self.path.split("address=")[-1]:
             return self.reply(404 if s.honeypot is None else 200, {"honeypotResult": {"isHoneypot": s.honeypot}})
@@ -672,6 +689,20 @@ class EndToEnd(unittest.TestCase):
         self.run_bot()
         self.assertEqual(len(self.api.posts), 1)
         self.assertTrue(self.api.posts[0]["content"].startswith("# 🌟 NO SCAM SIGNS FOUND"))
+
+    def test_linked_wallets_block_a_new_coin(self):
+        coin = lambda dex: pair("Dump", h1=50, liquidity=25e3, age_hours=0.2, dexId=dex, volume={"h24": 9e4, "h1": 5e4},
+                                txns={"h1": {"buys": 200, "sells": 100}})
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Dump"}]
+        self.api.batch = self.api.full = {"solana/Dump": [coin("pumpswap"), coin("pumpfun")]}
+        self.api.rugcheck = {"score": 1, "risks": [], "token": {"supply": 1000}, "insiderNetworks": [{"tokenAmount": 449}]}
+        self.run_bot()
+        self.assertEqual(self.api.posts, [])
+        self.assertIn("Linked wallets got 45% of the coins", self.log)
+        self.api.rugcheck["insiderNetworks"] = [{"tokenAmount": 150}]  # a warning, so an alert but no gold
+        self.run_bot()
+        self.assertTrue(self.api.posts[0]["content"].startswith("🎓 GRADUATED"))
+        self.assertIn("They can all sell at once and crash it", self.api.posts[0]["embeds"][0]["description"])
 
     def test_at_most_three_graduates_per_scan(self):
         names = [f"G{i}" for i in range(5)]

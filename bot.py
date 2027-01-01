@@ -669,7 +669,13 @@ def scam_check(t):
 
     address = t["address"]
     if t["chain"] == "solana":
-        return rugcheck_flags(load(f"{RUGCHECK_API}/tokens/{address}/report/summary"))
+        # The full report, because the summary leaves out linked wallets.
+        report = load(f"{RUGCHECK_API}/tokens/{address}/report")
+        flags = rugcheck_flags(report)
+        if flags and is_young(t):  # on older coins these numbers are mostly history
+            serious, minor = insider_flags(report)
+            flags = flags[0] + serious, flags[1] + minor
+        return flags
     chain_id = EVM_CHAIN_IDS[t["chain"]]
     flags = goplus_flags(dig(load(f"{GOPLUS_API}/token_security/{chain_id}?contract_addresses={address}"), "result", address.lower()))
     if t["chain"] in HONEYPOT_CHAINS:
@@ -690,6 +696,7 @@ RUGCHECK_WORDS = {  # RugCheck's names in plain words
     "Mutable metadata": "The creator can change its name and picture",
 }
 WHAT_IT_MEANS = (  # start of a flag -> what could happen
+    ("Linked wallets got", "They can all sell at once and crash it"),
     ("One wallet holds", "If they sell, the price crashes"),
     ("10 wallets hold", "If they sell, the price crashes"),
     ("A few wallets hold", "If they sell, the price crashes"),
@@ -697,11 +704,34 @@ WHAT_IT_MEANS = (  # start of a flag -> what could happen
     (CANNOT_SELL, "Your money could get stuck"),
     ("The creator has made", "They could do it again"),
     ("Creator linked to", "They could do it again"),
+    ("Only ", "The trading may be faked"),
     ("Hidden owner", "Someone may still control this coin"),
     ("Trading can be paused", "You could get stuck holding it"),
     ("More coins can be created", "That can crash the price"),
     ("Code is hidden", "Nobody can check what it does"),
 )
+
+
+def insider_flags(report):
+    """Signs that a small group controls a new coin. Returns (serious, minor)."""
+    serious, minor = [], []
+    supply = num(dig(report, "token", "supply")) or 0
+    networks = dig(report, "insiderNetworks")
+    # Networks can overlap, so use the biggest one instead of adding them up.
+    linked = max((num(dig(n, "tokenAmount")) or 0 for n in networks), default=0) if isinstance(networks, list) else 0
+    share = linked / supply if supply else 0
+    if 0.1 <= share <= 1:
+        (serious if share >= 0.25 else minor).append(f"Linked wallets got {share * 100:.0f}% of the coins")
+    accounts, holders = dig(report, "knownAccounts"), dig(report, "topHolders")
+    people = [num(dig(h, "pct")) or 0 for h in (holders if isinstance(holders, list) else [])
+              if dig(accounts, str(dig(h, "owner")), "type") not in ("AMM", "LOCKER")]
+    top = sum(sorted(people, reverse=True)[:10])
+    if 35 <= top <= 50:  # RugCheck already warns above 50%
+        minor.append(f"10 wallets hold {top:.0f}%")
+    count = num(dig(report, "totalHolders"))
+    if count and count < 150:
+        minor.append(f"Only {count:.0f} holders")
+    return serious, minor
 
 
 def rugcheck_flags(report):
@@ -815,7 +845,7 @@ def check_coin(t, tier):
 def scam_line(flags, locked=None):
     if flags and not any(flags):
         # "###" is Discord's large text. Only a completely clean result gets it.
-        return f"### ✅ PASSED SCAM CHECK\n**No red flags found{', liquidity locked 🔒' if locked else ''}** (not a guarantee)"
+        return f"### ✅ PASSED SCAM CHECK\n**No red flags found{', liquidity locked 🔒' if locked else ''}** (insiders can still dump it)"
     if locked:
         return "🔒 Liquidity locked\n" + scam_line(flags)
     if flags is None:
