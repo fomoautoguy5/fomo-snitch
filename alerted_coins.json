@@ -3553,6 +3553,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T17:46:21+00:00"
   },
+  "solana:GJK5PQrm8N2nuLJgQTS9ovezKvd2YNRLZKEvD974pump": {
+    "alerted_at": "2027-01-01T18:57:31+00:00",
+    "liquidity": 21553.48,
+    "price": 0.0001071,
+    "stats": {
+      "age_hours": 0.6184324102931552,
+      "buys": 7274.0,
+      "h1": 325.0,
+      "on_launchpad": false,
+      "sells": 4215.0,
+      "volume1": 153896.65
+    },
+    "symbol": "Quake",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T18:57:31+00:00"
+  },
   "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
     "alerted_at": "2027-01-01T07:45:20+00:00",
     "danger_at": "2027-01-01T08:36:16+00:00",
