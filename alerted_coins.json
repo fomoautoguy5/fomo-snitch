@@ -808,6 +808,7 @@
   },
   "solana:3y1mePoziv7g9eadcWLzUrY86udKM1VXHDi77mKQpump": {
     "alerted_at": "2027-01-01T21:24:25+00:00",
+    "danger_at": "2027-01-01T21:31:21+00:00",
     "liquidity": null,
     "price": 6.82e-06,
     "stats": {
@@ -1412,6 +1413,22 @@
       "volume1": 9754.58
     },
     "symbol": "10MB2027",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:6ckjdmhro4RmJSEip2e6owcUdjDnMm3nQD87yTjLTNT": {
+    "alerted_at": "2027-01-01T21:31:22+00:00",
+    "liquidity": 17382.46,
+    "price": 6.483e-05,
+    "stats": {
+      "age_hours": 1.824982196887334,
+      "buys": 779.0,
+      "h1": 94.79,
+      "on_launchpad": false,
+      "sells": 488.0,
+      "volume1": 49269.55
+    },
+    "symbol": "\u039e",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
