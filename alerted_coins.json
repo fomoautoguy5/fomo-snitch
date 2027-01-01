@@ -2870,6 +2870,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:E5LH4hwEeXByDWkUVTkqNCYohiwLyP77D95oP1vSpump": {
+    "alerted_at": "2027-01-01T18:23:16+00:00",
+    "liquidity": 11670.68,
+    "price": 3.763e-05,
+    "stats": {
+      "age_hours": 0.07981050776110755,
+      "buys": 783.0,
+      "h1": 47.96,
+      "on_launchpad": false,
+      "sells": 254.0,
+      "volume1": 18819.04
+    },
+    "symbol": "NI",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:E9J7YaYSBCL8HVixmizVra95xiTcFmDTaNtkfd8q7777": {
     "alerted_at": "2027-01-01T06:43:32+00:00",
     "liquidity": 19707.73,
