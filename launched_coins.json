@@ -71,6 +71,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:CUYsxad5CR2ZzbWLAqkqnoB7UsfV5YXek8374bVLJcQy": {
+    "alerted_at": "2027-01-01T08:08:15+00:00",
+    "liquidity": null,
+    "price": 8.367e-06,
+    "stats": {
+      "age_hours": 0.18262384818659888,
+      "buys": 771.0,
+      "h1": 182.0,
+      "on_launchpad": true,
+      "sells": 585.0,
+      "volume1": 39026.44
+    },
+    "symbol": "Zoe",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump": {
     "alerted_at": "2027-01-01T07:04:17+00:00",
     "liquidity": null,
