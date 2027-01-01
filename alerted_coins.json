@@ -946,6 +946,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:7DDECbHmN3qeQaZymgzNXXtDjqRqLmANZPhkkUo5pump": {
+    "alerted_at": "2027-01-01T15:09:18+00:00",
+    "liquidity": 9711.01,
+    "price": 2.635e-05,
+    "stats": {
+      "age_hours": 0.27173902922206455,
+      "buys": 452.0,
+      "h1": 11.08,
+      "on_launchpad": false,
+      "sells": 383.0,
+      "volume1": 25229.46
+    },
+    "symbol": "CASINO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:7G7gijSxMzQeUQCP7zgf1ZUA2WFtczrBdofvNVVTYM4k": {
     "alerted_at": "2027-01-01T03:45:19+00:00",
     "danger_at": "2027-01-01T03:50:35+00:00",
