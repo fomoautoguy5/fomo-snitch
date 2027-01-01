@@ -1425,6 +1425,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump": {
+    "alerted_at": "2027-01-01T22:27:46+00:00",
+    "liquidity": 11597.83,
+    "price": 3.781e-05,
+    "stats": {
+      "age_hours": 0.163578017950058,
+      "buys": 343.0,
+      "h1": 61.08,
+      "on_launchpad": false,
+      "sells": 386.0,
+      "volume1": 20904.42
+    },
+    "symbol": "MEME",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
     "alerted_at": "2027-01-01T08:09:34+00:00",
     "danger_at": "2027-01-01T08:17:19+00:00",
