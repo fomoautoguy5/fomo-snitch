@@ -2201,6 +2201,7 @@
   },
   "solana:Ajnkggy3rXoFsi4nDe3LhGVU3anXZhs6FjWPdqfczZwT": {
     "alerted_at": "2027-01-01T18:51:18+00:00",
+    "danger_at": "2027-01-01T18:52:44+00:00",
     "liquidity": 31887.78,
     "mega_at": "2027-01-01T18:51:18+00:00",
     "price": 4.818e-05,
@@ -3419,6 +3420,24 @@
     "symbol": "goatbrain",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:FZXd8D9hZye3SvxH9hGoGM5fakwUCgfcXc2DJbcvpnf5": {
+    "alerted_at": "2027-01-01T18:52:45+00:00",
+    "liquidity": 15301.68,
+    "mega_at": "2027-01-01T18:52:45+00:00",
+    "price": 5.325e-05,
+    "spike_at": "2027-01-01T18:52:45+00:00",
+    "stats": {
+      "age_hours": 0.2445096054342058,
+      "buys": 814.0,
+      "h1": 125.0,
+      "on_launchpad": false,
+      "sells": 611.0,
+      "volume1": 56553.96
+    },
+    "symbol": "NEMOTRON",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
   },
   "solana:Fa8S59jdbvghWqrvQ1a4TdnVVQ7v3QbMFrf5hUyWde6p": {
     "alerted_at": "2027-01-01T03:25:17+00:00",
