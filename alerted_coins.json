@@ -3934,6 +3934,7 @@
   "solana:FeJtHYvTndCMUgNwECHHL7LjPZR3Zc81vT6iUxNupump": {
     "alerted_at": "2027-01-01T20:32:22+00:00",
     "liquidity": 12091.0,
+    "milestone": 2,
     "price": 4.04e-05,
     "stats": {
       "age_hours": 0.16771314455403222,
