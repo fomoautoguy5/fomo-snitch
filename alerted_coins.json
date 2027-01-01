@@ -2066,6 +2066,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9qFoT1pP122dvJYUBFQ6JNNdVfw7CmD9vFV8HNGwpump": {
+    "alerted_at": "2027-01-01T19:47:16+00:00",
+    "liquidity": 13362.99,
+    "price": 4.828e-05,
+    "stats": {
+      "age_hours": 0.08977807369497087,
+      "buys": 675.0,
+      "h1": 81.99,
+      "on_launchpad": false,
+      "sells": 180.0,
+      "volume1": 15807.77
+    },
+    "symbol": "CI",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:9ucJhm3158SbqLLwPzAzP3nDEYCvD68UUNLQMEqxpump": {
     "alerted_at": "2027-01-01T09:25:19+00:00",
     "danger_at": "2027-01-01T09:29:22+00:00",
