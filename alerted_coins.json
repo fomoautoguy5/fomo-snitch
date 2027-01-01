@@ -160,23 +160,20 @@
     "tier_name": "HEADS UP"
   },
   "bnb:0xf8a40ef58141b7954e96f24c59db3aa3d9447777": {
-    "alerted_at": "2027-01-01T08:13:14+00:00",
-    "good_at": "2027-01-01T08:43:44+00:00",
-    "liquidity": 304788.67,
-    "milestone": 2,
-    "price": 0.01155,
-    "spike_at": "2027-01-01T08:24:15+00:00",
+    "alerted_at": "2027-01-01T09:07:36+00:00",
+    "liquidity": 425498.51,
+    "price": 0.02222,
     "stats": {
-      "age_hours": 0.17044173114829594,
-      "buys": 669.0,
-      "h1": 10.21,
+      "age_hours": 1.0761806412537893,
+      "buys": 3708.0,
+      "h1": 118.0,
       "on_launchpad": false,
-      "sells": 87.0,
-      "volume1": 291391.76
+      "sells": 392.0,
+      "volume1": 1116112.11
     },
     "symbol": "GMC",
-    "tier": 7,
-    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+    "tier": 2,
+    "tier_name": "FULL SIGNAL"
   },
   "bnb:0xfcc4d8c12f45064ce838ee279a55aa1f34eae031": {
     "alerted_at": "2027-01-01T02:07:30+00:00",
@@ -198,6 +195,22 @@
     "danger_at": "2027-01-01T02:35:17+00:00",
     "liquidity": 38126.05,
     "symbol": "RAT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:1cjYomxTYkd2eZ6pQbG3snyH66iKEnMgQiwvz7ipump": {
+    "alerted_at": "2027-01-01T09:03:23+00:00",
+    "liquidity": null,
+    "price": 5.492e-06,
+    "stats": {
+      "age_hours": 0.16696254743470085,
+      "buys": 668.0,
+      "h1": 215.0,
+      "on_launchpad": true,
+      "sells": 533.0,
+      "volume1": 32863.33
+    },
+    "symbol": "ANTIBODY",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -1231,6 +1244,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:H834rHC4yZFeiRivzmCpKK4JidZMg38R8bBLLyuwPvFE": {
+    "alerted_at": "2027-01-01T09:05:18+00:00",
+    "liquidity": null,
+    "price": 8.141e-06,
+    "stats": {
+      "age_hours": 0.18383627235889435,
+      "buys": 1542.0,
+      "h1": 203.0,
+      "on_launchpad": true,
+      "sells": 1281.0,
+      "volume1": 65573.42
+    },
+    "symbol": "MARGARET",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:HXLdwdsXc2TTchnYvFoKDsNU6V7Er8WGPUEApwNit1bb": {
     "alerted_at": "2027-01-01T03:00:42+00:00",
     "danger_at": "2027-01-01T03:02:57+00:00",
@@ -1319,5 +1348,21 @@
     "symbol": "FCR",
     "tier": 5,
     "tier_name": "BREAKOUT"
+  },
+  "solana:zk6u1c1cSEKYTUK91F4UE7bYwvqLtsYrNzBUuMMpump": {
+    "alerted_at": "2027-01-01T09:02:22+00:00",
+    "liquidity": null,
+    "price": 5.329e-06,
+    "stats": {
+      "age_hours": 0.45476089669598474,
+      "buys": 463.0,
+      "h1": 104.0,
+      "on_launchpad": true,
+      "sells": 373.0,
+      "volume1": 25212.58
+    },
+    "symbol": "LAYERAGENT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
