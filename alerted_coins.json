@@ -798,6 +798,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr": {
+    "alerted_at": "2027-01-01T13:26:22+00:00",
+    "liquidity": 2368921.72,
+    "price": 0.03342,
+    "stats": {
+      "age_hours": 26776.370472834176,
+      "buys": 766.0,
+      "h1": 14.88,
+      "on_launchpad": false,
+      "sells": 725.0,
+      "volume1": 306962.89
+    },
+    "symbol": "POPCAT",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:7NgdKANt4HV5TKFfmyx3d2aZ45MjsWAB4xwBmmFnpump": {
     "alerted_at": "2027-01-01T11:28:34+00:00",
     "liquidity": null,
@@ -1337,6 +1353,22 @@
     "symbol": "SSP",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:B5oKtKyxY2b8sLRrA7MSrQSKtok5vnRPaNNGNcgpump": {
+    "alerted_at": "2027-01-01T13:25:26+00:00",
+    "liquidity": null,
+    "price": 1.047e-05,
+    "stats": {
+      "age_hours": 0.18514618568950228,
+      "buys": 637.0,
+      "h1": 406.0,
+      "on_launchpad": true,
+      "sells": 384.0,
+      "volume1": 26299.18
+    },
+    "symbol": "PRIMETIME",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:B6NXsruTaMCZv8PR2v12H9kzknfjh5HAyHe7sUGmHxyR": {
     "alerted_at": "2027-01-01T01:44:59+00:00",
@@ -2367,6 +2399,22 @@
     "symbol": "MOONCOIN",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:NE7qvMd2KbDxwgNZeqV1hq349JNyZU45LmZaV5Npump": {
+    "alerted_at": "2027-01-01T13:23:15+00:00",
+    "liquidity": null,
+    "price": 1.453e-05,
+    "stats": {
+      "age_hours": 0.626545408434338,
+      "buys": 357.0,
+      "h1": 313.0,
+      "on_launchpad": true,
+      "sells": 218.0,
+      "volume1": 25463.38
+    },
+    "symbol": "CINDERWAKE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:T3wrDqCecKiZa239Dhj1aoNpxyzhapuPu1RV2xPpump": {
     "alerted_at": "2027-01-01T09:50:18+00:00",
