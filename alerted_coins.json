@@ -756,6 +756,7 @@
   },
   "solana:4az1CQzkA3sW9TgE8Pw6Her9SZppzCDG8vMgD61Epump": {
     "alerted_at": "2027-01-01T14:23:20+00:00",
+    "danger_at": "2027-01-01T14:59:14+00:00",
     "liquidity": 9981.26,
     "milestone": 2,
     "price": 2.761e-05,
@@ -1191,6 +1192,22 @@
     "symbol": "NASA bill",
     "tier": 5,
     "tier_name": "BREAKOUT"
+  },
+  "solana:8aznfd6zhZbitUbs5Ffj3DdQgbqT1LbUUkPWbUaipump": {
+    "alerted_at": "2027-01-01T14:59:16+00:00",
+    "liquidity": 11425.73,
+    "price": 3.647e-05,
+    "stats": {
+      "age_hours": 0.07784821801715427,
+      "buys": 638.0,
+      "h1": 45.31,
+      "on_launchpad": false,
+      "sells": 202.0,
+      "volume1": 15007.13
+    },
+    "symbol": "MemeST",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:8dwQYGt8wErWkgPyHxpEZFj7Rb2RUW56vw25tT8dpump": {
     "alerted_at": "2027-01-01T08:52:40+00:00",
@@ -2564,6 +2581,7 @@
   },
   "solana:GcVnX8fZTeAi5dZDEUMqykmm6wUGiFg8fSdrkL6y4Y95": {
     "alerted_at": "2027-01-01T14:47:23+00:00",
+    "danger_at": "2027-01-01T14:59:15+00:00",
     "liquidity": null,
     "price": 1.163e-05,
     "stats": {
