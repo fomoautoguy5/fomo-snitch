@@ -217,6 +217,7 @@
   },
   "solana:B6NXsruTaMCZv8PR2v12H9kzknfjh5HAyHe7sUGmHxyR": {
     "alerted_at": "2027-01-01T01:44:59+00:00",
+    "danger_at": "2027-01-01T03:40:19+00:00",
     "liquidity": 14263.73,
     "symbol": "USFF",
     "tier": 7,
@@ -249,6 +250,7 @@
   },
   "solana:EDXV1JA3HWzjEdV9X8jETmp5yGphWRA9PzkNHcGqLexN": {
     "alerted_at": "2027-01-01T03:37:32+00:00",
+    "danger_at": "2027-01-01T03:40:20+00:00",
     "liquidity": 20866.67,
     "price": 0.0001636,
     "symbol": "WRS",
