@@ -983,6 +983,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
+    "alerted_at": "2027-01-01T13:56:20+00:00",
+    "liquidity": null,
+    "price": 5.615e-06,
+    "stats": {
+      "age_hours": 0.44358535819583467,
+      "buys": 475.0,
+      "h1": 224.0,
+      "on_launchpad": true,
+      "sells": 426.0,
+      "volume1": 25376.85
+    },
+    "symbol": "CHARMER",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:NE7qvMd2KbDxwgNZeqV1hq349JNyZU45LmZaV5Npump": {
     "alerted_at": "2027-01-01T13:23:15+00:00",
     "liquidity": null,
