@@ -1740,6 +1740,7 @@
   },
   "solana:8BVd6XVwu18MdLGYBUvt1ccnosa5tY3NZzT8Bf8jpump": {
     "alerted_at": "2027-01-01T20:26:28+00:00",
+    "danger_at": "2027-01-01T20:29:26+00:00",
     "liquidity": 10158.29,
     "price": 2.921e-05,
     "stats": {
@@ -3163,6 +3164,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T08:45:21+00:00"
   },
+  "solana:DM5mTgo8kC88jSQqLnbKyLaePH1GE8TXgVNcMroqzGtX": {
+    "alerted_at": "2027-01-01T20:29:27+00:00",
+    "liquidity": 15280.94,
+    "price": 1.051e-05,
+    "stats": {
+      "age_hours": 0.04182008213467068,
+      "buys": 214.0,
+      "h1": 76.71,
+      "on_launchpad": false,
+      "sells": 208.0,
+      "volume1": 51541.31
+    },
+    "symbol": "POOP",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T20:29:27+00:00"
+  },
   "solana:DNCzi64ecLh5dFwEa7fNtGSHd2o3W413qu1JuLJ9pump": {
     "alerted_at": "2027-01-01T16:51:29+00:00",
     "danger_at": "2027-01-01T16:58:37+00:00",
@@ -4049,6 +4067,22 @@
     "symbol": "RENTR",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:GNZ2hQrauRygBK7xi7oyw2mpq5qvafi4zyVPHkddpump": {
+    "alerted_at": "2027-01-01T20:29:28+00:00",
+    "liquidity": 12167.35,
+    "price": 4.059e-05,
+    "stats": {
+      "age_hours": 0.08598674880133735,
+      "buys": 358.0,
+      "h1": 68.49,
+      "on_launchpad": false,
+      "sells": 397.0,
+      "volume1": 24989.46
+    },
+    "symbol": "POOP",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:GTRLBuBvk9BdUX1byQpcKhpzVW6YxQuVYUBReGKQpump": {
     "alerted_at": "2027-01-01T08:40:45+00:00",
