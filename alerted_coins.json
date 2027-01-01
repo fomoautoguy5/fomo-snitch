@@ -1554,6 +1554,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
+    "alerted_at": "2027-01-01T16:50:30+00:00",
+    "liquidity": 4519960.97,
+    "price": 0.0865,
+    "stats": {
+      "age_hours": 19330.67691654351,
+      "buys": 212.0,
+      "h1": 22.22,
+      "on_launchpad": false,
+      "sells": 171.0,
+      "volume1": 96866.29
+    },
+    "symbol": "Fartcoin ",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:9BRD2sCkCXzuDgwiPmvncjkX41ujRp4PK1Yms6c3pump": {
     "alerted_at": "2027-01-01T01:37:12+00:00",
     "danger_at": "2027-01-01T02:35:18+00:00",
@@ -3475,6 +3491,7 @@
   },
   "solana:W6tBsKarPcM3dQ4JYZyfccq7KBpypxNLfLjX1Vdpump": {
     "alerted_at": "2027-01-01T16:22:19+00:00",
+    "danger_at": "2027-01-01T16:50:29+00:00",
     "liquidity": 22670.26,
     "price": 0.0001312,
     "stats": {
