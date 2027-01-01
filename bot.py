@@ -747,8 +747,13 @@ def send_test(webhook):
     message["allowed_mentions"] = {"parse": []}  # a test should not ping the server
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
-    for url in dict.fromkeys([webhook, *(channel(tier, webhook)[1] for tier in CHANNELS)]):
-        request_json(url, message)
+    channels = {}
+    for tier in SEND_ORDER:
+        channels.setdefault(channel(tier, webhook)[1], []).append(TIERS[tier][0])
+    intro = message["content"]
+    for url, names in channels.items():
+        request_json(url, {**message, "content": f"{intro}\n**This channel gets:** {', '.join(names)}"})
+    print(f"Tested {len(channels)} channels")
 
 
 # ---------- Sending ----------

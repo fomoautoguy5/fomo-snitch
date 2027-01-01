@@ -532,7 +532,11 @@ class EndToEnd(unittest.TestCase):
                 1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED",
                 0: "UPDATES", 8: "UPDATES"})
             self.run_bot("--test")
-            self.assertEqual(sorted(self.api.hooks), ["/CLIMBING", "/GRADUATED", "/LAUNCHED", "/UPDATES", "/hook"])
+            sent = {hook: post["content"].split("gets:** ")[1] for hook, post in zip(self.api.hooks, self.api.posts, strict=True)}
+            self.assertEqual(sent, {
+                "/hook": "🟢 SAFE TREND, 🚀 FULL SIGNAL", "/CLIMBING": "🔭 EARLY SCOUT, ⚡ BREAKOUT, 👀 HEADS UP",
+                "/GRADUATED": "🎓 GRADUATED (HIGH RISK)", "/LAUNCHED": "🆕 JUST LAUNCHED (EXTREME RISK)",
+                "/UPDATES": "🔴 DANGER, 📈 UP SINCE ALERT"})
         workflow = (Path(bot.__file__).parent / ".github/workflows/schedule.yml").read_text(encoding="utf-8")
         for name in {"DISCORD_WEBHOOK", *secrets}:
             self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 3, name)
