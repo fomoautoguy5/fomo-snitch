@@ -461,6 +461,7 @@
   },
   "solana:2jTDMCcfiwTr1Z6oBwMCqWVn3nzhAZeo4BEyDqXcpump": {
     "alerted_at": "2027-01-01T11:36:27+00:00",
+    "danger_at": "2027-01-01T14:49:23+00:00",
     "liquidity": null,
     "milestone": 2,
     "price": 5.3e-06,
@@ -473,6 +474,22 @@
       "volume1": 30711.53
     },
     "symbol": "ANDY70B",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:2ktg6jmK1wMMytdCKRogMbyfscRZ7VrVcn7vadz8pump": {
+    "alerted_at": "2027-01-01T14:44:27+00:00",
+    "liquidity": null,
+    "price": 4.268e-06,
+    "stats": {
+      "age_hours": 0.666654393143124,
+      "buys": 429.0,
+      "h1": 106.0,
+      "on_launchpad": true,
+      "sells": 376.0,
+      "volume1": 25017.02
+    },
+    "symbol": "TICK",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -1690,6 +1707,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BtGN34bCYLo1ExbPPa4q461iDoDaFxkNNZYrZ8Zzu3RC": {
+    "alerted_at": "2027-01-01T14:49:24+00:00",
+    "liquidity": 26087.48,
+    "price": 0.0001153,
+    "stats": {
+      "age_hours": 0.4415773022837109,
+      "buys": 3339.0,
+      "h1": 1091.0,
+      "on_launchpad": false,
+      "sells": 1024.0,
+      "volume1": 271727.61
+    },
+    "symbol": "Rig",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T14:49:24+00:00"
+  },
   "solana:C6frjjhoiWyiumg9yREFc8U89xe5kwvtqH3HPjXJpump": {
     "alerted_at": "2027-01-01T10:26:21+00:00",
     "danger_at": "2027-01-01T11:18:16+00:00",
@@ -2492,6 +2526,22 @@
     "symbol": "UOAF",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:GcVnX8fZTeAi5dZDEUMqykmm6wUGiFg8fSdrkL6y4Y95": {
+    "alerted_at": "2027-01-01T14:47:23+00:00",
+    "liquidity": null,
+    "price": 1.163e-05,
+    "stats": {
+      "age_hours": 0.17366346451971265,
+      "buys": 808.0,
+      "h1": 582.0,
+      "on_launchpad": true,
+      "sells": 523.0,
+      "volume1": 28523.34
+    },
+    "symbol": "HIVE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:GjeZxGPSa53ReRkbQumToTcVJbWW51hWrgewrXWRpump": {
     "alerted_at": "2027-01-01T10:47:18+00:00",
