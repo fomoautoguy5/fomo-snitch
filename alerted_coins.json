@@ -2958,6 +2958,7 @@
     "liquidity": null,
     "milestone": 2,
     "price": 7.952e-06,
+    "spike_at": "2027-01-01T18:59:59+00:00",
     "stats": {
       "age_hours": 0.23024264176686604,
       "buys": 1225.0,
