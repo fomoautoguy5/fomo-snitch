@@ -1,7 +1,7 @@
 """fomo-snitch: DexScreener + GeckoTerminal -> Discord token alerts.
 
 Alerts only: no wallet, no trading, no AI calls. Standard library only.
-JUST LAUNCHED alerts go to DISCORD_WEBHOOK_LAUNCHED if it is set, else to DISCORD_WEBHOOK.
+Alerts go to DISCORD_WEBHOOK unless their own channel is set (see CHANNELS).
 
     python bot.py             scan and send alerts to DISCORD_WEBHOOK
     python bot.py --dry-run   scan and print; sends and saves nothing
@@ -89,6 +89,15 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
                "Most new coins die or are scams. Check you can sell it, and who holds the most."),
     GRADUATED: ("Recently moved from its launchpad to open trading, and it's going up.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
+}
+CHANNELS = {  # optional secret for each kind of alert
+    3: "DISCORD_WEBHOOK_CLIMBING",
+    4: "DISCORD_WEBHOOK_CLIMBING",
+    5: "DISCORD_WEBHOOK_CLIMBING",
+    GRADUATED: "DISCORD_WEBHOOK_GRADUATED",
+    LAUNCHED: "DISCORD_WEBHOOK_LAUNCHED",
+    DANGER: "DISCORD_WEBHOOK_UPDATES",
+    PROFIT: "DISCORD_WEBHOOK_UPDATES",
 }
 SEND_ORDER = (DANGER, PROFIT, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most important first
 
@@ -738,14 +747,22 @@ def send_test(webhook):
     message["allowed_mentions"] = {"parse": []}  # a test should not ping the server
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
-    for url in dict.fromkeys((webhook, launched_webhook(webhook))):
+    for url in dict.fromkeys([webhook, *(channel(tier, webhook)[1] for tier in CHANNELS)]):
         request_json(url, message)
 
 
 # ---------- Sending ----------
 
-def launched_webhook(webhook):
-    return os.environ.get("DISCORD_WEBHOOK_LAUNCHED", "").strip() or webhook
+def channel(tier, webhook, first_tier=None):
+    """Return (secret name, URL) for an alert.
+
+    Follow-up alerts use the updates channel, or else the channel of the coin's first alert.
+    """
+    for secret in (CHANNELS.get(tier), CHANNELS.get(first_tier)):
+        url = os.environ.get(secret or "", "").strip()
+        if url:
+            return secret, url
+    return "DISCORD_WEBHOOK", webhook
 
 
 def deliver(alerts, state, webhook, dry_run):
@@ -755,9 +772,7 @@ def deliver(alerts, state, webhook, dry_run):
         if dry_run:
             print(json.dumps(message, indent=2, ensure_ascii=False))
             continue
-        # A follow-up alert goes to the channel that had the coin's first alert.
-        launched = LAUNCHED in (tier, dig(state.get(key), "tier") if tier in (DANGER, PROFIT) else None)
-        url = launched_webhook(webhook) if launched else webhook
+        secret, url = channel(tier, webhook, dig(state.get(key), "tier") if tier in (DANGER, PROFIT) else None)
         if url in down:
             continue
         try:
@@ -770,7 +785,7 @@ def deliver(alerts, state, webhook, dry_run):
             if code == 400:
                 continue  # only this message was rejected
             if code in (401, 403, 404):
-                print(f"ERROR: Discord refused the webhook. Update the DISCORD_WEBHOOK{'_LAUNCHED' if url != webhook else ''} secret.")
+                print(f"ERROR: Discord refused the webhook. Update the {secret} secret.")
             down.add(url)  # leave this channel's other alerts for the next run
             continue
         sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")

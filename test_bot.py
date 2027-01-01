@@ -306,7 +306,7 @@ class EndToEnd(unittest.TestCase):
                       mock.patch.object(bot, "HONEYPOT_API", base),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
-                      mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", "DISCORD_WEBHOOK_LAUNCHED": ""}),
+                      mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", **dict.fromkeys(bot.CHANNELS.values(), "")}),
                       mock.patch.object(bot.time, "sleep")):
             patch.start()
             self.addCleanup(patch.stop)
@@ -521,6 +521,21 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual([p["content"].split(":")[0] for p in self.api.posts],
                          ["👀 HEADS UP", "📈 UP SINCE ALERT", "📈 UP SINCE ALERT"])
         self.assertIn("Up 6.0x since the alert ($1.000 → $6.000)", self.api.posts[2]["embeds"][0]["description"])
+
+    def test_every_alert_goes_to_its_own_channel(self):
+        main = bot.os.environ["DISCORD_WEBHOOK"]
+        where = lambda tier, first=None: bot.channel(tier, main, first)[1].rpartition("/")[2]
+        self.assertEqual({where(t, 7) for t in bot.TIERS if t not in (0, 8)}, {"hook"})  # nothing set up yet
+        secrets = {name: main.replace("hook", name[16:]) for name in bot.CHANNELS.values()}
+        with mock.patch.dict("os.environ", secrets):
+            self.assertEqual({t: where(t, 7 if t in (0, 8) else None) for t in bot.TIERS}, {
+                1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED",
+                0: "UPDATES", 8: "UPDATES"})
+            self.run_bot("--test")
+            self.assertEqual(sorted(self.api.hooks), ["/CLIMBING", "/GRADUATED", "/LAUNCHED", "/UPDATES", "/hook"])
+        workflow = (Path(bot.__file__).parent / ".github/workflows/schedule.yml").read_text(encoding="utf-8")
+        for name in {"DISCORD_WEBHOOK", *secrets}:
+            self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 3, name)
 
     def test_launchpad_coin_alerts_again_when_it_graduates(self):
         busy = {"h1": {"buys": 300, "sells": 200}, "m5": {"buys": 10, "sells": 10}}
