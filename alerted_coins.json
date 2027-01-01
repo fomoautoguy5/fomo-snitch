@@ -28,6 +28,14 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x0eaac970b0ff257db5a12b0662f4b46603de7dab": {
+    "alerted_at": "2027-01-01T02:57:11+00:00",
+    "liquidity": 30492.18,
+    "price": 0.0001583,
+    "symbol": "\u5904\u5973\u5ea7\ud83c\udf55",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0x1a18bd986fb206decd2a2845bf39e6f777657777": {
     "alerted_at": "2027-01-01T01:52:16+00:00",
     "danger_at": "2027-01-01T01:55:14+00:00",
@@ -226,6 +234,22 @@
     "symbol": "FREE",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:HiRV5665pb5cTEgYMYF9bQvU9D6BE5yrm3NShfA6URTk": {
+    "alerted_at": "2027-01-01T02:55:13+00:00",
+    "liquidity": 21876.04,
+    "price": 0.0001742,
+    "symbol": "MOONCOIN",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:mGutpEwWMtbuUbGfPx93ukcJAr9CW1jUHnEaYp8vazR": {
+    "alerted_at": "2027-01-01T02:55:13+00:00",
+    "liquidity": 83181.17,
+    "price": 0.0002548,
+    "symbol": "free",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
   },
   "solana:no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump": {
     "alerted_at": "2027-01-01T02:52:34+00:00",
