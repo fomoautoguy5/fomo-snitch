@@ -1791,6 +1791,22 @@
     "tier": 11,
     "tier_name": "MEGA SPIKE"
   },
+  "solana:7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump": {
+    "alerted_at": "2027-01-01T22:20:23+00:00",
+    "liquidity": 14643.15,
+    "price": 5.812e-05,
+    "stats": {
+      "age_hours": 0.2494285578860177,
+      "buys": 1129.0,
+      "h1": 136.0,
+      "on_launchpad": false,
+      "sells": 822.0,
+      "volume1": 24356.7
+    },
+    "symbol": "SMOKEFREE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:7eDMHPWyAXNF2Co5qH8p9tsy5rYv6RfxGxFrMVEfZsAW": {
     "alerted_at": "2027-01-01T15:45:21+00:00",
     "liquidity": 40626.4,
