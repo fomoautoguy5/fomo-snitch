@@ -1012,6 +1012,7 @@
   },
   "solana:GLNrSZ1fnL6z7oT1ZbGQHcCuDRhcatzKdJ6aE9Cjpump": {
     "alerted_at": "2027-01-01T07:45:20+00:00",
+    "danger_at": "2027-01-01T08:36:16+00:00",
     "liquidity": null,
     "price": 3.142e-06,
     "stats": {
