@@ -1787,6 +1787,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump": {
+    "alerted_at": "2027-01-01T18:27:21+00:00",
+    "liquidity": 3150398.38,
+    "price": 0.1277,
+    "stats": {
+      "age_hours": 19155.45606602563,
+      "buys": 365.0,
+      "h1": 7.65,
+      "on_launchpad": false,
+      "sells": 298.0,
+      "volume1": 159665.23
+    },
+    "symbol": "Ban",
+    "tier": 1,
+    "tier_name": "SAFE TREND"
+  },
   "solana:9Qvqv7zPSBtHpCdWfVNVXLJF9mvFzGkrzRUuLpMARLEo": {
     "alerted_at": "2027-01-01T14:53:40+00:00",
     "liquidity": 19300.98,
@@ -2872,6 +2888,7 @@
   },
   "solana:E5LH4hwEeXByDWkUVTkqNCYohiwLyP77D95oP1vSpump": {
     "alerted_at": "2027-01-01T18:23:16+00:00",
+    "danger_at": "2027-01-01T18:27:20+00:00",
     "liquidity": 11670.68,
     "price": 3.763e-05,
     "stats": {
