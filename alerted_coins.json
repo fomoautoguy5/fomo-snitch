@@ -1335,6 +1335,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:H9EE9VLnJVrDjZAhLPQ1D6JbFsDLzmtSLjBVC88gLLnv": {
+    "alerted_at": "2027-01-01T09:45:48+00:00",
+    "liquidity": 26993.73,
+    "price": 0.0001261,
+    "stats": {
+      "age_hours": 0.20064642892943488,
+      "buys": 2574.0,
+      "h1": 1215.0,
+      "on_launchpad": false,
+      "sells": 502.0,
+      "volume1": 169508.3
+    },
+    "symbol": "BRENDA",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T09:45:48+00:00"
+  },
   "solana:HXLdwdsXc2TTchnYvFoKDsNU6V7Er8WGPUEApwNit1bb": {
     "alerted_at": "2027-01-01T03:00:42+00:00",
     "danger_at": "2027-01-01T03:02:57+00:00",
