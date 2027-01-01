@@ -1339,6 +1339,7 @@
   },
   "solana:6k7aYmPAmoCsv2o4qfzaxDzs31tbk5hfQcQAMXn1pump": {
     "alerted_at": "2027-01-01T19:44:27+00:00",
+    "danger_at": "2027-01-01T20:32:21+00:00",
     "liquidity": null,
     "price": 4.89e-06,
     "stats": {
@@ -3897,6 +3898,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:FeJtHYvTndCMUgNwECHHL7LjPZR3Zc81vT6iUxNupump": {
+    "alerted_at": "2027-01-01T20:32:22+00:00",
+    "liquidity": 12091.0,
+    "price": 4.04e-05,
+    "stats": {
+      "age_hours": 0.16771314455403222,
+      "buys": 603.0,
+      "h1": 60.92,
+      "on_launchpad": false,
+      "sells": 280.0,
+      "volume1": 11148.01
+    },
+    "symbol": "SKULLINU",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:Fk4TqrPYkcGbdChK5HWFY8X5xEd7UZbz5j6REkadpump": {
     "alerted_at": "2027-01-01T19:34:10+00:00",
     "danger_at": "2027-01-01T20:08:39+00:00",
@@ -4070,6 +4087,7 @@
   },
   "solana:GNZ2hQrauRygBK7xi7oyw2mpq5qvafi4zyVPHkddpump": {
     "alerted_at": "2027-01-01T20:29:28+00:00",
+    "danger_at": "2027-01-01T20:32:21+00:00",
     "liquidity": 12167.35,
     "price": 4.059e-05,
     "stats": {
