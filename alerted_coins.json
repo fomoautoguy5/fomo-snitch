@@ -2676,21 +2676,20 @@
     "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
-    "alerted_at": "2027-01-01T13:56:20+00:00",
-    "liquidity": null,
-    "milestone": 5,
-    "price": 5.615e-06,
+    "alerted_at": "2027-01-01T14:39:25+00:00",
+    "liquidity": 11107.44,
+    "price": 3.438e-05,
     "stats": {
-      "age_hours": 0.44358535819583467,
-      "buys": 475.0,
-      "h1": 224.0,
-      "on_launchpad": true,
-      "sells": 426.0,
-      "volume1": 25376.85
+      "age_hours": 1.1626802750428518,
+      "buys": 901.0,
+      "h1": 35.89,
+      "on_launchpad": false,
+      "sells": 668.0,
+      "volume1": 46769.78
     },
     "symbol": "CHARMER",
-    "tier": 7,
-    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:HgpbUa8VN7zakrznKGPLjy7BGukGnv5udFNhhxFrY56M": {
     "alerted_at": "2027-01-01T03:52:38+00:00",
