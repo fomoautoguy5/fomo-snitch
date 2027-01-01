@@ -721,6 +721,7 @@
   },
   "solana:2zwsfKQvJo3BcdNmGjamuuvrs4h6r5tp9prm6tEEpump": {
     "alerted_at": "2027-01-01T20:58:27+00:00",
+    "danger_at": "2027-01-01T21:48:29+00:00",
     "liquidity": null,
     "price": 2.436e-06,
     "stats": {
