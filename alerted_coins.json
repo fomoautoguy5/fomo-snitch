@@ -274,6 +274,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:2Snt2qN4o9pibirV1Jb7Y9jCjwRTe3xDhbzP2xt4zmio": {
+    "alerted_at": "2027-01-01T10:46:20+00:00",
+    "liquidity": 29276.24,
+    "price": 0.0003728,
+    "stats": {
+      "age_hours": 0.8312544161743588,
+      "buys": 2908.0,
+      "h1": 3764.0,
+      "on_launchpad": false,
+      "sells": 814.0,
+      "volume1": 109544.32
+    },
+    "symbol": "FCR",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T10:46:20+00:00"
+  },
   "solana:2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump": {
     "alerted_at": "2027-01-01T07:05:18+00:00",
     "good_at": "2027-01-01T09:16:19+00:00",
