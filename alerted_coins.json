@@ -147,6 +147,7 @@
     "alerted_at": "2027-01-01T08:13:14+00:00",
     "liquidity": 304788.67,
     "price": 0.01155,
+    "spike_at": "2027-01-01T08:24:15+00:00",
     "stats": {
       "age_hours": 0.17044173114829594,
       "buys": 669.0,
@@ -858,7 +859,7 @@
   "solana:EbPduxQhFfsmNDJcay3AZqxEUycR3hmNsmRAED279oku": {
     "alerted_at": "2027-01-01T03:05:16+00:00",
     "liquidity": 152314.07,
-    "milestone": 2,
+    "milestone": 5,
     "price": 0.0001139,
     "symbol": "QUANT",
     "tier": 5,
