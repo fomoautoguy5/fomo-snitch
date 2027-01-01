@@ -295,6 +295,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DftkQ59XKTVAfPfaKNnCzisWntq5wTpmyvyFDUy2Xypy": {
+    "alerted_at": "2027-01-01T10:34:16+00:00",
+    "liquidity": null,
+    "price": 5.715e-06,
+    "stats": {
+      "age_hours": 0.49462493320306145,
+      "buys": 456.0,
+      "h1": 111.0,
+      "on_launchpad": true,
+      "sells": 398.0,
+      "volume1": 25364.45
+    },
+    "symbol": "SEEDTHREE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EZmxHD3AR48HzHmSSszz3Z6pU4MLe6ke3PWz92Fopump": {
     "alerted_at": "2027-01-01T10:03:06+00:00",
     "liquidity": null,
