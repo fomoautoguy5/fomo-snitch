@@ -50,14 +50,21 @@ TIERS = {
     5: ("⚡ BREAKOUT", 0x9B59B6),
     GRADUATED: ("🎓 GRADUATED (HIGH RISK)", 0xE67E22),
 }
-MEANINGS = {  # one plain line at the top of each alert
-    DANGER: "A coin you were alerted about is crashing",
-    1: "Big, older coin climbing steadily. Can still drop",
-    2: "Big money and buyers pushing it up fast",
-    3: "Under 1 day old and pumping early. Risky",
-    4: "Starting to climb. Worth a look, not a strong signal",
-    5: "Sudden big jump with more buyers. Could reverse",
-    GRADUATED: "Just left its launchpad. Many of these crash",
+MEANINGS = {  # top of each alert: (why it fired, what to check)
+    DANGER: ("A coin you were alerted about is dropping hard or losing its liquidity.",
+             "If you hold it, look now. Low liquidity makes it harder to sell."),
+    1: ("Over a week old, $1M+ liquidity, and climbing over 1h, 6h and 24h.",
+        "The steadiest alert, but not risk-free. Check it isn't already at its top."),
+    2: ("Up 25%+ in 1h with $1M+ traded today and far more buys than sells.",
+        "Strong but fast. Check buyers are still winning, as late buyers get hit first."),
+    3: ("Less than a day old, up 25%+ in 1h, with buys well ahead of sells.",
+        "Early means less proof. Check who holds the most, as one big seller can crash it."),
+    4: ("Up 10-25% in 1h with slightly more buys than sells.",
+        "An early nudge, not a strong signal. Watch if it keeps climbing first."),
+    5: ("Jumped 25%+ in 1h with more buys than sells.",
+        "Big jumps often pull back. Check if it's still rising or already falling."),
+    GRADUATED: ("Just moved from its launchpad to open trading, and it's pumping.",
+                "The riskiest alert. Many of these crash fast, so check it's still rising."),
 }
 SEND_ORDER = (DANGER, 1, 2, 3, 5, 4, GRADUATED)  # most important first
 
@@ -474,7 +481,7 @@ def build_message(t, tier, upgraded=False, reason=None):
             "title": heading,
             "url": link,
             "color": color,
-            "description": "\n".join(filter(None, [f"ℹ️ {MEANINGS[tier]}", reason, coin_tips(t, tier)])),
+            "description": "\n".join(filter(None, [f"ℹ️ {MEANINGS[tier][0]}", f"👉 {MEANINGS[tier][1]}", reason, coin_tips(t, tier)])),
             "fields": [
                 field("Token", symbol),
                 field("Chain", t["chain"]),
