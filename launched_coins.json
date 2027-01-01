@@ -679,6 +679,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BqEaBBRVp3JUrJB4nnnSSdQx5fab3s83LNrdxyExpump": {
+    "alerted_at": "2027-01-01T15:28:26+00:00",
+    "liquidity": null,
+    "price": 1.133e-05,
+    "stats": {
+      "age_hours": 0.20087285783555772,
+      "buys": 367.0,
+      "h1": 454.0,
+      "on_launchpad": true,
+      "sells": 266.0,
+      "volume1": 26659.33
+    },
+    "symbol": "MUESLI",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:C6frjjhoiWyiumg9yREFc8U89xe5kwvtqH3HPjXJpump": {
     "alerted_at": "2027-01-01T10:26:21+00:00",
     "liquidity": null,
