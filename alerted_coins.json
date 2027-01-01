@@ -979,6 +979,7 @@
   "solana:62y6VCJw9tX6FdafbgfTpoiMLQeohRZjvKknRXu7GV9C": {
     "alerted_at": "2027-01-01T15:57:29+00:00",
     "liquidity": 10618.77,
+    "milestone": 2,
     "price": 2.956e-05,
     "stats": {
       "age_hours": 0.0805812633699841,
@@ -3195,6 +3196,22 @@
     "symbol": "GTFS",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:TSgvHAFTyXvkeJqN3prNXvTpKySEGf1YWhg28v5pump": {
+    "alerted_at": "2027-01-01T15:58:26+00:00",
+    "liquidity": null,
+    "price": 1.206e-05,
+    "stats": {
+      "age_hours": 0.16979406860139634,
+      "buys": 1861.0,
+      "h1": 491.0,
+      "on_launchpad": true,
+      "sells": 1536.0,
+      "volume1": 91121.97
+    },
+    "symbol": "misia",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:UPbnDbiQXM39ZKdWc7UpgR2yErxZY8rUwdubn89pump": {
     "alerted_at": "2027-01-01T13:39:43+00:00",
