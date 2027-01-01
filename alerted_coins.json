@@ -282,6 +282,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:14ti4EjdJigtYh6zHZWFkxYHBjyY7uqqaznok26ppump": {
+    "alerted_at": "2027-01-01T12:06:43+00:00",
+    "liquidity": 187659.7,
+    "price": 0.008334,
+    "stats": {
+      "age_hours": 0.9141227723492517,
+      "buys": 15.0,
+      "h1": 32556.0,
+      "on_launchpad": false,
+      "sells": 7.0,
+      "volume1": 89708.17
+    },
+    "symbol": "2027",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
+  },
   "solana:1cjYomxTYkd2eZ6pQbG3snyH66iKEnMgQiwvz7ipump": {
     "alerted_at": "2027-01-01T09:03:23+00:00",
     "danger_at": "2027-01-01T09:24:19+00:00",
@@ -1073,6 +1089,7 @@
   },
   "solana:AhVLrG48b6XwsHDxYwwph1wgVCURx8tfjudu18M3pump": {
     "alerted_at": "2027-01-01T11:15:35+00:00",
+    "danger_at": "2027-01-01T12:06:42+00:00",
     "liquidity": null,
     "price": 2.122e-06,
     "stats": {
