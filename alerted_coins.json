@@ -471,6 +471,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:2GZgrT7atYuYsm82jrhegzv9KpH4os73TwBLnaz1pump": {
+    "alerted_at": "2027-01-01T21:53:35+00:00",
+    "liquidity": 13448.99,
+    "price": 5.004e-05,
+    "stats": {
+      "age_hours": 0.1016054027610355,
+      "buys": 694.0,
+      "h1": 97.84,
+      "on_launchpad": false,
+      "sells": 177.0,
+      "volume1": 16001.52
+    },
+    "symbol": "FOCUS",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump": {
     "alerted_at": "2027-01-01T07:58:17+00:00",
     "danger_at": "2027-01-01T08:45:50+00:00",
