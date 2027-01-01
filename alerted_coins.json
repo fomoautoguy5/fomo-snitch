@@ -1550,6 +1550,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8k2k6eKdEmWFruKkTR73G4XGgrjJMA7NUPcCsfzppump": {
+    "alerted_at": "2027-01-01T17:26:20+00:00",
+    "liquidity": 11814.97,
+    "price": 3.849e-05,
+    "stats": {
+      "age_hours": 0.07691572374767727,
+      "buys": 431.0,
+      "h1": 51.01,
+      "on_launchpad": false,
+      "sells": 118.0,
+      "volume1": 10140.47
+    },
+    "symbol": "LOUIS",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8qhncbyPqQFDWdiJcyydAn8DWMU17Hd1bnxpKvQgPs86": {
     "alerted_at": "2027-01-01T12:31:18+00:00",
     "danger_at": "2027-01-01T12:46:18+00:00",
@@ -3105,6 +3121,7 @@
   },
   "solana:FZE3KBbVbpFUUEm3XcXfi57hfaHgVHaZwHgrv2iopump": {
     "alerted_at": "2027-01-01T16:24:45+00:00",
+    "danger_at": "2027-01-01T17:26:19+00:00",
     "liquidity": 9549.45,
     "price": 2.623e-05,
     "stats": {
