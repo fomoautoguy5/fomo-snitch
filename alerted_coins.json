@@ -976,6 +976,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:62y6VCJw9tX6FdafbgfTpoiMLQeohRZjvKknRXu7GV9C": {
+    "alerted_at": "2027-01-01T15:57:29+00:00",
+    "liquidity": 10618.77,
+    "price": 2.956e-05,
+    "stats": {
+      "age_hours": 0.0805812633699841,
+      "buys": 804.0,
+      "h1": 10.52,
+      "on_launchpad": false,
+      "sells": 855.0,
+      "volume1": 46028.49
+    },
+    "symbol": "Quake",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:6TFbzPGvBxxD466daYxBusVutVbkR4uZQ9wkiJ5yMmHS": {
     "alerted_at": "2027-01-01T08:47:30+00:00",
     "liquidity": 19849.56,
@@ -1509,6 +1525,23 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T14:53:40+00:00"
+  },
+  "solana:9QzPcY51wm1kRCo61mxada1awF2ca9aFHDN1uroayiw": {
+    "alerted_at": "2027-01-01T15:57:28+00:00",
+    "liquidity": 16529.9,
+    "price": 1.231e-05,
+    "stats": {
+      "age_hours": 0.043081263369984094,
+      "buys": 262.0,
+      "h1": 105.0,
+      "on_launchpad": false,
+      "sells": 262.0,
+      "volume1": 57491.12
+    },
+    "symbol": "MISIA",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T15:57:28+00:00"
   },
   "solana:9TR7Kt1g5tqRE7WzfEXQdGNYWrRtxkaTaLKmCT4Fpump": {
     "alerted_at": "2027-01-01T13:07:15+00:00",
