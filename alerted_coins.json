@@ -1913,6 +1913,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7YsDXgFz7mMtiTfz385VPpErvWTjfE43thGdz4tzpump": {
+    "alerted_at": "2027-01-01T23:51:23+00:00",
+    "liquidity": 11604.88,
+    "price": 3.865e-05,
+    "stats": {
+      "age_hours": 0.08392972628275554,
+      "buys": 217.0,
+      "h1": 52.16,
+      "on_launchpad": false,
+      "sells": 81.0,
+      "volume1": 5130.18
+    },
+    "symbol": "WIF",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:7bK4jRMa3aY85wJMQEQqWsmY9mmrRT32AFWZ23cBpump": {
     "alerted_at": "2027-01-01T19:39:09+00:00",
     "danger_at": "2027-01-01T19:58:27+00:00",
