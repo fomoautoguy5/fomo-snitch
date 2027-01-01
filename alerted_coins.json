@@ -472,6 +472,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:FJTVW1ExKJmgQ4dBkBimLiq1SiiRMFP3qbH3f175cgx7": {
+    "alerted_at": "2027-01-01T05:43:53+00:00",
+    "liquidity": 10438.45,
+    "price": 3.095e-05,
+    "stats": {
+      "age_hours": 0.1506449544429779,
+      "buys": 780.0,
+      "h1": 11.31,
+      "on_launchpad": false,
+      "sells": 696.0,
+      "volume1": 34442.71
+    },
+    "symbol": "BILLY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:FLvjhR2FJvj76i1TPtFPHh6yr8zPiB3xUGLgKYDvpump": {
     "alerted_at": "2027-01-01T03:25:18+00:00",
     "danger_at": "2027-01-01T03:30:18+00:00",
