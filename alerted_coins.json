@@ -1064,6 +1064,7 @@
     "alerted_at": "2027-01-01T09:52:52+00:00",
     "liquidity": 11975.26,
     "price": 3.959e-05,
+    "spike_at": "2027-01-01T10:06:45+00:00",
     "stats": {
       "age_hours": 1.2460711545414396,
       "buys": 380.0,
@@ -1127,6 +1128,22 @@
     "milestone": 2,
     "price": 1.575e-05,
     "symbol": "BOOTY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:EZmxHD3AR48HzHmSSszz3Z6pU4MLe6ke3PWz92Fopump": {
+    "alerted_at": "2027-01-01T10:03:06+00:00",
+    "liquidity": null,
+    "price": 5.537e-06,
+    "stats": {
+      "age_hours": 0.20883263104491764,
+      "buys": 1009.0,
+      "h1": 217.0,
+      "on_launchpad": true,
+      "sells": 826.0,
+      "volume1": 47707.77
+    },
+    "symbol": "RSA",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -1225,6 +1242,38 @@
     "symbol": "SANCTUARY",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:FTe5WRzMcaXiwGH3Rq8iEJx1FP5nTjhTMiBCfdowpump": {
+    "alerted_at": "2027-01-01T10:04:18+00:00",
+    "liquidity": null,
+    "price": 6.378e-06,
+    "stats": {
+      "age_hours": 0.172310791876581,
+      "buys": 608.0,
+      "h1": 112.0,
+      "on_launchpad": true,
+      "sells": 463.0,
+      "volume1": 28861.29
+    },
+    "symbol": "FATIGUE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:FVo8ePXPcDxw9LG9QQrBcbVQqaGrGedEdJVq83VZpump": {
+    "alerted_at": "2027-01-01T09:55:26+00:00",
+    "liquidity": null,
+    "price": 9.981e-06,
+    "stats": {
+      "age_hours": 0.1668654066986508,
+      "buys": 717.0,
+      "h1": 450.0,
+      "on_launchpad": true,
+      "sells": 492.0,
+      "volume1": 34540.33
+    },
+    "symbol": "EtherFolld",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:Fa8S59jdbvghWqrvQ1a4TdnVVQ7v3QbMFrf5hUyWde6p": {
     "alerted_at": "2027-01-01T03:25:17+00:00",
