@@ -1134,6 +1134,7 @@
   },
   "solana:EZmxHD3AR48HzHmSSszz3Z6pU4MLe6ke3PWz92Fopump": {
     "alerted_at": "2027-01-01T10:03:06+00:00",
+    "danger_at": "2027-01-01T10:13:21+00:00",
     "liquidity": null,
     "price": 5.537e-06,
     "stats": {
