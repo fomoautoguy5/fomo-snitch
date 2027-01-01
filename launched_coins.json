@@ -951,6 +951,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GcUoSFhJ2h1orKS4Bmiyxw8wPQz3cFdkeSwkVgdZGT8W": {
+    "alerted_at": "2027-01-01T14:59:38+00:00",
+    "liquidity": null,
+    "price": 7.694e-06,
+    "stats": {
+      "age_hours": 0.3074282644854652,
+      "buys": 495.0,
+      "h1": 278.0,
+      "on_launchpad": true,
+      "sells": 367.0,
+      "volume1": 25025.53
+    },
+    "symbol": "UBIK",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:GcVnX8fZTeAi5dZDEUMqykmm6wUGiFg8fSdrkL6y4Y95": {
     "alerted_at": "2027-01-01T14:47:23+00:00",
     "liquidity": null,
