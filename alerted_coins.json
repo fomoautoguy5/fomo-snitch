@@ -2199,6 +2199,24 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:Ajnkggy3rXoFsi4nDe3LhGVU3anXZhs6FjWPdqfczZwT": {
+    "alerted_at": "2027-01-01T18:51:18+00:00",
+    "liquidity": 31887.78,
+    "mega_at": "2027-01-01T18:51:18+00:00",
+    "price": 4.818e-05,
+    "spike_at": "2027-01-01T18:51:18+00:00",
+    "stats": {
+      "age_hours": 0.9899005083905326,
+      "buys": 2482.0,
+      "h1": 729.0,
+      "on_launchpad": false,
+      "sells": 710.0,
+      "volume1": 90385.7
+    },
+    "symbol": "LAUNCH2027",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
+  },
   "solana:Avn8xi7uKaASfmeduDMCo9woZRXfNVqCMQ7iQ3n8pump": {
     "alerted_at": "2027-01-01T11:57:42+00:00",
     "danger_at": "2027-01-01T17:45:21+00:00",
