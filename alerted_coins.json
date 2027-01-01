@@ -598,6 +598,7 @@
   },
   "solana:2a3h56nrvmazsszXV94mooazRw8kkcDpAuxwMFzSpump": {
     "alerted_at": "2027-01-01T22:26:32+00:00",
+    "danger_at": "2027-01-01T23:43:21+00:00",
     "liquidity": 12902.63,
     "price": 4.534e-05,
     "spike_at": "2027-01-01T22:48:17+00:00",
@@ -1300,6 +1301,7 @@
   },
   "solana:4uzru6XGYMduVfmmYwrnguNrnT3Vb5bcyPVy7FFBpump": {
     "alerted_at": "2027-01-01T23:40:19+00:00",
+    "danger_at": "2027-01-01T23:43:21+00:00",
     "liquidity": 12557.0,
     "price": 4.435e-05,
     "stats": {
@@ -1724,6 +1726,22 @@
     "symbol": "Max",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "solana:6xAsmhJuXgx3ajeZk3AS78sShApowtUtbV7JUdGHpump": {
+    "alerted_at": "2027-01-01T23:43:22+00:00",
+    "liquidity": 12056.32,
+    "price": 4.139e-05,
+    "stats": {
+      "age_hours": 0.07429902136325836,
+      "buys": 415.0,
+      "h1": 65.74,
+      "on_launchpad": false,
+      "sells": 109.0,
+      "volume1": 9657.03
+    },
+    "symbol": "FFD",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:7BzUAaGjvQQQEPceHwah6WCop96puEam3WchxNicpump": {
     "alerted_at": "2027-01-01T19:08:27+00:00",
