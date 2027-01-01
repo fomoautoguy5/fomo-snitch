@@ -943,6 +943,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:5F1rwaxgg4L8gCsFUdD5AzfS6g1VymHdNKfq1byvpump": {
+    "alerted_at": "2027-01-01T16:43:19+00:00",
+    "liquidity": 9436.91,
+    "price": 2.558e-05,
+    "stats": {
+      "age_hours": 0.3721826650036706,
+      "buys": 1862.0,
+      "h1": 1.06,
+      "on_launchpad": false,
+      "sells": 1166.0,
+      "volume1": 40048.4
+    },
+    "symbol": "ElonCoin",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5HX7D7aJUBEzRRHpQh5KY5auvzsJaWE4P7tDMnwspump": {
     "alerted_at": "2027-01-01T15:50:30+00:00",
     "danger_at": "2027-01-01T15:52:19+00:00",
