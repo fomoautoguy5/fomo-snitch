@@ -1234,6 +1234,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7gWY2DgQHyG9faixawk2HmMsdpGwbbGU5w19ruy9pump": {
+    "alerted_at": "2027-01-01T16:12:48+00:00",
+    "liquidity": 15144.48,
+    "price": 6.074e-05,
+    "stats": {
+      "age_hours": 0.21759147518210942,
+      "buys": 1762.0,
+      "h1": 142.0,
+      "on_launchpad": false,
+      "sells": 810.0,
+      "volume1": 35331.23
+    },
+    "symbol": "KALI",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7kvrunBusPb2pVsU5HKXaVV1kmdznvQNM8K4kp3Ppump": {
     "alerted_at": "2027-01-01T16:07:23+00:00",
     "liquidity": null,
@@ -2316,6 +2332,7 @@
   },
   "solana:DaCytW7UD5BqHYVcjCd2KtpEkRSkaNUWSj2UM1L8pump": {
     "alerted_at": "2027-01-01T16:05:24+00:00",
+    "danger_at": "2027-01-01T16:16:00+00:00",
     "liquidity": 19637.95,
     "mega_at": "2027-01-01T16:07:21+00:00",
     "price": 5.906e-05,
