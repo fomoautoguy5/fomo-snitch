@@ -190,6 +190,36 @@ class Parsing(unittest.TestCase):
         self.assertLess(len(message["embeds"][0]["title"]), 256)
 
 
+class ScamCheck(unittest.TestCase):
+    def test_rugcheck(self):
+        risk = lambda name, level: {"name": name, "level": level}
+        report = {"score": 9, "risks": [risk("Creator history of rugged tokens", "danger"), risk("Large Amount of LP Unlocked", "danger"),
+                                        risk("Low Liquidity", "danger"), risk("Copycat token", "warn"), risk("High [x](bad)", "warn")]}
+        self.assertEqual(bot.rugcheck_flags(report),
+                         (["Creator history of rugged tokens"], ["Liquidity not locked", "High x(bad)"]))
+        self.assertEqual(bot.rugcheck_flags({"score": 1, "risks": None}), ([], []))
+        for junk in (None, [], {}, {"error": "x"}, {"score": 1, "risks": "x"}):
+            self.assertIsNone(bot.rugcheck_flags(junk))
+
+    def test_goplus(self):
+        clean = {"is_honeypot": "0", "holder_count": "50", "sell_tax": "0", "is_open_source": "1"}
+        wallet = lambda percent, **more: [{"address": "0x12", "percent": str(percent), "tag": "", "is_contract": 0, "is_locked": 0, **more}]
+        for change, serious, minor in (
+                ({}, [], []), ({"is_honeypot": "1"}, ["You may not be able to sell it"], []),
+                ({"honeypot_with_same_creator": "1186"}, ["Creator linked to 1,186 scam coins"], []),
+                ({"honeypot_with_same_creator": "1"}, [], ["Creator linked to 1 scam coin"]),
+                ({"sell_tax": "0.04"}, [], []), ({"sell_tax": "0.05"}, [], ["5% tax when you sell"]),
+                ({"sell_tax": "0.2"}, ["20% tax when you sell"], []),
+                ({"holders": wallet(0.79)}, ["One wallet holds 79%"], []), ({"holders": wallet(0.2)}, [], ["One wallet holds 20%"]),
+                ({"holders": wallet(1.0)}, [], []), ({"holders": wallet(0.9, is_contract=1)}, [], []), ({"holders": wallet(0.9, tag="PancakeV2")}, [], []),
+                ({"holders": wallet(0.9, address="0x000000000000000000000000000000000000dEaD")}, [], []),
+                ({"lp_holders": wallet(0.9)}, [], ["Liquidity not locked"]), ({"lp_holders": wallet(0.9, is_locked=1)}, [], []),
+                ({"is_open_source": "0", "is_mintable": "1"}, [], ["More coins can be created", "Code is hidden"])):
+            self.assertEqual(bot.goplus_flags({**clean, **change}), (serious, minor), change)
+        for junk in (None, [], {}, {"is_honeypot": "0", "holder_count": "0", "holders": None}):
+            self.assertIsNone(bot.goplus_flags(junk))
+
+
 class FakeApi(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -206,6 +236,13 @@ class FakeApi(BaseHTTPRequestHandler):
         kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
+        if self.path.endswith("/report/summary"):
+            return self.reply(200, s.rugcheck)
+        if kind == "IsHoneypot?address=" + self.path.split("address=")[-1]:
+            return self.reply(404 if s.honeypot is None else 200, {"honeypotResult": {"isHoneypot": s.honeypot}})
+        if kind == "token_security":
+            address = self.path.split("contract_addresses=")[1]
+            return self.reply(200, {"result": {address.lower(): s.goplus}})
         if kind == "latest":
             return self.reply(200, {"pairs": s.search})
         if self.path.endswith("/new_pools"):
@@ -245,6 +282,8 @@ class EndToEnd(unittest.TestCase):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
         self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
+        self.api.honeypot = None
+        self.api.rugcheck, self.api.goplus = {"score": 1, "risks": []}, {"holder_count": "9"}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
         self.api.batch = self.api.full = {}
@@ -256,6 +295,8 @@ class EndToEnd(unittest.TestCase):
         self.state = Path(folder.name) / "alerted_coins.json"
         base = f"http://127.0.0.1:{self.api.server_port}"
         for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "GECKO_API", base),
+                      mock.patch.object(bot, "RUGCHECK_API", base), mock.patch.object(bot, "GOPLUS_API", base),
+                      mock.patch.object(bot, "HONEYPOT_API", base),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
                       mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", "DISCORD_WEBHOOK_LAUNCHED": ""}),
@@ -430,6 +471,49 @@ class EndToEnd(unittest.TestCase):
         self.api.full = {**self.api.batch, "solana/Old": [coins["Old"], pair("Old", liquidity=1, age_hours=900)]}
         self.run_bot("--new")
         self.assertEqual(self.api.posts, [])
+
+    def test_red_flags_block_new_coins_but_only_mark_bigger_ones(self):
+        self.api.rugcheck = {"score": 9, "risks": [{"name": "Creator history of rugged tokens", "level": "danger"}]}
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": a} for a in ("Scout", "Heads")]
+        self.api.new = {"solana": [self.new_pool("solana", "New", 20)]}
+        self.api.batch = self.api.full = {"solana/New": [self.launch("New")], "solana/Heads": [pair("Heads")],
+                                          "solana/Scout": [pair("Scout", h1=300, age_hours=5)]}
+        self.run_bot("--new")
+        self.assertIn("Blocked solana:New", self.log)
+        self.run_bot()
+        self.assertIn("Blocked solana:Scout", self.log)
+        self.assertEqual(len(self.api.posts), 1)
+        self.assertIn("RED FLAGS: Creator history", self.api.posts[0]["embeds"][0]["description"])
+        self.api.rugcheck = None  # no data must not block
+        self.run_bot("--new")
+        self.assertIn("no data yet", self.api.posts[1]["embeds"][0]["description"])
+
+    def test_sell_simulation_is_combined_with_goplus(self):
+        token = metrics(chain="bnb", address=self.A)
+        for goplus, honeypot, want in (({"holder_count": "9"}, None, ([], [])), (None, None, None), (None, False, ([], [])),
+                                       (None, True, ([bot.CANNOT_SELL], [])),
+                                       ({"is_honeypot": "1", "is_mintable": "1"}, True, ([bot.CANNOT_SELL], ["More coins can be created"]))):
+            self.api.goplus, self.api.honeypot = goplus, honeypot
+            self.assertEqual(bot.scam_check(token), want)
+        self.api.broken = {"token_security"}
+        self.assertIsNone(bot.scam_check({**token, "chain": "monad"}))  # the sell simulation does not cover Monad
+
+    def test_profit_milestones_are_sent_once_each(self):
+        def at(price, **changes):
+            self.serve(pair(self.A, h1=12, priceUsd=str(price), txns={"h1": {"buys": 50, "sells": 30}}, **changes))
+            self.run_bot()
+        at(1)
+        at(1.9)
+        self.assertEqual(len(self.api.posts), 1)
+        at(1000, liquidity={"usd": 500})  # fake price without liquidity
+        self.assertNotIn("UP SINCE ALERT", self.api.posts[-1]["content"])
+        self.state.unlink()
+        self.api.posts.clear()
+        for price in (1, 2, 2.5, 6, 3, 2):
+            at(price)
+        self.assertEqual([p["content"].split(":")[0] for p in self.api.posts],
+                         ["👀 HEADS UP", "📈 UP SINCE ALERT", "📈 UP SINCE ALERT"])
+        self.assertIn("Up 6.0x since the alert ($1.000 → $6.000)", self.api.posts[2]["embeds"][0]["description"])
 
     def test_launched_alerts_use_their_own_channel(self):
         second = bot.os.environ["DISCORD_WEBHOOK"] + "2"

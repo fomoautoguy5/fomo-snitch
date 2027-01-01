@@ -45,6 +45,7 @@ GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": 
 # Tiers are checked in number order. Later additions come after the original four.
 DANGER = 0
 GRADUATED = 6
+PROFIT = 8
 LAUNCHED = 7  # found by the separate --new scan, never by classify()
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
@@ -54,6 +55,7 @@ TIERS = {
     4: ("👀 HEADS UP", 0xF1C40F),
     5: ("⚡ BREAKOUT", 0x9B59B6),
     GRADUATED: ("🎓 GRADUATED (HIGH RISK)", 0xE67E22),
+    PROFIT: ("📈 UP SINCE ALERT", 0x1ABC9C),
     LAUNCHED: ("🆕 JUST LAUNCHED (EXTREME RISK)", 0x95A5A6),
 }
 MEANINGS = {  # top of each alert: (why it fired, what to check)
@@ -69,12 +71,14 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
         "An early nudge, not a strong signal. Watch if it keeps climbing first."),
     5: ("Jumped 25%+ in 1h with more buys than sells.",
         "Big jumps often pull back. Check if it's still rising or already falling."),
+    PROFIT: ("A coin you were alerted about has gone up a lot since then.",
+             "If you hold it, decide if you want to take some profit. It can drop just as fast."),
     LAUNCHED: ("Under an hour old, going up, and people are still buying it.",
                "Most new coins die or are scams. Check you can sell it, and who holds the most."),
     GRADUATED: ("Just moved from its launchpad to open trading, and it's pumping.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
 }
-SEND_ORDER = (DANGER, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most important first
+SEND_ORDER = (DANGER, PROFIT, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -87,6 +91,14 @@ NEW_MAX_ALERTS = 2      # per scan, most traded first
 GECKO_PAUSE = 10        # seconds between requests; GeckoTerminal blocks faster use
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
+MILESTONES = (2, 5, 10)  # times the alert price; each is sent once
+
+RUGCHECK_API = "https://api.rugcheck.xyz/v1"   # free scam checks for Solana
+GOPLUS_API = "https://api.gopluslabs.io/api/v1"  # free scam checks for the other chains, about 5 a minute
+HONEYPOT_API = "https://api.honeypot.is/v2"    # free; simulates selling the coin
+EVM_CHAIN_IDS = {"ethereum": 1, "bnb": 56, "base": 8453, "monad": 143}
+HONEYPOT_CHAINS = ("ethereum", "bnb", "base")
+BLOCKED_TIERS = (3, GRADUATED, LAUNCHED)  # new coins with a serious red flag are not alerted at all
 COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
 DANGER_H1 = -25         # percent price change in 1 hour
 DANGER_LIQUIDITY = 0.6  # 60% or less of the liquidity at the alert (a 40% loss)
@@ -258,6 +270,15 @@ def graduated_hours(chain, pairs, now):
     return (now - min(opened) / 1000) / 3600
 
 
+def social_names(pair):
+    """Names only. The links are supplied by strangers, so they are not repeated in alerts."""
+    rows = dig(pair, "info", "socials")
+    kinds = {str(dig(row, "type")).lower() for row in rows} if isinstance(rows, list) else set()
+    names = [name for kind, name in (("twitter", "X"), ("telegram", "Telegram"), ("discord", "Discord"), ("tiktok", "TikTok"))
+             if kind in kinds]
+    return ", ".join(names + (["Website"] if dig(pair, "info", "websites") else [])) or "None listed"
+
+
 def summarize(chain, pairs, now, complete=True):
     """Metrics from the most liquid pair; age from the oldest known pair.
 
@@ -275,6 +296,8 @@ def summarize(chain, pairs, now, complete=True):
         "symbol": str(dig(best, "baseToken", "symbol") or "UNKNOWN"),
         "price": num(dig(best, "priceUsd")),
         "liquidity": num(dig(best, "liquidity", "usd")),
+        "market_cap": num(dig(best, "marketCap")) or num(dig(best, "fdv")),
+        "socials": social_names(best),
         "volume24": num(dig(best, "volume", "h24")),
         "volume1": num(dig(best, "volume", "h1")),
         "h1": num(dig(best, "priceChange", "h1")),
@@ -434,6 +457,112 @@ def copycat_text(others, bigger):
     return f"🪞 {coins(others, 'smaller')}. Match the address"
 
 
+def profit_step(entry, t):
+    """Return the highest new milestone this coin has reached since its alert, or None."""
+    before = num(entry.get("price"))
+    # Without real liquidity and sellers, a huge price is usually fake.
+    tradable = t["on_launchpad"] or (t["liquidity"] or 0) >= 10_000
+    if not before or not t["price"] or not tradable or (t["sells"] or 0) < 20:
+        return None
+    reached = [m for m in MILESTONES if t["price"] >= m * before and m > (num(entry.get("milestone")) or 0)]
+    return max(reached, default=None)
+
+
+# ---------- Scam check ----------
+
+CANNOT_SELL = "You may not be able to sell it"
+
+
+def scam_check(t):
+    """Return (serious red flags, smaller warnings), or None when there is no data."""
+    def load(url):
+        try:
+            return request_json(url, attempts=2, timeout=15)
+        except Exception as err:
+            if getattr(err, "code", None) != 404:  # 404 only means the coin is not covered yet
+                print(f"WARNING: scam check failed: {type(err).__name__} {getattr(err, 'code', None) or ''}")
+            return None
+
+    address = t["address"]
+    if t["chain"] == "solana":
+        return rugcheck_flags(load(f"{RUGCHECK_API}/tokens/{address}/report/summary"))
+    chain_id = EVM_CHAIN_IDS[t["chain"]]
+    flags = goplus_flags(dig(load(f"{GOPLUS_API}/token_security/{chain_id}?contract_addresses={address}"), "result", address.lower()))
+    if t["chain"] in HONEYPOT_CHAINS:
+        trapped = dig(load(f"{HONEYPOT_API}/IsHoneypot?address={address}&chainID={chain_id}"), "honeypotResult", "isHoneypot")
+        if isinstance(trapped, bool):
+            serious, minor = flags or ([], [])
+            if trapped and CANNOT_SELL not in serious:
+                serious = [CANNOT_SELL, *serious]
+            flags = serious, minor
+    return flags
+
+
+def rugcheck_flags(report):
+    risks = dig(report, "risks")
+    if not isinstance(report, dict) or "score" not in report or not isinstance(risks, (list, type(None))):
+        return None
+    serious, minor = [], []
+    for risk in risks or []:
+        name = re.sub(r"[^A-Za-z0-9 %.,()-]", "", str(dig(risk, "name")))[:50]
+        if "LP Unlocked" in name:
+            minor.append("Liquidity not locked")
+        elif name.startswith(("Low Liquidity", "Low amount of LP", "Copycat")):
+            continue  # already covered by the bot's own checks
+        else:
+            (serious if dig(risk, "level") == "danger" else minor).append(name)
+    return list(dict.fromkeys(serious)), list(dict.fromkeys(minor))
+
+
+def goplus_flags(data):
+    if not isinstance(data, dict):
+        return None
+    serious, minor = [], []
+    yes = lambda key: str(data.get(key)) == "1"
+    tax = num(data.get("sell_tax")) or 0
+    scams = num(data.get("honeypot_with_same_creator")) or 0
+    if yes("is_honeypot") or yes("cannot_sell_all"):
+        serious.append(CANNOT_SELL)
+    if scams > 0:
+        # A single link is weak evidence; large, established coins can have one.
+        (serious if scams > 1 else minor).append(f"Creator linked to {scams:,.0f} scam coin{'' if scams == 1 else 's'}")
+    if tax >= 0.05:
+        (serious if tax >= 0.2 else minor).append(f"{tax * 100:.0f}% tax when you sell")
+
+    def biggest_wallet(key):
+        # Contracts, locks and burn addresses are not a person who can dump.
+        rows = data.get(key) if isinstance(data.get(key), list) else []
+        return max((num(dig(r, "percent")) or 0 for r in rows
+                    if not dig(r, "tag") and str(dig(r, "is_contract")) != "1" and str(dig(r, "is_locked")) != "1"
+                    and not str(dig(r, "address")).lower().endswith(("dead", "000000"))), default=0)
+
+    top = biggest_wallet("holders")
+    if 0.2 <= top < 0.98:  # nearly 100% means the data is from before trading started
+        (serious if top >= 0.5 else minor).append(f"One wallet holds {top * 100:.0f}%")
+    if biggest_wallet("lp_holders") >= 0.5:
+        minor.append("Liquidity not locked")
+    for key, text in (("hidden_owner", "Hidden owner"), ("transfer_pausable", "Trading can be paused"),
+                      ("is_mintable", "More coins can be created")):
+        if yes(key):
+            minor.append(text)
+    if str(data.get("is_open_source")) == "0":
+        minor.append("Code is hidden")
+    if not serious and not minor and not num(data.get("holder_count")):
+        return None  # GoPlus has not finished looking at this coin
+    return serious, minor
+
+
+def scam_line(flags):
+    if flags is None:
+        return "🛡️ Scam check: no data yet, be extra careful"
+    serious, minor = flags
+    if serious:
+        return f"**🚩 RED FLAGS: {', '.join((serious + minor)[:4])}**"
+    if minor:
+        return f"⚠️ Scam check: {', '.join(minor[:4])}"
+    return "🛡️ Scam check: no red flags found (not a guarantee)"
+
+
 # ---------- State ----------
 
 def load_state(path=None):
@@ -565,11 +694,13 @@ def build_message(t, tier, upgraded=False, reason=None, warning=None):
                 field("Token", symbol),
                 field("Chain", t["chain"]),
                 field("Liquidity", money(t["liquidity"])),
+                field("Market cap", money(t.get("market_cap"))),
                 field("24h volume", money(t["volume24"])),
                 field("1h change", percent(t["h1"])),
                 field("6h change", percent(t["h6"])),
                 field("1h buys / sells", f"{count(t['buys'])} / {count(t['sells'])}"),
                 field("Age", age_text(t["age_hours"])),
+                field("Socials", t.get("socials") or "None listed"),
                 field("Contract address", f"`{t['address']}`", False),
                 field("Open in fomo", link, False),
             ],
@@ -586,7 +717,7 @@ def send_test(webhook):
         "liquidity": 123_456, "volume24": 654_321, "h1": 12.3, "h6": 4.5, "h24": 6.7,
         "buys": 20, "sells": 10, "buys5": 9, "sells5": 4, "age_hours": 72,
     }
-    message = build_message(example, 4, warning=copycat_text(3, 1))
+    message = build_message(example, 4, warning=f"{copycat_text(3, 1)}\n{scam_line(([], ['Liquidity not locked']))}")
     message["allowed_mentions"] = {"parse": []}  # a test should not ping the server
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
@@ -607,8 +738,8 @@ def deliver(alerts, state, webhook, dry_run):
         if dry_run:
             print(json.dumps(message, indent=2, ensure_ascii=False))
             continue
-        # A DANGER alert goes to the channel that had the coin's first alert.
-        launched = LAUNCHED in (tier, dig(state.get(key), "tier") if tier == DANGER else None)
+        # A follow-up alert goes to the channel that had the coin's first alert.
+        launched = LAUNCHED in (tier, dig(state.get(key), "tier") if tier in (DANGER, PROFIT) else None)
         url = launched_webhook(webhook) if launched else webhook
         if url in down:
             continue
@@ -628,18 +759,25 @@ def deliver(alerts, state, webhook, dry_run):
         sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if tier == DANGER:
             state[key]["danger_at"] = sent_at
+        elif tier == PROFIT:
+            state[key]["milestone"] = profit_step(state[key], token)
         else:
             state[key] = {
                 "symbol": token["symbol"],
                 "tier": tier,
                 "tier_name": TIERS[tier][0].split(" ", 1)[1],
                 "liquidity": token["liquidity"],
+                "price": token["price"],
                 "alerted_at": sent_at,
             }
         save_state(state)
         sent += 1
         time.sleep(0.5)
     return sent, failed
+
+
+def warnings(t, scanned_pairs, flags):
+    return "\n".join(filter(None, [copycat_warning(t, scanned_pairs), scam_line(flags)]))
 
 
 # ---------- Brand-new coins ----------
@@ -716,12 +854,16 @@ def scan_new_coins(webhook, dry_run):
     alerts = []
     for key, token in passed:
         if len(alerts) < NEW_MAX_ALERTS and name_key(token["symbol"]) not in names:
+            flags = scam_check(token)
+            if flags and flags[0]:
+                print(f"Blocked {key}: {', '.join(flags[0])}")
+                continue
             names.add(name_key(token["symbol"]))
             note = f"🆕 Launched {token['age_hours'] * 60:.0f} minutes ago, {money(token['volume1'])} traded in 1h"
             if token["on_launchpad"]:
                 note += "\n🐣 Still on its launchpad, not in open trading yet"
             alerts.append((LAUNCHED, key, token, build_message(
-                token, LAUNCHED, reason=note, warning=copycat_warning(token, []))))
+                token, LAUNCHED, reason=note, warning=warnings(token, [], flags))))
     sent, failed = deliver(alerts, state, webhook, dry_run)
     print(f"Watching {len(known)} new coins, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
@@ -765,15 +907,24 @@ def main():
                 alerts.append((DANGER, key, token, build_message(
                     token, DANGER, reason=reason, warning=copycat_warning(token, scanned_pairs))))
                 continue
+            step = profit_step(entry, token)
+            if step:
+                note = f"📈 Up {token['price'] / entry['price']:.1f}x since the alert ({price_text(entry['price'])} → {price_text(token['price'])})"
+                alerts.append((PROFIT, key, token, build_message(token, PROFIT, reason=note)))
+                continue
         tier = classify(token)
         if tier is None:
             continue
         matched += 1
         previous = dig(entry, "tier")
         if should_alert(tier, previous):
+            flags = scam_check(token)
+            if tier in BLOCKED_TIERS and flags and flags[0]:
+                print(f"Blocked {key}: {', '.join(flags[0])}")
+                continue
             note = graduated_note(token) if tier == GRADUATED else None
             alerts.append((tier, key, token, build_message(
-                token, tier, previous is not None, note, copycat_warning(token, scanned_pairs))))
+                token, tier, previous is not None, note, warnings(token, scanned_pairs, flags))))
     alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
 
     sent, failed = deliver(alerts, state, webhook, dry_run)
