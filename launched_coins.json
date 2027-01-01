@@ -1319,6 +1319,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Gv9WncZFRqoiGV8JDZDnUdbTabkVRHrmvNPrXgXCpump": {
+    "alerted_at": "2027-01-01T17:41:18+00:00",
+    "liquidity": null,
+    "price": 1.12e-05,
+    "stats": {
+      "age_hours": 0.1731094272931417,
+      "buys": 1161.0,
+      "h1": 443.0,
+      "on_launchpad": true,
+      "sells": 996.0,
+      "volume1": 59525.41
+    },
+    "symbol": "SAMO",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:H28WBMArxNAx4ZMKFagxh2n9H6JqTcTL4ELfyZW4pump": {
     "alerted_at": "2027-01-01T13:44:45+00:00",
     "liquidity": null,
