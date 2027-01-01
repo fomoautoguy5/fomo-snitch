@@ -164,6 +164,14 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:8XHaV9QayR7TuznHmPRwJe98JrZXTeW1iyqu9fRTUc55": {
+    "alerted_at": "2027-01-01T03:02:58+00:00",
+    "liquidity": 127188.43,
+    "price": 7.784e-05,
+    "symbol": "NASA bill",
+    "tier": 5,
+    "tier_name": "BREAKOUT"
+  },
   "solana:9BRD2sCkCXzuDgwiPmvncjkX41ujRp4PK1Yms6c3pump": {
     "alerted_at": "2027-01-01T01:37:12+00:00",
     "danger_at": "2027-01-01T02:35:18+00:00",
@@ -246,6 +254,7 @@
   },
   "solana:HXLdwdsXc2TTchnYvFoKDsNU6V7Er8WGPUEApwNit1bb": {
     "alerted_at": "2027-01-01T03:00:42+00:00",
+    "danger_at": "2027-01-01T03:02:57+00:00",
     "liquidity": 23490.25,
     "price": 0.0001931,
     "symbol": "MOONCOIN",
