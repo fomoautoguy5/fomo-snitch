@@ -13,6 +13,14 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "base:0x6a4a961618274d185ba3773aba749b1e7fe922bd": {
+    "alerted_at": "2027-01-01T03:56:12+00:00",
+    "liquidity": 58478.35,
+    "price": 0.0001087,
+    "symbol": "QUADRA",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "base:0x776b26eb5805a21d6f87179a1f6a1a4d99bc9f39": {
     "alerted_at": "2027-01-01T02:52:18+00:00",
     "liquidity": 2078743.84,
@@ -69,6 +77,7 @@
   },
   "bnb:0x602eb4acb9497fcb1bbaca888c8ea1b05991ff2b": {
     "alerted_at": "2027-01-01T03:52:39+00:00",
+    "danger_at": "2027-01-01T03:54:11+00:00",
     "liquidity": 30601.36,
     "price": 0.0001506,
     "symbol": "\u5929\u79e4\u5ea7\u5e01\ud83d\udca5",
@@ -118,6 +127,14 @@
     "danger_at": "2027-01-01T02:35:17+00:00",
     "liquidity": 38126.05,
     "symbol": "RAT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:3GAmijjvR5ALoGahLVwsG2K4iXJcKGUAArNe5uPkpump": {
+    "alerted_at": "2027-01-01T03:56:13+00:00",
+    "liquidity": null,
+    "price": 4.319e-06,
+    "symbol": "OWNER",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -234,6 +251,7 @@
   },
   "solana:9uq3MujaZqoqdxypchw4H6DYfCMk4vwfzeA6VVeR39tC": {
     "alerted_at": "2027-01-01T03:50:36+00:00",
+    "danger_at": "2027-01-01T03:54:12+00:00",
     "liquidity": 17701.85,
     "price": 6.488e-05,
     "symbol": "2027",
@@ -341,6 +359,14 @@
     "symbol": "SF",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:FS7C6YPsySbkwmKqvYo5ufU1xhidtcQbBE8yoLnkWGgo": {
+    "alerted_at": "2027-01-01T03:54:13+00:00",
+    "liquidity": 22262.91,
+    "price": 0.0001846,
+    "symbol": "SANCTUARY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:Fa8S59jdbvghWqrvQ1a4TdnVVQ7v3QbMFrf5hUyWde6p": {
     "alerted_at": "2027-01-01T03:25:17+00:00",
