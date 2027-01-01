@@ -2209,6 +2209,7 @@
   "solana:8vTwtkcvWpZn4sp9575Bj7SJVaV7WApEHip3EGcopump": {
     "alerted_at": "2027-01-01T13:03:17+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 1.64e-05,
     "stats": {
       "age_hours": 0.775876948038737,
