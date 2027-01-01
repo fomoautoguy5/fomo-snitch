@@ -942,6 +942,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:5HX7D7aJUBEzRRHpQh5KY5auvzsJaWE4P7tDMnwspump": {
+    "alerted_at": "2027-01-01T15:50:30+00:00",
+    "liquidity": 13587.86,
+    "price": 4.944e-05,
+    "stats": {
+      "age_hours": 0.24737572378582426,
+      "buys": 1614.0,
+      "h1": 91.79,
+      "on_launchpad": false,
+      "sells": 1126.0,
+      "volume1": 51827.87
+    },
+    "symbol": "DEX",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
     "alerted_at": "2027-01-01T08:09:34+00:00",
     "danger_at": "2027-01-01T08:17:19+00:00",
@@ -1073,6 +1089,23 @@
     "symbol": "POPCAT",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "solana:7HZAKaAAqJCpigaSrLuPGA4cgVqLrRLodm4K38B8Er4": {
+    "alerted_at": "2027-01-01T15:50:28+00:00",
+    "liquidity": 57817.34,
+    "price": 7.577e-05,
+    "stats": {
+      "age_hours": 0.767653501563602,
+      "buys": 2082.0,
+      "h1": 387.0,
+      "on_launchpad": false,
+      "sells": 769.0,
+      "volume1": 161446.9
+    },
+    "symbol": "AINN",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T15:50:28+00:00"
   },
   "solana:7NgdKANt4HV5TKFfmyx3d2aZ45MjsWAB4xwBmmFnpump": {
     "alerted_at": "2027-01-01T11:28:34+00:00",
