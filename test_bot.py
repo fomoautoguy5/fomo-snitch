@@ -1,6 +1,6 @@
 """Offline tests: python -m unittest -v
 
-A local server stands in for DexScreener and Discord, so nothing real is contacted.
+A local server stands in for DexScreener, GeckoTerminal and Discord, so nothing real is contacted.
 """
 
 import contextlib
@@ -45,21 +45,21 @@ class Tiers(unittest.TestCase):
             {"liquidity": 249_999}, {"volume24": 999_999}, {"h1": 24.9}, {"h1": 120.1}, {"h6": 0}, {"buys": 14}])
 
     def test_early_scout(self):
-        base = metrics(liquidity=75e3, volume24=None, h1=25, h6=None, h24=None, buys=20, age_hours=23.9)
+        base = metrics(liquidity=40e3, volume24=None, h1=25, h6=None, h24=None, buys=15, age_hours=23.9)
         self.check(base, 3, [{"h1": 5000}], [
-            {"age_hours": 24}, {"liquidity": 74_999}, {"h1": 24.9}, {"buys": 19}, {"buys": 0, "sells": 0}])
+            {"age_hours": 24}, {"liquidity": 39_999}, {"h1": 24.9}, {"buys": 14}, {"buys": 0, "sells": 0}])
 
     def test_heads_up(self):
-        base = metrics(liquidity=100e3, volume24=250e3, h1=10, h6=None, h24=None, age_hours=None)
+        base = metrics(liquidity=50e3, volume24=100e3, h1=10, h6=None, h24=None, age_hours=None)
         self.check(base, 4, [{"h1": 25}], [
-            {"liquidity": 99_999}, {"volume24": 249_999}, {"h1": 9.9}, {"h1": 25.1}, {"buys": 10}])
+            {"liquidity": 49_999}, {"volume24": 99_999}, {"h1": 9.9}, {"h1": 25.1}, {"buys": 10}])
 
     def test_breakout(self):
-        base = metrics(liquidity=100e3, volume24=250e3, h1=40, h6=None, h24=None, buys=15, age_hours=72)
-        self.check(base, 5, [{"h1": 120}, {"h1": 25.1}, {"age_hours": None}], [
-            {"liquidity": 99_999}, {"volume24": 249_999}, {"h1": 24.9}, {"h1": 120.1}, {"buys": 14}])
+        base = metrics(liquidity=50e3, volume24=100e3, h1=40, h6=None, h24=None, buys=115, sells=100, age_hours=72)
+        self.check(base, 5, [{"h1": 200}, {"h1": 25.1}, {"age_hours": None}], [
+            {"liquidity": 49_999}, {"volume24": 99_999}, {"h1": 24.9}, {"h1": 200.1}, {"buys": 114}])
         self.assertEqual(bot.classify({**base, "h1": 25}), 4)  # the original tiers win ties
-        self.assertEqual(bot.classify({**base, "age_hours": 5, "buys": 20}), 3)
+        self.assertEqual(bot.classify({**base, "age_hours": 5, "buys": 150}), 3)
 
     def test_graduated(self):
         base = metrics(liquidity=20e3, volume24=None, volume1=25e3, h1=10, h6=None, h24=None,
@@ -201,6 +201,8 @@ class FakeApi(BaseHTTPRequestHandler):
         kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
+        if kind == "networks":
+            return self.reply(200, {"data": s.trending.get(self.path.split("/")[2], [])})
         if kind == "token-boosts":
             return self.reply(200, s.boosts)
         if kind in ("token-profiles", "community-takeovers"):
@@ -233,6 +235,7 @@ class EndToEnd(unittest.TestCase):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
         self.api.paths, self.api.posts, self.api.attempts = [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
+        self.api.trending = {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
         self.api.batch = self.api.full = {}
         threading.Thread(target=self.api.serve_forever, args=(0.02,), daemon=True).start()
@@ -242,7 +245,8 @@ class EndToEnd(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.state = Path(folder.name) / "alerted_coins.json"
         base = f"http://127.0.0.1:{self.api.server_port}"
-        for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "STATE_FILE", self.state),
+        for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "GECKO_API", base),
+                      mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook"}),
                       mock.patch.object(bot.time, "sleep")):
             patch.start()
@@ -303,7 +307,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(self.api.posts), 1)
 
     def test_total_outage_is_an_error(self):
-        for broken in ({"token-boosts", "token-profiles", "community-takeovers"}, {"tokens", "token-pairs"}):
+        for broken in ({"token-boosts", "token-profiles", "community-takeovers", "networks"}, {"tokens", "token-pairs"}):
             self.api.broken = broken
             with self.assertRaises(RuntimeError):
                 self.run_bot()
@@ -326,6 +330,22 @@ class EndToEnd(unittest.TestCase):
         self.api.broken = {"token-boosts"}
         self.assertEqual(self.run_bot(), 0)
         self.assertEqual(len(self.api.posts), 2)
+
+    def test_trending_coins_are_found_once_and_junk_is_ignored(self):
+        row = lambda token_id: {"relationships": {"base_token": {"data": {"id": token_id}}}}
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Both"}]
+        self.api.trending = {"solana": [row("solana_Both"), row("solana_New"), row("solana_New"), row("solana_../evil"),
+                                        row(None), row("nounderscore"), {}, None],
+                             "bsc": [row(f"bsc_{self.A}")]}
+        self.api.batch = self.api.full = {"solana/Both": [pair("Both")], "solana/New": [pair("New")],
+                                          f"bsc/{self.A}": [pair(self.A)]}
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 3)
+        self.assertIn("bnb=1, solana=2", self.log)
+        self.api.broken = {"token-boosts", "token-profiles", "community-takeovers"}
+        self.assertEqual(self.run_bot(), 0)  # either site can be down
+        self.api.broken = {"networks"}
+        self.assertEqual(self.run_bot(), 0)
 
     def saved(self):
         return json.loads(self.state.read_text(encoding="utf-8"))[f"bnb:{self.A.lower()}"]

@@ -1,4 +1,4 @@
-"""fomo-snitch: DexScreener -> Discord token alerts.
+"""fomo-snitch: DexScreener + GeckoTerminal -> Discord token alerts.
 
 Alerts only: no wallet, no trading, no AI calls. Standard library only.
 
@@ -32,6 +32,11 @@ FOMO_TO_DEX = {"bnb": "bsc"}
 FOMO_CHAINS = {"solana", "base", "bnb", "ethereum", "monad"}
 
 COIN_LISTS = ("token-boosts/latest", "token-boosts/top", "token-profiles/latest", "community-takeovers/latest")
+
+# DexScreener's lists are mostly small promoted coins, so also check what is really being traded.
+# GeckoTerminal only finds the coins; every number still comes from DexScreener.
+GECKO_API = "https://api.geckoterminal.com/api/v2"
+GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": "eth", "monad": "monad"}
 
 # Tiers are checked in number order. Later additions come after the original four.
 DANGER = 0
@@ -113,8 +118,15 @@ def token_key(chain, address):
 # ---------- DexScreener ----------
 
 def fetch_active_tokens():
-    """Return {fomo_chain: [address, ...]} from every DexScreener coin list."""
+    """Return {fomo_chain: [address, ...]} from every coin list."""
     tokens, seen, failures = {}, set(), 0
+
+    def add(chain, address):
+        if (chain in FOMO_CHAINS and isinstance(address, str) and re.fullmatch(r"[A-Za-z0-9]+", address)
+                and token_key(chain, address) not in seen):
+            seen.add(token_key(chain, address))
+            tokens.setdefault(chain, []).append(address)
+
     for name in COIN_LISTS:
         try:
             rows = request_json(f"{API}/{name}/v1")
@@ -123,16 +135,22 @@ def fetch_active_tokens():
             print(f"WARNING: {name} list failed: {err}")
             continue
         for row in rows if isinstance(rows, list) else []:
-            dex_chain, address = dig(row, "chainId"), dig(row, "tokenAddress")
-            if not isinstance(address, str) or not re.fullmatch(r"[A-Za-z0-9]+", address):
-                continue
-            chain = DEX_TO_FOMO.get(dex_chain, dex_chain)
-            if chain not in FOMO_CHAINS or token_key(chain, address) in seen:
-                continue
-            seen.add(token_key(chain, address))
-            tokens.setdefault(chain, []).append(address)
-    if failures == len(COIN_LISTS):
-        raise RuntimeError("every DexScreener coin list failed")
+            dex_chain = dig(row, "chainId")
+            add(DEX_TO_FOMO.get(dex_chain, dex_chain), dig(row, "tokenAddress"))
+    for chain, network in GECKO_NETWORKS.items():
+        try:
+            # One attempt: the free limit is low, and the next run is only minutes away.
+            rows = dig(request_json(f"{GECKO_API}/networks/{network}/trending_pools?duration=1h", attempts=1), "data")
+        except Exception as err:
+            failures += 1
+            print(f"WARNING: {chain} trending list failed: {err}")
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            # IDs look like "solana_<address>".
+            token_id = dig(row, "relationships", "base_token", "data", "id")
+            add(chain, token_id.partition("_")[2] if isinstance(token_id, str) else None)
+    if failures == len(COIN_LISTS) + len(GECKO_NETWORKS):
+        raise RuntimeError("every coin list failed")
     return tokens
 
 
@@ -265,14 +283,14 @@ def classify(t):
             and traded and buys >= 1.5 * sells):
         return 2
     if (age is not None and age < 24
-            and at_least("liquidity", 75_000) and at_least("h1", 25)
-            and traded and buys >= 2 * sells):
+            and at_least("liquidity", 40_000) and at_least("h1", 25)
+            and traded and buys >= 1.5 * sells):
         return 3
-    if (at_least("liquidity", 100_000) and at_least("volume24", 250_000)
+    if (at_least("liquidity", 50_000) and at_least("volume24", 100_000)
             and between("h1", 10, 25) and traded and buys > sells):
         return 4
-    if (at_least("liquidity", 100_000) and at_least("volume24", 250_000)
-            and between("h1", 25, 120) and traded and buys >= 1.5 * sells):
+    if (at_least("liquidity", 50_000) and at_least("volume24", 100_000)
+            and between("h1", 25, 200) and traded and buys >= 1.15 * sells):
         return 5
     if (t.get("graduated_hours") is not None and t["graduated_hours"] <= GRADUATED_HOURS
             and at_least("liquidity", 20_000) and at_least("volume1", 25_000) and at_least("h1", 10)
