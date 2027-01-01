@@ -182,7 +182,9 @@ def fetch_active_tokens():
         for row in rows if isinstance(rows, list) else []:
             dex_chain = dig(row, "chainId")
             add(DEX_TO_FOMO.get(dex_chain, dex_chain), dig(row, "tokenAddress"))
-    for chain, network, period in TRENDING_LISTS:
+    for position, (chain, network, period) in enumerate(TRENDING_LISTS):
+        if position >= 5:
+            time.sleep(GECKO_PAUSE)  # GeckoTerminal allows about five quick requests
         try:
             # One attempt: the free limit is low, and the next run is only minutes away.
             rows = dig(request_json(f"{GECKO_API}/networks/{network}/trending_pools?duration={period}", attempts=1), "data")
