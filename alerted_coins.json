@@ -150,6 +150,7 @@
   },
   "solana:25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump": {
     "alerted_at": "2027-01-01T05:47:19+00:00",
+    "danger_at": "2027-01-01T05:52:13+00:00",
     "liquidity": 11314.66,
     "price": 3.577e-05,
     "stats": {
