@@ -825,6 +825,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4b7GGGJdHuBXE2zPUNaAqddYZmzZxK8Yp2xMNNU1pump": {
+    "alerted_at": "2027-01-01T15:37:18+00:00",
+    "liquidity": 10299.51,
+    "price": 2.814e-05,
+    "stats": {
+      "age_hours": 0.15147387146949767,
+      "buys": 602.0,
+      "h1": 8.89,
+      "on_launchpad": false,
+      "sells": 624.0,
+      "volume1": 52906.19
+    },
+    "symbol": "HITLER",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
     "danger_at": "2027-01-01T03:35:14+00:00",
@@ -1461,6 +1477,7 @@
   },
   "solana:9X9pqJjgF12bo2fuforuWz7Cqi1QdXMZ5tX3SpDnpump": {
     "alerted_at": "2027-01-01T14:36:56+00:00",
+    "danger_at": "2027-01-01T15:37:16+00:00",
     "liquidity": 10364.59,
     "price": 3.017e-05,
     "stats": {
@@ -1848,6 +1865,7 @@
   },
   "solana:BqEaBBRVp3JUrJB4nnnSSdQx5fab3s83LNrdxyExpump": {
     "alerted_at": "2027-01-01T15:28:26+00:00",
+    "danger_at": "2027-01-01T15:37:17+00:00",
     "liquidity": null,
     "price": 1.133e-05,
     "stats": {
