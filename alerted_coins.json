@@ -595,6 +595,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump": {
+    "alerted_at": "2027-01-01T06:00:38+00:00",
+    "liquidity": 81334.31,
+    "price": 0.0009634,
+    "stats": {
+      "age_hours": 49.245514034297734,
+      "buys": 354.0,
+      "h1": 10.89,
+      "on_launchpad": false,
+      "sells": 351.0,
+      "volume1": 35274.29
+    },
+    "symbol": "AINN",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:mGutpEwWMtbuUbGfPx93ukcJAr9CW1jUHnEaYp8vazR": {
     "alerted_at": "2027-01-01T02:55:13+00:00",
     "danger_at": "2027-01-01T04:18:14+00:00",
