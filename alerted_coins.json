@@ -63,6 +63,7 @@
   },
   "bnb:0x31a29a0be2bcbb9ff6d04144f250001f1a757777": {
     "alerted_at": "2027-01-01T00:40:14+00:00",
+    "danger_at": "2027-01-01T04:32:15+00:00",
     "liquidity": 42775.57,
     "symbol": "\u4e09\u7f8a\u5f00\u6cf0",
     "tier": 3,
@@ -312,6 +313,7 @@
   },
   "solana:DRux3V5TJxEEVVzPEbBn5W8cG9cx9pztGvhfpu1wkqgU": {
     "alerted_at": "2027-01-01T04:30:18+00:00",
+    "danger_at": "2027-01-01T04:32:16+00:00",
     "liquidity": 15793.85,
     "price": 0.0001267,
     "symbol": "HACKTRON",
