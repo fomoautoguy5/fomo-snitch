@@ -199,6 +199,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:2zwsfKQvJo3BcdNmGjamuuvrs4h6r5tp9prm6tEEpump": {
+    "alerted_at": "2027-01-01T20:58:27+00:00",
+    "liquidity": null,
+    "price": 2.436e-06,
+    "stats": {
+      "age_hours": 0.18662136733531953,
+      "buys": 652.0,
+      "h1": 6.29,
+      "on_launchpad": true,
+      "sells": 575.0,
+      "volume1": 33851.94
+    },
+    "symbol": "SIMP",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:45z79KoRcNfMWftbfe8Nt21NFuWH87d3ospnBfjgpump": {
     "alerted_at": "2027-01-01T11:33:16+00:00",
     "liquidity": null,
