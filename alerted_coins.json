@@ -192,6 +192,7 @@
   },
   "solana:FP9XJsHbZW6q44zuSGjzLsJoA34QrsfFkg8ZHRboaLsd": {
     "alerted_at": "2027-01-01T01:24:04+00:00",
+    "danger_at": "2027-01-01T02:19:37+00:00",
     "liquidity": 93788.8,
     "symbol": "SF",
     "tier": 3,
