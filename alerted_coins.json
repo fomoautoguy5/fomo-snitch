@@ -1149,6 +1149,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7WQswMhYjmN9v9k9DWaySwqujPSpbyikdQLX5tk6pump": {
+    "alerted_at": "2027-01-01T16:04:21+00:00",
+    "liquidity": null,
+    "price": 4.118e-06,
+    "stats": {
+      "age_hours": 0.20473863608307308,
+      "buys": 828.0,
+      "h1": 79.76,
+      "on_launchpad": true,
+      "sells": 668.0,
+      "volume1": 38146.47
+    },
+    "symbol": "LEECH",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump": {
     "alerted_at": "2027-01-01T08:37:38+00:00",
     "danger_at": "2027-01-01T08:44:17+00:00",
@@ -2278,6 +2294,22 @@
     "danger_at": "2026-12-31T23:15:15+00:00",
     "liquidity": 34114.44,
     "symbol": "Optimi",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:DaCytW7UD5BqHYVcjCd2KtpEkRSkaNUWSj2UM1L8pump": {
+    "alerted_at": "2027-01-01T16:05:24+00:00",
+    "liquidity": 19637.95,
+    "price": 5.906e-05,
+    "stats": {
+      "age_hours": 13.308550375435088,
+      "buys": 266.0,
+      "h1": 31.88,
+      "on_launchpad": false,
+      "sells": 119.0,
+      "volume1": 23085.97
+    },
+    "symbol": "AGI",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
