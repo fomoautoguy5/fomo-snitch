@@ -391,6 +391,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7WQswMhYjmN9v9k9DWaySwqujPSpbyikdQLX5tk6pump": {
+    "alerted_at": "2027-01-01T16:04:21+00:00",
+    "liquidity": null,
+    "price": 4.118e-06,
+    "stats": {
+      "age_hours": 0.20473863608307308,
+      "buys": 828.0,
+      "h1": 79.76,
+      "on_launchpad": true,
+      "sells": 668.0,
+      "volume1": 38146.47
+    },
+    "symbol": "LEECH",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump": {
     "alerted_at": "2027-01-01T08:25:24+00:00",
     "liquidity": null,
