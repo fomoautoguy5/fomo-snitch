@@ -72,9 +72,11 @@ class Tiers(unittest.TestCase):
 
     def test_danger_limits(self):
         entry = {"liquidity": 100e3}
-        self.assertIsNone(bot.danger_reason(entry, metrics(h1=-24.9, liquidity=60_001)))
-        self.assertIn("25%", bot.danger_reason(entry, metrics(h1=-25)))
-        self.assertIn("40%", bot.danger_reason(entry, metrics(liquidity=60e3)))
+        self.assertIsNone(bot.danger_reason(entry, metrics(h1=-49.9, liquidity=50_001)))
+        self.assertIn("50%", bot.danger_reason(entry, metrics(h1=-50)))
+        self.assertIn("50%", bot.danger_reason(entry, metrics(liquidity=50e3)))
+        self.assertIsNone(bot.danger_reason({"price": 2}, metrics(price=1.01)))
+        self.assertIn("Price -50% since the alert", bot.danger_reason({"price": 2}, metrics(price=1)))
         self.assertIn("100%", bot.danger_reason(entry, metrics(liquidity=0)))
         self.assertIsNone(bot.danger_reason({}, metrics(h1=None, liquidity=None)))
 
@@ -642,7 +644,7 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("DANGER", self.api.posts[1]["content"])
 
     def test_upgrade_re_arms_danger(self):
-        for h1 in (12, -30, 40, -30):
+        for h1 in (12, -60, 40, -60):
             self.serve(pair(self.A, h1=h1))
             self.run_bot()
         self.assertEqual([p["content"].split(":")[0] for p in self.api.posts],

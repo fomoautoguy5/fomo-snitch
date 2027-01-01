@@ -100,8 +100,9 @@ EVM_CHAIN_IDS = {"ethereum": 1, "bnb": 56, "base": 8453, "monad": 143}
 HONEYPOT_CHAINS = ("ethereum", "bnb", "base")
 BLOCKED_TIERS = (3, GRADUATED, LAUNCHED)  # new coins with a serious red flag are not alerted at all
 COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
-DANGER_H1 = -25         # percent price change in 1 hour
-DANGER_LIQUIDITY = 0.6  # 60% or less of the liquidity at the alert (a 40% loss)
+DANGER_H1 = -50         # percent price change in 1 hour; smaller dips are normal for these coins
+DANGER_PRICE = 0.5      # half the price at the alert, for slower falls
+DANGER_LIQUIDITY = 0.5  # half the liquidity at the alert
 
 
 # ---------- HTTP ----------
@@ -402,6 +403,9 @@ def danger_reason(entry, t):
     reasons = []
     if t["h1"] is not None and t["h1"] <= DANGER_H1:
         reasons.append(f"📉 Price -{-t['h1']:.0f}% in 1h")
+    price = num(entry.get("price"))
+    if price and t.get("price") and t["price"] <= price * DANGER_PRICE:
+        reasons.append(f"📉 Price -{(1 - t['price'] / price) * 100:.0f}% since the alert")
     before = num(entry.get("liquidity"))
     if before and t["liquidity"] is not None and t["liquidity"] <= before * DANGER_LIQUIDITY:
         reasons.append(f"💧 Liquidity -{(1 - t['liquidity'] / before) * 100:.0f}% "
