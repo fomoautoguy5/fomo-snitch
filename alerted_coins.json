@@ -236,6 +236,14 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:E2LAf7eT1JVUArWd2xgx3qg6viW3Pj9kisRas2WtpZhH": {
+    "alerted_at": "2027-01-01T03:27:20+00:00",
+    "liquidity": 92922.69,
+    "price": 5.32e-05,
+    "symbol": "FCR",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EPcm5qw1RoMcqAE1854rTvthkY721yLXKqwB3ReKpump": {
     "alerted_at": "2027-01-01T01:32:40+00:00",
     "danger_at": "2027-01-01T02:15:18+00:00",
@@ -269,6 +277,14 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:FLvjhR2FJvj76i1TPtFPHh6yr8zPiB3xUGLgKYDvpump": {
+    "alerted_at": "2027-01-01T03:25:18+00:00",
+    "liquidity": 12329.13,
+    "price": 4.035e-05,
+    "symbol": "Primed",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:FP9XJsHbZW6q44zuSGjzLsJoA34QrsfFkg8ZHRboaLsd": {
     "alerted_at": "2027-01-01T01:24:04+00:00",
     "danger_at": "2027-01-01T02:19:37+00:00",
@@ -276,6 +292,14 @@
     "symbol": "SF",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:Fa8S59jdbvghWqrvQ1a4TdnVVQ7v3QbMFrf5hUyWde6p": {
+    "alerted_at": "2027-01-01T03:25:17+00:00",
+    "liquidity": 94464.22,
+    "price": 5.148e-05,
+    "symbol": "XIAOMEI",
+    "tier": 4,
+    "tier_name": "HEADS UP"
   },
   "solana:GUZoujddApQBhd5pUHcap5E5F8Kij6fNa5mpUBsausdi": {
     "alerted_at": "2027-01-01T02:02:24+00:00",
