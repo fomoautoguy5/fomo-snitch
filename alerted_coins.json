@@ -1743,6 +1743,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T07:39:18+00:00"
   },
+  "solana:ATw9623FG3m8WoPruYteWHQEkdrbaLboAeiZDHtDpump": {
+    "alerted_at": "2027-01-01T16:22:18+00:00",
+    "liquidity": 11164.71,
+    "price": 3.253e-05,
+    "stats": {
+      "age_hours": 0.16825333582030402,
+      "buys": 1091.0,
+      "h1": 15.16,
+      "on_launchpad": false,
+      "sells": 1089.0,
+      "volume1": 54397.98
+    },
+    "symbol": "Marty",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:AW8h9emmB9mAQtF1nv3wMxKcFXh9gHWyKxkHN7kBUDL5": {
     "alerted_at": "2027-01-01T13:48:30+00:00",
     "liquidity": 24321.99,
@@ -2281,6 +2297,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:D9gGtMzAm6ET22VDGngLWWaojtpTWu4nH59MYsYfXVwa": {
+    "alerted_at": "2027-01-01T16:19:41+00:00",
+    "liquidity": null,
+    "price": 4.003e-06,
+    "stats": {
+      "age_hours": 0.19230867756737602,
+      "buys": 478.0,
+      "h1": 129.0,
+      "on_launchpad": true,
+      "sells": 382.0,
+      "volume1": 26124.3
+    },
+    "symbol": "AIR",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DC9o2QStNGFrrt2DH4w4x1J5L6uYDnapSoaNdWBFpump": {
     "alerted_at": "2027-01-01T13:17:23+00:00",
     "danger_at": "2027-01-01T14:08:26+00:00",
@@ -2463,6 +2495,22 @@
     "symbol": "FART",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:EJsyKVi7WD8ZrtHZV9569npjcDF19r8Xf3DQuerKpump": {
+    "alerted_at": "2027-01-01T16:21:21+00:00",
+    "liquidity": null,
+    "price": 4.392e-06,
+    "stats": {
+      "age_hours": 0.4215262018971973,
+      "buys": 470.0,
+      "h1": 155.0,
+      "on_launchpad": true,
+      "sells": 376.0,
+      "volume1": 25062.99
+    },
+    "symbol": "BCRAFT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:EMxeNakJfZuKnKzACeJZxK2C31N4thyjq34Mspdvg2TE": {
     "alerted_at": "2027-01-01T06:45:36+00:00",
