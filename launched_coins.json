@@ -903,6 +903,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:AtoNnKErouWFZHhyLm9otwa9rW4doY9xyStubSHpump": {
+    "alerted_at": "2027-01-01T22:39:18+00:00",
+    "liquidity": null,
+    "price": 4.725e-06,
+    "stats": {
+      "age_hours": 0.18801019145382775,
+      "buys": 1194.0,
+      "h1": 53.6,
+      "on_launchpad": true,
+      "sells": 966.0,
+      "volume1": 58099.69
+    },
+    "symbol": "FISH",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Avn8xi7uKaASfmeduDMCo9woZRXfNVqCMQ7iQ3n8pump": {
     "alerted_at": "2027-01-01T11:45:22+00:00",
     "liquidity": null,
