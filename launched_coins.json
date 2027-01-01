@@ -39,6 +39,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
+    "alerted_at": "2027-01-01T08:09:34+00:00",
+    "liquidity": null,
+    "price": 1.15e-05,
+    "stats": {
+      "age_hours": 0.17788581603103215,
+      "buys": 606.0,
+      "h1": 328.0,
+      "on_launchpad": true,
+      "sells": 440.0,
+      "volume1": 30737.51
+    },
+    "symbol": "ACC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A8QBjY2yVws9YmHJGwwqH1y8hkGWzRvu5qtkEkuwJEyt": {
     "alerted_at": "2027-01-01T07:08:16+00:00",
     "liquidity": null,
