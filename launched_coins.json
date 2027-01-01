@@ -215,6 +215,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BAecuAro3uLVjZ6s8CtS2KLD8fiiP1aL8NQVmS5mpump": {
+    "alerted_at": "2027-01-01T10:56:18+00:00",
+    "liquidity": null,
+    "price": 6.379e-06,
+    "stats": {
+      "age_hours": 0.17816702802975973,
+      "buys": 1157.0,
+      "h1": 68.38,
+      "on_launchpad": true,
+      "sells": 935.0,
+      "volume1": 58873.04
+    },
+    "symbol": "USDC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:BaYV3wWRgwKkhGsVT4XLpeT5hQWHB3x2EewehuuApump": {
     "alerted_at": "2027-01-01T06:30:27+00:00",
     "liquidity": null,
