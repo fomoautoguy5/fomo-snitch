@@ -183,6 +183,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GTRLBuBvk9BdUX1byQpcKhpzVW6YxQuVYUBReGKQpump": {
+    "alerted_at": "2027-01-01T08:40:45+00:00",
+    "liquidity": null,
+    "price": 4.69e-06,
+    "stats": {
+      "age_hours": 0.17421091020107268,
+      "buys": 1310.0,
+      "h1": 174.0,
+      "on_launchpad": true,
+      "sells": 1064.0,
+      "volume1": 71870.34
+    },
+    "symbol": "RNA",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:H3FH4rThQxTukzh9LDHqRtVQpbmohJ72twfMSyLvpump": {
     "alerted_at": "2027-01-01T08:32:15+00:00",
     "liquidity": null,
