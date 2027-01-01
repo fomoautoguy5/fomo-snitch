@@ -1,4 +1,11 @@
 {
+  "base:0x0fb35ba921f489c2c1645de45d30d78b4a11733e": {
+    "alerted_at": "2027-01-01T01:42:15+00:00",
+    "liquidity": 26377.08,
+    "symbol": "SF",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "base:0xdbd70109f819d1050386e5a22d6aec824e29cc71": {
     "alerted_at": "2027-01-01T01:26:03+00:00",
     "liquidity": 27044.19,
@@ -22,6 +29,7 @@
   },
   "bnb:0x4f2e45e2c31972b8e9d2da41d62a529465e07777": {
     "alerted_at": "2027-01-01T01:34:48+00:00",
+    "danger_at": "2027-01-01T01:40:17+00:00",
     "liquidity": 25697.22,
     "symbol": "PUP",
     "tier": 7,
@@ -52,6 +60,13 @@
     "alerted_at": "2027-01-01T01:34:49+00:00",
     "liquidity": 38126.05,
     "symbol": "RAT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:6ZfS7XrSSTo3HEeTo7fcUXxNNxSYW6RP9Hawq4giB5TA": {
+    "alerted_at": "2027-01-01T01:42:14+00:00",
+    "liquidity": 90479.14,
+    "symbol": "P27",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
