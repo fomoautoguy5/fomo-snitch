@@ -90,6 +90,7 @@
   },
   "ethereum:0x397dfe26a1c480e74feca48be5405a7734031185": {
     "alerted_at": "2027-01-01T01:34:49+00:00",
+    "danger_at": "2027-01-01T02:35:17+00:00",
     "liquidity": 38126.05,
     "symbol": "RAT",
     "tier": 7,
@@ -140,6 +141,7 @@
   },
   "solana:9BRD2sCkCXzuDgwiPmvncjkX41ujRp4PK1Yms6c3pump": {
     "alerted_at": "2027-01-01T01:37:12+00:00",
+    "danger_at": "2027-01-01T02:35:18+00:00",
     "liquidity": null,
     "symbol": "DNA",
     "tier": 7,
