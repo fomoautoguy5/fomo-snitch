@@ -354,6 +354,8 @@ class FakeApi(BaseHTTPRequestHandler):
             return self.reply(200, s.rugcheck)
         if kind == "IsHoneypot?address=" + self.path.split("address=")[-1]:
             return self.reply(404 if s.honeypot is None else 200, {"honeypotResult": {"isHoneypot": s.honeypot}})
+        if kind.startswith("price?ids="):
+            return self.reply(200, s.live)
         if kind == "token_security":
             address = self.path.split("contract_addresses=")[1]
             return self.reply(200, {"result": {address.lower(): s.goplus}})
@@ -401,6 +403,7 @@ class EndToEnd(unittest.TestCase):
         self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.honeypot, self.api.burned = None, 1000
+        self.api.live = {}
         self.api.rugcheck, self.api.goplus = {"score": 1, "risks": []}, {"holder_count": "9"}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
@@ -415,6 +418,7 @@ class EndToEnd(unittest.TestCase):
         for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "GECKO_API", base),
                       mock.patch.object(bot, "RUGCHECK_API", base), mock.patch.object(bot, "GOPLUS_API", base),
                       mock.patch.object(bot, "HONEYPOT_API", base),
+                      mock.patch.object(bot, "LIVE_PRICE_API", base + "/price"),
                       mock.patch.object(bot, "EVM_RPC", dict.fromkeys(bot.EVM_RPC, base + "/rpc")),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
@@ -703,6 +707,27 @@ class EndToEnd(unittest.TestCase):
         self.run_bot()
         self.assertTrue(self.api.posts[0]["content"].startswith("🎓 GRADUATED"))
         self.assertIn("They can all sell at once and crash it", self.api.posts[0]["embeds"][0]["description"])
+
+    def test_a_coin_that_already_crashed_is_not_sent(self):
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Gone"}]
+        self.api.batch = self.api.full = {"solana/Gone": [pair("Gone", priceUsd="1")]}
+        for live, sent in ((0.02, 0), (0.7, 0), (0.71, 1)):
+            self.api.live = {"Gone": {"usdPrice": live}}
+            self.run_bot()
+            self.assertEqual(len(self.api.posts), sent, live)
+            self.assertEqual("Not sent solana:Gone: the price already crashed" in self.log, not sent)
+        self.api.live = {"Gone": {"usdPrice": 0.1}}  # DANGER must still go out
+        self.api.batch = self.api.full = {"solana/Gone": [pair("Gone", h1=-80, priceUsd="1")]}
+        self.run_bot()
+        self.assertEqual(len(self.api.posts), 2)
+        self.assertIn("DANGER", self.api.posts[1]["content"])
+
+    def test_live_price_problems_do_not_stop_alerts(self):
+        for live in ({}, {"Abc": None}, {"Abc": {"usdPrice": None}}, None, []):
+            self.api.live = live
+            self.assertFalse(bot.already_crashed(metrics(price=1)))
+        with mock.patch.object(bot, "request_json", side_effect=OSError):
+            self.assertFalse(bot.already_crashed(metrics(price=1)))
 
     def test_at_most_three_graduates_per_scan(self):
         names = [f"G{i}" for i in range(5)]

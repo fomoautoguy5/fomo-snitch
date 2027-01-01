@@ -142,6 +142,7 @@ MILESTONES = (2, 5, 10)  # times the alert price; each is sent once
 
 RUGCHECK_API = "https://api.rugcheck.xyz/v1"   # free scam checks for Solana
 GOPLUS_API = "https://api.gopluslabs.io/api/v1"  # free scam checks for the other chains, about 5 a minute
+LIVE_PRICE_API = "https://lite-api.jup.ag/price/v3"  # free; fresher than DexScreener, Solana only
 HONEYPOT_API = "https://api.honeypot.is/v2"    # free; simulates selling the coin
 EVM_CHAIN_IDS = {"ethereum": 1, "bnb": 56, "base": 8453, "monad": 143}
 EVM_RPC = {chain: f"https://{name}-rpc.publicnode.com" for chain, name in  # free, read-only blockchain access
@@ -1081,10 +1082,25 @@ def channel(tier, webhook, first_tier=None):
     return "DISCORD_WEBHOOK", webhook
 
 
+def already_crashed(t):
+    """True when the live price is 30%+ below the price the alert is based on, which can be a minute old."""
+    if t["chain"] != "solana" or not t["price"]:
+        return False
+    try:
+        live = num(dig(request_json(f"{LIVE_PRICE_API}?ids={t['address']}", attempts=1, timeout=6), t["address"], "usdPrice"))
+    except Exception as err:
+        print(f"WARNING: live price check failed: {type(err).__name__} {getattr(err, 'code', None) or ''}")
+        return False
+    return live is not None and live <= 0.7 * t["price"]
+
+
 def deliver(alerts, state, webhook, dry_run, path=None):
     """Send alerts and save each one that Discord accepts. Returns (sent, failed)."""
     sent, failed, down = 0, 0, set()
     for tier, key, token, message in alerts:
+        if tier not in (DANGER, DONT_BUY) and already_crashed(token):
+            print(f"Not sent {key}: the price already crashed")
+            continue  # not saved, so it can still alert later if it recovers
         if dry_run:
             print(json.dumps(message, indent=2, ensure_ascii=False))
             continue
