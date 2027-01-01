@@ -422,6 +422,7 @@
   "solana:BaYV3wWRgwKkhGsVT4XLpeT5hQWHB3x2EewehuuApump": {
     "alerted_at": "2027-01-01T06:30:27+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 3.783e-06,
     "stats": {
       "age_hours": 0.2992274409532547,
