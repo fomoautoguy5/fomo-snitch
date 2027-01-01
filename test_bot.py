@@ -384,53 +384,68 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(self.api.posts), 2)
         self.assertNotIn("this name", self.api.posts[1]["embeds"][0]["description"])
 
-    def new_pool(self, network, address, minutes, name="TOK / SOL"):
+    def new_pool(self, network, address, minutes):
         created = datetime.fromtimestamp(time.time() - minutes * 60, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        return {"attributes": {"name": name, "pool_created_at": created},
+        return {"attributes": {"pool_created_at": created},
                 "relationships": {"base_token": {"data": {"id": f"{network}_{address}"}}}}
 
-    def test_new_coins_are_listed_once_in_one_silent_message(self):
-        self.api.new = {"solana": [self.new_pool("solana", "Fresh", 1, "[x](http://bad) / SOL"), self.new_pool("solana", "OldCoin", 2),
-                                   self.new_pool("solana", "OldPool", 61), self.new_pool("solana", "../evil", 1),
-                                   {"attributes": {"pool_created_at": "soon"}}, {}, None],
-                        "bsc": [self.new_pool("bsc", self.A, 5)]}
-        self.api.batch = {"solana/OldCoin": [pair("OldCoin", age_hours=500)], f"bsc/{self.A}": [pair(self.A, age_hours=0.1)]}
-        self.assertEqual(self.run_bot("--new", "--dry-run"), 0)
+    def launch(self, address, minutes=20, symbol="TOK", volume=30e3, **changes):
+        return pair(address, age_hours=minutes / 60, liquidity=25e3, volume={"h24": volume, "h1": volume},
+                    baseToken={"address": address, "symbol": symbol},
+                    **{"txns": {"h1": {"buys": 200, "sells": 100}, "m5": {"buys": 10, "sells": 10}}, **changes})
+
+    def test_new_coin_is_watched_until_it_passes_then_alerts_once(self):
+        quiet = {"txns": {"h1": {"buys": 5, "sells": 1}}}
+        self.api.new = {"bsc": [self.new_pool("bsc", self.A, 20), {"attributes": {"pool_created_at": "soon"}}, {}, None,
+                                self.new_pool("bsc", "../evil", 20)]}
+        key = f"bsc/{self.A.lower()}"
+        self.api.batch = self.api.full = {key: [self.launch(self.A, **quiet)]}
+        self.assertEqual(self.run_bot("--new"), 0)
         self.assertEqual(self.api.posts, [])
+        self.api.new = {}  # it has dropped off the new list, but is still watched
+        self.api.batch = self.api.full = {key: [self.launch(self.A)]}
+        self.assertEqual(self.run_bot("--new", "--dry-run"), 0)
         self.api.discord = 500
-        self.assertEqual(self.run_bot("--new"), 1)  # not saved, so the next run retries
+        self.assertEqual(self.run_bot("--new"), 1)
         self.api.discord = 204
         self.assertEqual(self.run_bot("--new"), 0)
         self.assertEqual(self.run_bot("--new"), 0)
         self.assertEqual(len(self.api.posts), 1)
-        message = self.api.posts[0]
-        self.assertEqual((message["flags"], message["allowed_mentions"]), (4096, {"parse": []}))
-        self.assertIn("2 new coins", message["content"])
-        self.assertEqual([e["title"] for e in message["embeds"]], ["solana", "bnb"])
-        self.assertIn("/tokens/solana/Fresh) · 1m old", message["embeds"][0]["description"])
-        self.assertNotIn("(http://bad", message["embeds"][0]["description"].replace("\\(", ""))
-        self.assertIn(f"/tokens/bnb/{self.A}", message["embeds"][1]["description"])
-        self.assertFalse(self.state.exists())  # the main alerts are not affected
+        self.assertIn("JUST LAUNCHED", self.api.posts[0]["content"])
+        self.assertIn("Launched 20 minutes ago", self.api.posts[0]["embeds"][0]["description"])
 
-        self.api.new["solana"].append(self.new_pool("solana", "Next", 0))
+        self.api.boosts = []  # the main scan now watches it for a crash
+        self.api.batch = self.api.full = {key: [self.launch(self.A, h1=-80)]}
+        self.run_bot()
+        self.assertIn("DANGER", self.api.posts[1]["content"])
+
+    def test_new_coins_that_must_not_alert(self):
+        coins = {"Young": self.launch("Young", 5), "Sells": self.launch("Sells", txns={"h1": {"buys": 200, "sells": 199}, "m5": {"buys": 10, "sells": 10}}),
+                 "Falling": self.launch("Falling", h1=-5),
+                 "Dead": self.launch("Dead", txns={"h1": {"buys": 200, "sells": 100}, "m5": {"buys": 0, "sells": 0}}), "Empty": self.launch("Empty", volume=None), "Old": self.launch("Old")}
+        self.api.new = {"solana": [self.new_pool("solana", a, 5 if a == "Young" else 20) for a in coins]}
+        self.api.batch = {f"solana/{a}": [p] for a, p in coins.items()}
+        self.api.full = {**self.api.batch, "solana/Old": [coins["Old"], pair("Old", liquidity=1, age_hours=900)]}
         self.run_bot("--new")
-        self.assertIn("1 new coin**", self.api.posts[1]["content"])
+        self.assertEqual(self.api.posts, [])
+
+    def test_new_coins_one_per_name_and_two_per_scan(self):
+        coins = {a: self.launch(a, symbol=s, volume=v) for a, s, v in
+                 (("A1", "SF", 90e3), ("A2", "$sf", 80e3), ("B", "BB", 70e3), ("C", "CC", 60e3))}
+        self.api.new = {"solana": [self.new_pool("solana", a, 20) for a in coins]}
+        self.api.batch = self.api.full = {f"solana/{a}": [p] for a, p in coins.items()}
+        for _ in range(3):
+            self.run_bot("--new")
+        self.assertEqual([p["embeds"][0]["fields"][0]["value"] for p in self.api.posts], ["SF", "BB", "CC"])
 
     def test_new_coins_outages(self):
-        self.api.new = {"bsc": [self.new_pool("bsc", self.A, 5)]}
-        self.api.broken = {"tokens"}  # the age cannot be checked
+        self.api.new = {"bsc": [self.new_pool("bsc", self.A, 20)]}
+        self.api.broken = {"tokens"}
         self.assertEqual(self.run_bot("--new"), 0)
         self.assertEqual(self.api.posts, [])
         self.api.broken = {"networks"}
         with self.assertRaises(RuntimeError):
             self.run_bot("--new")
-
-    def test_new_coin_message_fits_discord(self):
-        now = time.time()
-        coins = [(f"{chain}:{'0x' + 'a' * 42}", "*" * 50, now - 3600) for chain in bot.GECKO_NETWORKS for _ in range(20)]
-        message = bot.build_new_message(coins, now)
-        self.assertLess(sum(len(e["title"]) + len(e["description"]) for e in message["embeds"]), 6000)
-        self.assertTrue(all(len(e["description"]) <= 4096 and "+10 more" in e["description"] for e in message["embeds"]))
 
     def saved(self):
         return json.loads(self.state.read_text(encoding="utf-8"))[f"bnb:{self.A.lower()}"]

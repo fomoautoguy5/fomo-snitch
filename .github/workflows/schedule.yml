@@ -41,7 +41,7 @@ jobs:
         run: python3 bot.py
 
       # After the main alerts, because GeckoTerminal's limit is per minute and the scan above uses it up.
-      - name: List brand-new coins
+      - name: Scan brand-new coins
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 4

@@ -4,7 +4,7 @@ Alerts only: no wallet, no trading, no AI calls. Standard library only.
 
     python bot.py             scan and send alerts to DISCORD_WEBHOOK
     python bot.py --dry-run   scan and print; sends and saves nothing
-    python bot.py --new       send one silent message listing brand-new coins (add --dry-run to only print)
+    python bot.py --new       scan brand-new coins instead (add --dry-run to only print)
     python bot.py --test      send one clearly labelled example alert to DISCORD_WEBHOOK
 """
 
@@ -44,6 +44,7 @@ GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": 
 # Tiers are checked in number order. Later additions come after the original four.
 DANGER = 0
 GRADUATED = 6
+LAUNCHED = 7  # found by the separate --new scan, never by classify()
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
     1: ("🟢 SAFE TREND", 0x2ECC71),
@@ -52,6 +53,7 @@ TIERS = {
     4: ("👀 HEADS UP", 0xF1C40F),
     5: ("⚡ BREAKOUT", 0x9B59B6),
     GRADUATED: ("🎓 GRADUATED (HIGH RISK)", 0xE67E22),
+    LAUNCHED: ("🆕 JUST LAUNCHED (EXTREME RISK)", 0x95A5A6),
 }
 MEANINGS = {  # top of each alert: (why it fired, what to check)
     DANGER: ("A coin you were alerted about is dropping hard or losing its liquidity.",
@@ -66,10 +68,12 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
         "An early nudge, not a strong signal. Watch if it keeps climbing first."),
     5: ("Jumped 25%+ in 1h with more buys than sells.",
         "Big jumps often pull back. Check if it's still rising or already falling."),
+    LAUNCHED: ("Under an hour old, and already has real trading and more buyers than sellers.",
+               "Most new coins die or are scams. Check you can sell it, and who holds the most."),
     GRADUATED: ("Just moved from its launchpad to open trading, and it's pumping.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
 }
-SEND_ORDER = (DANGER, 1, 2, 3, 5, 4, GRADUATED)  # most important first
+SEND_ORDER = (DANGER, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -77,10 +81,9 @@ LAUNCHPAD_SUFFIXES = ("pump", "bonk")  # Solana address endings, for when the la
 GRADUATED_HOURS = 3
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
-NEW_MINUTES = 60     # a coin counts as brand new for this long
-NEW_PER_CHAIN = 10   # keeps the message readable and under Discord's 6,000 characters
-GECKO_PAUSE = 10     # seconds between requests; GeckoTerminal blocks faster use
-SILENT = 1 << 12     # Discord flag: show the message without a notification
+NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
+NEW_MAX_ALERTS = 2      # per scan, most traded first
+GECKO_PAUSE = 10        # seconds between requests; GeckoTerminal blocks faster use
 
 WATCH_DAYS = 7          # how long an alerted coin is watched for DANGER
 COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
@@ -324,6 +327,15 @@ def classify(t):
     return None
 
 
+def launch_ok(t):
+    """Rules for JUST LAUNCHED, apart from age."""
+    # The 5 minute check matters: many fake launches are traded by bots for a few minutes, then abandoned.
+    return (None not in (t["liquidity"], t["volume1"], t["h1"], t["buys"], t["sells"], t["buys5"], t["sells5"])
+            and t["liquidity"] >= 20_000 and t["volume1"] >= 25_000 and t["h1"] > 0
+            and t["buys"] >= 150 and t["buys"] >= 1.25 * t["sells"]
+            and t["buys5"] >= 10 and t["buys5"] >= t["sells5"])
+
+
 def should_alert(tier, previous_tier):
     """New coins always alert; known coins only on a climb to tier 1 or 2."""
     return previous_tier is None or (tier in (1, 2) and tier < previous_tier)
@@ -523,19 +535,11 @@ def count(value):
     return "n/a" if value is None else f"{value:.0f}"
 
 
-def clean_symbol(symbol, length=40):
-    # Symbols are chosen by strangers, so strip line breaks and escape markdown.
-    return re.sub(r"([\\*_~`|>\[\]()<#@:])", r"\\\1", " ".join(symbol.split())[:length])
-
-
-def fomo_link(chain, address):
-    return f"https://fomo.family/tokens/{chain}/{address}"
-
-
 def build_message(t, tier, upgraded=False, reason=None, warning=None):
     badge, color = TIERS[tier]
-    symbol = clean_symbol(t["symbol"])
-    link = fomo_link(t["chain"], t["address"])
+    # Symbols are chosen by strangers, so strip line breaks and escape markdown.
+    symbol = re.sub(r"([\\*_~`|>\[\]()<#@:])", r"\\\1", " ".join(t["symbol"].split())[:40])
+    link = f"https://fomo.family/tokens/{t['chain']}/{t['address']}"
     heading = f"{badge}{' (UPGRADE)' if upgraded else ''}: {symbol} on {t['chain']}"
 
     def field(name, value, inline=True):
@@ -580,135 +584,10 @@ def send_test(webhook):
     request_json(webhook, message)
 
 
-# ---------- Brand-new coins ----------
+# ---------- Sending ----------
 
-def fetch_new_coins(now):
-    """Return [(token_key, symbol, created_seconds), ...] for coins whose first pool just opened."""
-    found, failures = {}, 0
-    for chain, network in GECKO_NETWORKS.items():
-        time.sleep(GECKO_PAUSE)
-        try:
-            rows = dig(request_json(f"{GECKO_API}/networks/{network}/new_pools", attempts=3), "data")
-        except Exception as err:
-            failures += 1
-            print(f"WARNING: {chain} new coin list failed: {err}")
-            continue
-        fresh = {}
-        for row in rows if isinstance(rows, list) else []:
-            token_id, name = dig(row, "relationships", "base_token", "data", "id"), dig(row, "attributes", "name")
-            try:
-                created = datetime.fromisoformat(dig(row, "attributes", "pool_created_at").replace("Z", "+00:00")).timestamp()
-            except (AttributeError, TypeError, ValueError):
-                continue
-            address = token_id.partition("_")[2] if isinstance(token_id, str) else ""
-            if re.fullmatch(r"[A-Za-z0-9]+", address) and now - created <= NEW_MINUTES * 60:
-                # Pool names look like "SYMBOL / SOL".
-                fresh[address] = (str(name or "UNKNOWN").split(" / ")[0], created)
-        if not fresh:
-            continue
-        # Old coins open new pools too, so drop any coin DexScreener has known for longer.
-        # Coins it does not list yet are kept, because they can be only seconds old.
-        try:
-            pairs = request_json(f"{API}/tokens/v1/{FOMO_TO_DEX.get(chain, chain)}/{','.join(list(fresh)[:BATCH_SIZE])}")
-        except Exception as err:
-            print(f"WARNING: could not check the age of new {chain} coins: {err}")
-            continue
-        old = {key for key, pair in own_pairs(pairs, chain, {token_key(chain, a) for a in fresh})
-               if (created_ms(pair) or now * 1000) / 1000 < now - NEW_MINUTES * 60}
-        for address, (symbol, created) in fresh.items():
-            key = f"{chain}:{address}"
-            if token_key(chain, address) not in old:
-                found[token_key(chain, address)] = (key, symbol, created)
-    if failures == len(GECKO_NETWORKS):
-        raise RuntimeError("every new coin list failed")
-    return found
-
-
-def build_new_message(coins, now):
-    """One message listing the newest coins on each chain."""
-    embeds = []
-    for chain in GECKO_NETWORKS:
-        mine = sorted((c for c in coins if c[0].startswith(chain + ":")), key=lambda c: -c[2])
-        lines = [f"[{clean_symbol(symbol, 12) or 'UNKNOWN'}]({fomo_link(chain, key.partition(':')[2])}) · "
-                 f"{max(0, now - created) / 60:.0f}m old" for key, symbol, created in mine[:NEW_PER_CHAIN]]
-        if len(mine) > NEW_PER_CHAIN:
-            lines.append(f"+{len(mine) - NEW_PER_CHAIN} more")
-        if lines:
-            embeds.append({"title": chain, "color": 0x95A5A6, "description": "\n".join(lines)})
-    return {"content": f"🆕 **JUST LAUNCHED: {len(coins)} new coin{'' if len(coins) == 1 else 's'}**\n"
-                       "Minutes old and NOT checked at all. Most die fast and many are scams.",
-            "allowed_mentions": {"parse": []}, "flags": SILENT, "embeds": embeds}
-
-
-def send_new_coins(webhook, dry_run):
-    now = time.time()
-    seen = {key: at for key, at in load_state(NEW_COINS_FILE).items() if now - (num(at) or 0) < 2 * NEW_MINUTES * 60}
-    found = {key: coin for key, coin in fetch_new_coins(now).items() if key not in seen}
-    print(f"{len(found)} brand-new coins")
-    if not found:
-        return 0
-    message = build_new_message(list(found.values()), time.time())
-    if dry_run:
-        print(json.dumps(message, indent=2, ensure_ascii=False))
-        return 0
-    try:
-        request_json(webhook, message)
-    except Exception as err:
-        print(f"ERROR: new coin message failed: {type(err).__name__} {getattr(err, 'code', None) or ''}")
-        return 1
-    save_state({**seen, **dict.fromkeys(found, int(now))}, NEW_COINS_FILE)
-    return 0
-
-
-# ---------- Main ----------
-
-def main():
-    # Windows consoles may not support emoji.
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    dry_run = "--dry-run" in sys.argv
-    webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
-    if not dry_run and not webhook:
-        print("ERROR: DISCORD_WEBHOOK is not set")
-        return 1
-
-    if "--test" in sys.argv:
-        send_test(webhook)
-        print("Test message sent")
-        return 0
-
-    if "--new" in sys.argv:
-        return send_new_coins(webhook, dry_run)
-
-    state = load_state()
-    tokens = fetch_active_tokens()
-    now = time.time()
-    add_watched(tokens, state, now)
-    grouped, complete = fetch_pairs(tokens)
-    print("Tokens to check: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
-
-    scanned_pairs = [pair for pairs in grouped.values() for pair in pairs]
-    now, matched, alerts = time.time(), 0, []
-    for key, pairs in grouped.items():
-        token = summarize(key.split(":", 1)[0], pairs, now, key in complete)
-        entry = state.get(key)
-        # An incomplete pair list may show a smaller pool, which would look like lost liquidity.
-        if key in complete and is_watched(entry, now):
-            reason = danger_reason(entry, token)
-            if reason:
-                alerts.append((DANGER, key, token, build_message(
-                    token, DANGER, reason=reason, warning=copycat_warning(token, scanned_pairs))))
-                continue
-        tier = classify(token)
-        if tier is None:
-            continue
-        matched += 1
-        previous = dig(entry, "tier")
-        if should_alert(tier, previous):
-            note = graduated_note(token) if tier == GRADUATED else None
-            alerts.append((tier, key, token, build_message(
-                token, tier, previous is not None, note, copycat_warning(token, scanned_pairs))))
-    alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
-
+def deliver(alerts, state, webhook, dry_run):
+    """Send alerts and save each one that Discord accepts. Returns (sent, failed)."""
     sent, failed = 0, 0
     for tier, key, token, message in alerts:
         if dry_run:
@@ -740,7 +619,142 @@ def main():
         save_state(state)
         sent += 1
         time.sleep(0.5)
+    return sent, failed
 
+
+# ---------- Brand-new coins ----------
+
+def fetch_new_coins(now):
+    """Return {token_key: created_seconds} for pools opened in the last hour."""
+    found, failures = {}, 0
+    for chain, network in GECKO_NETWORKS.items():
+        time.sleep(GECKO_PAUSE)
+        try:
+            rows = dig(request_json(f"{GECKO_API}/networks/{network}/new_pools", attempts=3), "data")
+        except Exception as err:
+            failures += 1
+            print(f"WARNING: {chain} new coin list failed: {err}")
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            token_id = dig(row, "relationships", "base_token", "data", "id")
+            address = token_id.partition("_")[2] if isinstance(token_id, str) else ""
+            try:
+                created = datetime.fromisoformat(dig(row, "attributes", "pool_created_at").replace("Z", "+00:00")).timestamp()
+            except (AttributeError, TypeError, ValueError):
+                continue
+            if re.fullmatch(r"[A-Za-z0-9]+", address) and now - created <= NEW_MINUTES[1] * 60:
+                found[token_key(chain, address)] = int(created)
+    if failures == len(GECKO_NETWORKS):
+        raise RuntimeError("every new coin list failed")
+    return found
+
+
+def busy_coins(keys):
+    """Cheap first look, 30 coins per request: keep only the coins that pass the launch rules."""
+    busy = {}
+    for chain in sorted({key.split(":", 1)[0] for key in keys}):
+        addresses = [key.split(":", 1)[1] for key in keys if key.startswith(chain + ":")]
+        for i in range(0, len(addresses), BATCH_SIZE):
+            batch = addresses[i:i + BATCH_SIZE]
+            try:
+                rows = request_json(f"{API}/tokens/v1/{FOMO_TO_DEX.get(chain, chain)}/{','.join(batch)}", attempts=2)
+            except Exception as err:
+                print(f"WARNING: a new {chain} coin batch failed: {err}")
+                continue
+            for key, pair in own_pairs(rows, chain, {token_key(chain, a) for a in batch}):
+                if launch_ok(summarize(chain, [pair], time.time())):
+                    busy[key] = key.split(":", 1)[1]
+    return busy
+
+
+def scan_new_coins(webhook, dry_run):
+    """Remember new coins for an hour and alert when one gets real trading."""
+    now = time.time()
+    state = load_state()
+    known = {key: at for key, at in load_state(NEW_COINS_FILE).items() if now - (num(at) or 0) <= NEW_MINUTES[1] * 60}
+    known.update(fetch_new_coins(now))
+    if not dry_run:
+        save_state(known, NEW_COINS_FILE)
+
+    tokens = {}
+    for key, address in busy_coins([k for k, at in known.items()
+                                    if k not in state and now - at >= NEW_MINUTES[0] * 60]).items():
+        tokens.setdefault(key.split(":", 1)[0], []).append(address)
+    grouped, complete = fetch_pairs(tokens)
+
+    # The same coin name is often launched many times in a row, so alert one per name per day.
+    day_ago = datetime.fromtimestamp(now - 86400, timezone.utc).isoformat()
+    names = {name_key(e.get("symbol")) for e in state.values()
+             if isinstance(e, dict) and e.get("tier") == LAUNCHED and str(e.get("alerted_at")) > day_ago}
+    passed = []
+    for key in complete:
+        token = summarize(key.split(":", 1)[0], grouped[key], now)
+        # Old coins open new pools too; the full pair list shows their real age.
+        if launch_ok(token) and token["age_hours"] is not None and token["age_hours"] * 60 <= NEW_MINUTES[1]:
+            passed.append((key, token))
+    passed.sort(key=lambda item: -item[1]["volume1"])
+    alerts = []
+    for key, token in passed:
+        if len(alerts) < NEW_MAX_ALERTS and name_key(token["symbol"]) not in names:
+            names.add(name_key(token["symbol"]))
+            note = f"🆕 Launched {token['age_hours'] * 60:.0f} minutes ago, {money(token['volume1'])} traded in 1h"
+            alerts.append((LAUNCHED, key, token, build_message(
+                token, LAUNCHED, reason=note, warning=copycat_warning(token, []))))
+    sent, failed = deliver(alerts, state, webhook, dry_run)
+    print(f"Watching {len(known)} new coins, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
+    return 1 if failed else 0
+
+
+# ---------- Main ----------
+
+def main():
+    # Windows consoles may not support emoji.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    dry_run = "--dry-run" in sys.argv
+    webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+    if not dry_run and not webhook:
+        print("ERROR: DISCORD_WEBHOOK is not set")
+        return 1
+
+    if "--test" in sys.argv:
+        send_test(webhook)
+        print("Test message sent")
+        return 0
+
+    if "--new" in sys.argv:
+        return scan_new_coins(webhook, dry_run)
+
+    state = load_state()
+    tokens = fetch_active_tokens()
+    now = time.time()
+    add_watched(tokens, state, now)
+    grouped, complete = fetch_pairs(tokens)
+    print("Tokens to check: " + (", ".join(f"{c}={len(a)}" for c, a in sorted(tokens.items())) or "none"))
+
+    scanned_pairs = [pair for pairs in grouped.values() for pair in pairs]
+    now, matched, alerts = time.time(), 0, []
+    for key, pairs in grouped.items():
+        token = summarize(key.split(":", 1)[0], pairs, now, key in complete)
+        entry = state.get(key)
+        # An incomplete pair list may show a smaller pool, which would look like lost liquidity.
+        if key in complete and is_watched(entry, now):
+            reason = danger_reason(entry, token)
+            if reason:
+                alerts.append((DANGER, key, token, build_message(
+                    token, DANGER, reason=reason, warning=copycat_warning(token, scanned_pairs))))
+                continue
+        tier = classify(token)
+        if tier is None:
+            continue
+        matched += 1
+        previous = dig(entry, "tier")
+        if should_alert(tier, previous):
+            note = graduated_note(token) if tier == GRADUATED else None
+            alerts.append((tier, key, token, build_message(
+                token, tier, previous is not None, note, copycat_warning(token, scanned_pairs))))
+    alerts.sort(key=lambda alert: (SEND_ORDER.index(alert[0]), alert[1]))
+
+    sent, failed = deliver(alerts, state, webhook, dry_run)
     print(f"Checked {len(grouped)} tokens, {matched} matched a tier, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
 
