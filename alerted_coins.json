@@ -1941,6 +1941,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:9gEimH5vCGpb4t3Ge5PXwFNbKWuAZKU7W4sDUYg8pump": {
+    "alerted_at": "2027-01-01T19:05:41+00:00",
+    "liquidity": 20888.68,
+    "price": 1.511e-05,
+    "stats": {
+      "age_hours": 0.129702753689554,
+      "buys": 1098.0,
+      "h1": 106.0,
+      "on_launchpad": false,
+      "sells": 296.0,
+      "volume1": 93606.05
+    },
+    "symbol": "PIXEL",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T19:05:41+00:00"
+  },
   "solana:9i3NFMa9pqR3suCUhyX3nQE1dy6i5wXafDtppUxYpump": {
     "alerted_at": "2027-01-01T17:52:29+00:00",
     "liquidity": 71949.54,
@@ -2755,6 +2772,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:D19WoPMpRySVLbPXKEtyQLr4JcttFtWy7LiyFZxGpump": {
+    "alerted_at": "2027-01-01T19:02:24+00:00",
+    "liquidity": null,
+    "price": 4.023e-06,
+    "stats": {
+      "age_hours": 0.20190711127387154,
+      "buys": 810.0,
+      "h1": 16.95,
+      "on_launchpad": true,
+      "sells": 669.0,
+      "volume1": 42263.47
+    },
+    "symbol": "dINU",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump": {
     "alerted_at": "2027-01-01T05:24:00+00:00",
     "danger_at": "2027-01-01T06:02:13+00:00",
@@ -3325,6 +3358,22 @@
     "symbol": "GG",
     "tier": 11,
     "tier_name": "MEGA SPIKE"
+  },
+  "solana:FCpUYHp9GAGshNNM6xvToPMU6QKC9DKVfJazq1fPFABj": {
+    "alerted_at": "2027-01-01T19:01:54+00:00",
+    "liquidity": null,
+    "price": 9.24e-06,
+    "stats": {
+      "age_hours": 0.21789644294314914,
+      "buys": 576.0,
+      "h1": 280.0,
+      "on_launchpad": true,
+      "sells": 493.0,
+      "volume1": 37231.21
+    },
+    "symbol": "Kittles",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:FJTVW1ExKJmgQ4dBkBimLiq1SiiRMFP3qbH3f175cgx7": {
     "alerted_at": "2027-01-01T05:43:53+00:00",
