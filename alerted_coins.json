@@ -1,4 +1,11 @@
 {
+  "base:0xdbd70109f819d1050386e5a22d6aec824e29cc71": {
+    "alerted_at": "2027-01-01T01:26:03+00:00",
+    "liquidity": 27044.19,
+    "symbol": "LUDLOW",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0x31a29a0be2bcbb9ff6d04144f250001f1a757777": {
     "alerted_at": "2027-01-01T00:40:14+00:00",
     "liquidity": 42775.57,
@@ -34,6 +41,13 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
+    "alerted_at": "2027-01-01T01:26:02+00:00",
+    "liquidity": 95236.94,
+    "symbol": "NASA bill",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A8cDA7jpP7dmF7EB6pmfQWXVoLbcfESfUNwzT4gjpump": {
     "alerted_at": "2026-12-31T23:25:16+00:00",
     "danger_at": "2027-01-01T00:00:25+00:00",
@@ -49,5 +63,12 @@
     "symbol": "Optimi",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:FP9XJsHbZW6q44zuSGjzLsJoA34QrsfFkg8ZHRboaLsd": {
+    "alerted_at": "2027-01-01T01:24:04+00:00",
+    "liquidity": 93788.8,
+    "symbol": "SF",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
   }
 }
