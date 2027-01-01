@@ -503,6 +503,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:6HZ3vt7GmC2GisutZCDA6YKoKjZGHF27vqoQgCY9TMnu": {
+    "alerted_at": "2027-01-01T22:07:16+00:00",
+    "liquidity": null,
+    "price": 1.259e-05,
+    "stats": {
+      "age_hours": 0.17158314135339525,
+      "buys": 789.0,
+      "h1": 256.0,
+      "on_launchpad": true,
+      "sells": 590.0,
+      "volume1": 42539.94
+    },
+    "symbol": "5Chan",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:6k7aYmPAmoCsv2o4qfzaxDzs31tbk5hfQcQAMXn1pump": {
     "alerted_at": "2027-01-01T19:44:27+00:00",
     "liquidity": null,
