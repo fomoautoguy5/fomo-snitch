@@ -368,6 +368,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:29Sga1aaBPAGpNfEk9Jqo8xmBLFh1fWkzTpTJt3Spump": {
+    "alerted_at": "2027-01-01T14:31:42+00:00",
+    "liquidity": null,
+    "price": 2.956e-06,
+    "stats": {
+      "age_hours": 0.883708890080452,
+      "buys": 1002.0,
+      "h1": 61.55,
+      "on_launchpad": true,
+      "sells": 860.0,
+      "volume1": 49919.81
+    },
+    "symbol": "Bread",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump": {
     "alerted_at": "2027-01-01T07:58:17+00:00",
     "danger_at": "2027-01-01T08:45:50+00:00",
@@ -723,6 +739,7 @@
     "alerted_at": "2027-01-01T14:23:20+00:00",
     "liquidity": 9981.26,
     "price": 2.761e-05,
+    "spike_at": "2027-01-01T14:34:17+00:00",
     "stats": {
       "age_hours": 0.11639848139550951,
       "buys": 463.0,
