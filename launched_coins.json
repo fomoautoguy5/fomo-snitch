@@ -215,6 +215,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:3y1mePoziv7g9eadcWLzUrY86udKM1VXHDi77mKQpump": {
+    "alerted_at": "2027-01-01T21:24:25+00:00",
+    "liquidity": null,
+    "price": 6.82e-06,
+    "stats": {
+      "age_hours": 0.17936895728111268,
+      "buys": 729.0,
+      "h1": 200.0,
+      "on_launchpad": true,
+      "sells": 489.0,
+      "volume1": 30931.67
+    },
+    "symbol": "MEME",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:45z79KoRcNfMWftbfe8Nt21NFuWH87d3ospnBfjgpump": {
     "alerted_at": "2027-01-01T11:33:16+00:00",
     "liquidity": null,
@@ -660,6 +676,22 @@
       "volume1": 39697.12
     },
     "symbol": "ginger",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:8tKBEeK4i16zvmJQN7LSeXtVRkBDU2ErQiq7DZPJpump": {
+    "alerted_at": "2027-01-01T21:24:26+00:00",
+    "liquidity": null,
+    "price": 4.813e-06,
+    "stats": {
+      "age_hours": 0.40631340172555713,
+      "buys": 533.0,
+      "h1": 176.0,
+      "on_launchpad": true,
+      "sells": 404.0,
+      "volume1": 26280.12
+    },
+    "symbol": "NEWLIBRA",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
