@@ -1557,6 +1557,23 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:8aHoa1Acs9CaZhkquFAWo7jzykx3KsKVnxKC3Fm4AUvM": {
+    "alerted_at": "2027-01-01T18:03:57+00:00",
+    "liquidity": 17788.71,
+    "price": 1.406e-05,
+    "stats": {
+      "age_hours": 0.06593502349323696,
+      "buys": 402.0,
+      "h1": 133.0,
+      "on_launchpad": false,
+      "sells": 377.0,
+      "volume1": 76816.81
+    },
+    "symbol": "GEEKED",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T18:03:57+00:00"
+  },
   "solana:8aznfd6zhZbitUbs5Ffj3DdQgbqT1LbUUkPWbUaipump": {
     "alerted_at": "2027-01-01T14:59:16+00:00",
     "danger_at": "2027-01-01T15:03:42+00:00",
@@ -1871,6 +1888,22 @@
     "symbol": "2027",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:9wJShPDB98zouHH1w4XbHTaeoXUupQeBrqD4ELKspump": {
+    "alerted_at": "2027-01-01T17:59:17+00:00",
+    "liquidity": null,
+    "price": 1.448e-05,
+    "stats": {
+      "age_hours": 0.1712996217277315,
+      "buys": 1136.0,
+      "h1": 58.11,
+      "on_launchpad": true,
+      "sells": 973.0,
+      "volume1": 56730.85
+    },
+    "symbol": "Tekius",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:A2QUs5M9s9y3DeQuk2f4ti9bPnyGtcKqEG686yU97VyY": {
     "alerted_at": "2027-01-01T09:41:23+00:00",
