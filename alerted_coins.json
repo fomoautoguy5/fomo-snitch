@@ -1241,7 +1241,7 @@
     "mega_at": "2027-01-01T12:35:29+00:00",
     "milestone": 2,
     "price": 6.913e-05,
-    "spike_at": "2027-01-01T12:35:29+00:00",
+    "spike_at": "2027-01-01T13:48:31+00:00",
     "stats": {
       "age_hours": 9.430790376861891,
       "buys": 452.0,
@@ -1295,6 +1295,23 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T07:39:18+00:00"
+  },
+  "solana:AW8h9emmB9mAQtF1nv3wMxKcFXh9gHWyKxkHN7kBUDL5": {
+    "alerted_at": "2027-01-01T13:48:30+00:00",
+    "liquidity": 24321.99,
+    "price": 2.645e-05,
+    "stats": {
+      "age_hours": 0.5288530530532202,
+      "buys": 2587.0,
+      "h1": 338.0,
+      "on_launchpad": false,
+      "sells": 496.0,
+      "volume1": 62013.64
+    },
+    "symbol": "SAM",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-01T13:48:30+00:00"
   },
   "solana:AWyuegv3BTLWukFvxgzbghX2kZoxpuNVEshBMmhpump": {
     "alerted_at": "2027-01-01T12:41:21+00:00",
