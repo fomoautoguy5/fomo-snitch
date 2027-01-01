@@ -136,6 +136,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x4ac5ea69fc270dca009436f2cd9c8a1903fe7777": {
+    "alerted_at": "2027-01-01T11:56:19+00:00",
+    "liquidity": 35173.88,
+    "price": 0.0002073,
+    "stats": {
+      "age_hours": 0.1869732540845871,
+      "buys": 305.0,
+      "h1": 2.06,
+      "on_launchpad": false,
+      "sells": 126.0,
+      "volume1": 42870.6
+    },
+    "symbol": "\u559c\u6c14\u7f8a\u7f8a",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0x4f2e45e2c31972b8e9d2da41d62a529465e07777": {
     "alerted_at": "2027-01-01T01:34:48+00:00",
     "danger_at": "2027-01-01T01:40:17+00:00",
@@ -1079,20 +1095,20 @@
     "tier_name": "EARLY SCOUT"
   },
   "solana:Avn8xi7uKaASfmeduDMCo9woZRXfNVqCMQ7iQ3n8pump": {
-    "alerted_at": "2027-01-01T11:45:22+00:00",
-    "liquidity": null,
-    "price": 1.043e-05,
+    "alerted_at": "2027-01-01T11:57:42+00:00",
+    "liquidity": 9682.88,
+    "price": 2.659e-05,
     "stats": {
-      "age_hours": 0.291514621509446,
-      "buys": 557.0,
-      "h1": 502.0,
-      "on_launchpad": true,
-      "sells": 406.0,
-      "volume1": 25705.65
+      "age_hours": 0.4980561434560352,
+      "buys": 807.0,
+      "h1": 8.85,
+      "on_launchpad": false,
+      "sells": 593.0,
+      "volume1": 32107.18
     },
     "symbol": "SSP",
-    "tier": 7,
-    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:B6NXsruTaMCZv8PR2v12H9kzknfjh5HAyHe7sUGmHxyR": {
     "alerted_at": "2027-01-01T01:44:59+00:00",
