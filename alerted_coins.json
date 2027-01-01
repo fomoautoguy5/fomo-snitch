@@ -143,6 +143,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0xf8a40ef58141b7954e96f24c59db3aa3d9447777": {
+    "alerted_at": "2027-01-01T08:13:14+00:00",
+    "liquidity": 304788.67,
+    "price": 0.01155,
+    "stats": {
+      "age_hours": 0.17044173114829594,
+      "buys": 669.0,
+      "h1": 10.21,
+      "on_launchpad": false,
+      "sells": 87.0,
+      "volume1": 291391.76
+    },
+    "symbol": "GMC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0xfcc4d8c12f45064ce838ee279a55aa1f34eae031": {
     "alerted_at": "2027-01-01T02:07:30+00:00",
     "danger_at": "2027-01-01T02:30:19+00:00",
@@ -326,6 +342,23 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T06:39:11+00:00"
+  },
+  "solana:4YwZvUz8P1nKaPdbYqn73zNBpDZYbGqHnEiySa7Apump": {
+    "alerted_at": "2027-01-01T08:12:21+00:00",
+    "danger_at": "2027-01-01T08:14:23+00:00",
+    "liquidity": null,
+    "price": 1.494e-05,
+    "stats": {
+      "age_hours": 0.17622601919704015,
+      "buys": 1029.0,
+      "h1": 538.0,
+      "on_launchpad": true,
+      "sells": 747.0,
+      "volume1": 43270.93
+    },
+    "symbol": "ANTICANCER",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
