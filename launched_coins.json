@@ -615,6 +615,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DC9o2QStNGFrrt2DH4w4x1J5L6uYDnapSoaNdWBFpump": {
+    "alerted_at": "2027-01-01T13:17:23+00:00",
+    "liquidity": null,
+    "price": 2.51e-06,
+    "stats": {
+      "age_hours": 0.1799884894821379,
+      "buys": 727.0,
+      "h1": 15.12,
+      "on_launchpad": true,
+      "sells": 522.0,
+      "volume1": 28734.26
+    },
+    "symbol": "BONZI",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DFFZsiwwbRLdW665wavkEF1j7UFKYV8N7JbQdBeRpump": {
     "alerted_at": "2027-01-01T12:40:31+00:00",
     "liquidity": null,
