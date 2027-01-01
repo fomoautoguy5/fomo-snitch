@@ -183,7 +183,8 @@ class Parsing(unittest.TestCase):
 
     def test_message_neutralises_hostile_symbols(self):
         message = bot.build_message(metrics(symbol="@everyone\n**[x](http://bad)**" + "z" * 500), 4)
-        self.assertEqual(message["allowed_mentions"], {"parse": []})
+        self.assertEqual(message["allowed_mentions"], {"parse": ["everyone"]})
+        self.assertTrue(message["content"].endswith(" @everyone"))
         self.assertNotIn("\n", message["content"])
         self.assertNotIn("http://", message["content"])
         self.assertLess(len(message["embeds"][0]["title"]), 256)
@@ -570,6 +571,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual((self.api.posts, self.state.exists()), ([], False))
         self.assertEqual(self.run_bot("--test"), 0)
         self.assertIn("TEST", self.api.posts[0]["content"])
+        self.assertEqual(self.api.posts[0]["allowed_mentions"], {"parse": []})
         self.assertFalse(self.state.exists())
 
     def test_missing_webhook_and_corrupt_state(self):

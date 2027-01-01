@@ -552,8 +552,8 @@ def build_message(t, tier, upgraded=False, reason=None, warning=None):
         return {"name": name, "value": value, "inline": inline}
 
     return {
-        "content": heading,
-        "allowed_mentions": {"parse": []},
+        "content": f"{heading} @everyone",
+        "allowed_mentions": {"parse": ["everyone"]},  # never users or roles named in a coin symbol
         "embeds": [{
             "title": heading,
             "url": link,
@@ -585,6 +585,7 @@ def send_test(webhook):
         "buys": 20, "sells": 10, "buys5": 9, "sells5": 4, "age_hours": 72,
     }
     message = build_message(example, 4, warning=copycat_text(3, 1))
+    message["allowed_mentions"] = {"parse": []}  # a test should not ping the server
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
     request_json(webhook, message)
