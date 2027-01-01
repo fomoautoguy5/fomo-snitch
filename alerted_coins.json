@@ -1,6 +1,7 @@
 {
   "solana:A8cDA7jpP7dmF7EB6pmfQWXVoLbcfESfUNwzT4gjpump": {
     "alerted_at": "2026-12-31T23:25:16+00:00",
+    "danger_at": "2027-01-01T00:00:25+00:00",
     "liquidity": 21665.58,
     "symbol": "2027",
     "tier": 6,
