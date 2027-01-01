@@ -41,9 +41,18 @@ COIN_LISTS = ("token-boosts/latest", "token-boosts/top", "token-profiles/latest"
 # GeckoTerminal only finds the coins; every number still comes from DexScreener.
 GECKO_API = "https://api.geckoterminal.com/api/v2"
 GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": "eth", "monad": "monad"}
-# The 5 minute list catches Solana coins within minutes of graduating.
-TRENDING_LISTS = [(chain, network, "1h") for chain, network in GECKO_NETWORKS.items()]
-TRENDING_LISTS.insert(1, ("solana", "solana", "5m"))
+
+
+def trending_lists(now):
+    """Five lists per scan, because GeckoTerminal blocks a sixth quick request.
+
+    Solana and BNB are in every scan. Base, Ethereum and Monad take turns sitting one out.
+    The 5 minute list catches Solana coins within minutes of graduating.
+    """
+    turns = ["base", "ethereum", "monad"]
+    turns.pop(int(now // 300) % 3)
+    return [("solana", "1h"), ("solana", "5m"), ("bnb", "1h"), *((chain, "1h") for chain in turns)]
+
 
 # Tiers are checked in number order. Later additions come after the original four.
 DANGER = 0
@@ -182,12 +191,11 @@ def fetch_active_tokens():
         for row in rows if isinstance(rows, list) else []:
             dex_chain = dig(row, "chainId")
             add(DEX_TO_FOMO.get(dex_chain, dex_chain), dig(row, "tokenAddress"))
-    for position, (chain, network, period) in enumerate(TRENDING_LISTS):
-        if position >= 5:
-            time.sleep(GECKO_PAUSE)  # GeckoTerminal allows about five quick requests
+    trending = trending_lists(time.time())
+    for chain, period in trending:
         try:
             # One attempt: the free limit is low, and the next run is only minutes away.
-            rows = dig(request_json(f"{GECKO_API}/networks/{network}/trending_pools?duration={period}", attempts=1), "data")
+            rows = dig(request_json(f"{GECKO_API}/networks/{GECKO_NETWORKS[chain]}/trending_pools?duration={period}", attempts=1), "data")
         except Exception as err:
             failures += 1
             print(f"WARNING: {chain} {period} trending list failed: {err}")
@@ -196,7 +204,7 @@ def fetch_active_tokens():
             # IDs look like "solana_<address>".
             token_id = dig(row, "relationships", "base_token", "data", "id")
             add(chain, token_id.partition("_")[2] if isinstance(token_id, str) else None)
-    if failures == len(COIN_LISTS) + len(TRENDING_LISTS):
+    if failures == len(COIN_LISTS) + len(trending):
         raise RuntimeError("every coin list failed")
     return tokens
 

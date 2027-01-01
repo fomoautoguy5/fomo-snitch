@@ -133,6 +133,11 @@ class Parsing(unittest.TestCase):
         self.assertAlmostEqual(bot.summarize("solana", pairs, now)["age_hours"], 18, places=3)
         self.assertIsNone(bot.summarize("solana", pairs[:1], now)["age_hours"])
 
+    def test_trending_lists_take_turns_within_the_limit(self):
+        scans = [[chain for chain, _ in bot.trending_lists(i * 300)] for i in range(3)]
+        self.assertTrue(all(len(s) == 5 and s[:3] == ["solana", "solana", "bnb"] for s in scans))
+        self.assertEqual([sum(c in s for s in scans) for c in ("base", "ethereum", "monad")], [2, 2, 2])
+
     def test_price_text(self):
         for value, text in ((0.00002046, "$0.00002046"), (1.5, "$1.500"), (64321.123, "$64,321.12"), (None, "n/a"), (0, "n/a")):
             self.assertEqual(bot.price_text(value), text)
