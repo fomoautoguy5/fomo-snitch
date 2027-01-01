@@ -1,4 +1,18 @@
 {
+  "bnb:0xaec945e04baf28b135fa7c640f624f8d90f1c3a6": {
+    "alerted_at": "2027-01-01T00:27:49+00:00",
+    "liquidity": 187565.39,
+    "symbol": "C98",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
+  "ethereum:0x38e68a37e401f7271568cecaac63c6b1e19130b4": {
+    "alerted_at": "2027-01-01T00:27:48+00:00",
+    "liquidity": 2860078.2,
+    "symbol": "BANANA",
+    "tier": 1,
+    "tier_name": "SAFE TREND"
+  },
   "solana:A8cDA7jpP7dmF7EB6pmfQWXVoLbcfESfUNwzT4gjpump": {
     "alerted_at": "2026-12-31T23:25:16+00:00",
     "danger_at": "2027-01-01T00:00:25+00:00",
