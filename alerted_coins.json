@@ -93,6 +93,7 @@
   },
   "solana:9nPM6facZ7KkTcciYaxWTo9SznuWC1q63sKmehauXdUc": {
     "alerted_at": "2027-01-01T01:26:02+00:00",
+    "danger_at": "2027-01-01T01:43:01+00:00",
     "liquidity": 95236.94,
     "symbol": "NASA bill",
     "tier": 7,
@@ -105,6 +106,13 @@
     "symbol": "2027",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:B6NXsruTaMCZv8PR2v12H9kzknfjh5HAyHe7sUGmHxyR": {
+    "alerted_at": "2027-01-01T01:44:59+00:00",
+    "liquidity": 14263.73,
+    "symbol": "USFF",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:DWXWcEi3KKPziw9EfDT2UV5j6tDQYBKEuLxwQ3C1YDEg": {
     "alerted_at": "2026-12-31T22:28:00+00:00",
