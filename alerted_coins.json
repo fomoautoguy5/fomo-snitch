@@ -2726,6 +2726,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T14:49:24+00:00"
   },
+  "solana:BvnpcFUULHLpyN5Nu8SuDPetNKLKCqkGt84vLmmHDWBa": {
+    "alerted_at": "2027-01-01T20:34:23+00:00",
+    "liquidity": null,
+    "price": 2.815e-06,
+    "stats": {
+      "age_hours": 0.5976122887267007,
+      "buys": 1193.0,
+      "h1": 61.59,
+      "on_launchpad": true,
+      "sells": 967.0,
+      "volume1": 48290.65
+    },
+    "symbol": "CEO",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Bwwezx9Lj8Rf8zHRdoUSso1J5xNKMZ81duawoKKSpump": {
     "alerted_at": "2027-01-01T16:18:31+00:00",
     "danger_at": "2027-01-01T16:29:16+00:00",
@@ -4229,6 +4245,7 @@
   },
   "solana:GjeZxGPSa53ReRkbQumToTcVJbWW51hWrgewrXWRpump": {
     "alerted_at": "2027-01-01T10:47:18+00:00",
+    "danger_at": "2027-01-01T20:34:46+00:00",
     "liquidity": null,
     "price": 9.496e-06,
     "stats": {
