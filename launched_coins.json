@@ -951,6 +951,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:D19WoPMpRySVLbPXKEtyQLr4JcttFtWy7LiyFZxGpump": {
+    "alerted_at": "2027-01-01T19:02:24+00:00",
+    "liquidity": null,
+    "price": 4.023e-06,
+    "stats": {
+      "age_hours": 0.20190711127387154,
+      "buys": 810.0,
+      "h1": 16.95,
+      "on_launchpad": true,
+      "sells": 669.0,
+      "volume1": 42263.47
+    },
+    "symbol": "dINU",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:D9gGtMzAm6ET22VDGngLWWaojtpTWu4nH59MYsYfXVwa": {
     "alerted_at": "2027-01-01T16:19:41+00:00",
     "liquidity": null,
