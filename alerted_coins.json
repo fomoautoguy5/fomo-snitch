@@ -67,6 +67,14 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x602eb4acb9497fcb1bbaca888c8ea1b05991ff2b": {
+    "alerted_at": "2027-01-01T03:52:39+00:00",
+    "liquidity": 30601.36,
+    "price": 0.0001506,
+    "symbol": "\u5929\u79e4\u5ea7\u5e01\ud83d\udca5",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0xaec945e04baf28b135fa7c640f624f8d90f1c3a6": {
     "alerted_at": "2027-01-01T00:27:49+00:00",
     "liquidity": 187565.39,
@@ -161,6 +169,7 @@
   },
   "solana:7G7gijSxMzQeUQCP7zgf1ZUA2WFtczrBdofvNVVTYM4k": {
     "alerted_at": "2027-01-01T03:45:19+00:00",
+    "danger_at": "2027-01-01T03:50:35+00:00",
     "liquidity": 24886.68,
     "price": 0.0002244,
     "symbol": "2027",
@@ -181,6 +190,14 @@
     "symbol": "2027",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "solana:8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump": {
+    "alerted_at": "2027-01-01T03:50:35+00:00",
+    "liquidity": 14835.79,
+    "price": 5.546e-05,
+    "symbol": "Mogwarts",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:8XHaV9QayR7TuznHmPRwJe98JrZXTeW1iyqu9fRTUc55": {
     "alerted_at": "2027-01-01T03:02:58+00:00",
@@ -214,6 +231,14 @@
     "symbol": "NASA bill",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:9uq3MujaZqoqdxypchw4H6DYfCMk4vwfzeA6VVeR39tC": {
+    "alerted_at": "2027-01-01T03:50:36+00:00",
+    "liquidity": 17701.85,
+    "price": 6.488e-05,
+    "symbol": "2027",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:A8cDA7jpP7dmF7EB6pmfQWXVoLbcfESfUNwzT4gjpump": {
     "alerted_at": "2026-12-31T23:25:16+00:00",
@@ -350,6 +375,14 @@
     "symbol": "MOONCOIN",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:HgpbUa8VN7zakrznKGPLjy7BGukGnv5udFNhhxFrY56M": {
+    "alerted_at": "2027-01-01T03:52:38+00:00",
+    "liquidity": 29727.75,
+    "price": 1.853e-05,
+    "symbol": "2027",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:HiRV5665pb5cTEgYMYF9bQvU9D6BE5yrm3NShfA6URTk": {
     "alerted_at": "2027-01-01T02:55:13+00:00",
