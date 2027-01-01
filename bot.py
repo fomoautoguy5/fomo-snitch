@@ -634,6 +634,9 @@ def check_coin(t, tier):
 
 
 def scam_line(flags, locked=None):
+    if flags and not any(flags):
+        # "###" is Discord's large text. Only a completely clean result gets it.
+        return f"### ✅ PASSED SCAM CHECK\n**No red flags found{', liquidity locked 🔒' if locked else ''}** (not a guarantee)"
     if locked:
         return "🔒 Liquidity locked\n" + scam_line(flags)
     if flags is None:
@@ -641,9 +644,7 @@ def scam_line(flags, locked=None):
     serious, minor = flags
     if serious:
         return f"**🚩 RED FLAGS: {', '.join((serious + minor)[:4])}**"
-    if minor:
-        return f"⚠️ Scam check: {', '.join(minor[:4])}"
-    return "🛡️ Scam check: no red flags found (not a guarantee)"
+    return f"⚠️ Scam check: {', '.join(minor[:4])}"
 
 
 # ---------- State ----------

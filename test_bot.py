@@ -227,6 +227,18 @@ class ScamCheck(unittest.TestCase):
             self.assertIsNone(bot.goplus_flags(junk))
 
 
+    def test_only_a_clean_result_is_highlighted(self):
+        self.assertTrue(bot.scam_line(([], []), True).startswith("### ✅"))
+        self.assertNotIn("locked", bot.scam_line(([], [])))  # not checked for older coins, so not claimed
+        for flags, want in ((None, "no data yet"), (([], ["Hidden owner"]), "⚠️ Scam check: Hidden owner"),
+                            ((["Bad"], []), "🚩 RED FLAGS: Bad")):
+            for locked in (True, None):
+                text = bot.scam_line(flags, locked)
+                self.assertIn(want, text)
+                self.assertNotIn("PASSED", text)
+                self.assertEqual("🔒 Liquidity locked" in text, bool(locked))
+
+
 class FakeApi(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -502,7 +514,7 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("could not confirm locked liquidity", self.log)
         self.api.rugcheck = {"score": 1, "risks": []}
         self.run_bot("--new")
-        self.assertIn("🔒 Liquidity locked", self.api.posts[1]["embeds"][0]["description"])
+        self.assertIn("### ✅ PASSED SCAM CHECK\n**No red flags found, liquidity locked 🔒**", self.api.posts[1]["embeds"][0]["description"])
 
     def test_young_coins_need_locked_liquidity(self):
         token = lambda **changes: {**bot.summarize("bnb", [pair(self.A, age_hours=5)], time.time()), **changes}
