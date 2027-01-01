@@ -247,6 +247,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:3NQzwASXQCExZTriFzrgCUk52LWVJHkAVHPmTAvw2qNs": {
+    "alerted_at": "2027-01-01T23:17:16+00:00",
+    "liquidity": null,
+    "price": 3.63e-06,
+    "stats": {
+      "age_hours": 0.17147630797492133,
+      "buys": 1640.0,
+      "h1": 13.48,
+      "on_launchpad": true,
+      "sells": 1280.0,
+      "volume1": 78666.46
+    },
+    "symbol": "Alliance",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:3y1mePoziv7g9eadcWLzUrY86udKM1VXHDi77mKQpump": {
     "alerted_at": "2027-01-01T21:24:25+00:00",
     "liquidity": null,
