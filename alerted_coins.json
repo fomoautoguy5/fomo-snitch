@@ -20,6 +20,13 @@
     "tier": 1,
     "tier_name": "SAFE TREND"
   },
+  "solana:6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": {
+    "alerted_at": "2027-01-01T01:00:25+00:00",
+    "liquidity": 171740.57,
+    "symbol": "Max",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
     "alerted_at": "2027-01-01T00:35:25+00:00",
     "liquidity": 67457.25,
