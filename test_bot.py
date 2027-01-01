@@ -224,8 +224,9 @@ class FakeApi(BaseHTTPRequestHandler):
         s = self.server
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         s.attempts += 1
-        if s.discord != 204:
-            return self.reply(s.discord)
+        if s.discord != 204 or self.path in s.broken:
+            return self.reply(404 if self.path in s.broken else s.discord)
+        s.hooks.append(self.path)
         s.posts.append(body)
         self.reply(204)
 
@@ -242,7 +243,7 @@ class EndToEnd(unittest.TestCase):
 
     def setUp(self):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), FakeApi)
-        self.api.paths, self.api.posts, self.api.attempts = [], [], 0
+        self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
@@ -257,7 +258,7 @@ class EndToEnd(unittest.TestCase):
         for patch in (mock.patch.object(bot, "API", base), mock.patch.object(bot, "GECKO_API", base),
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
-                      mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook"}),
+                      mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", "DISCORD_WEBHOOK_LAUNCHED": ""}),
                       mock.patch.object(bot.time, "sleep")):
             patch.start()
             self.addCleanup(patch.stop)
@@ -429,6 +430,29 @@ class EndToEnd(unittest.TestCase):
         self.api.full = {**self.api.batch, "solana/Old": [coins["Old"], pair("Old", liquidity=1, age_hours=900)]}
         self.run_bot("--new")
         self.assertEqual(self.api.posts, [])
+
+    def test_launched_alerts_use_their_own_channel(self):
+        second = bot.os.environ["DISCORD_WEBHOOK"] + "2"
+        with mock.patch.dict("os.environ", {"DISCORD_WEBHOOK_LAUNCHED": second}):
+            self.api.boosts = []
+            self.api.new = {"solana": [self.new_pool("solana", "New", 20)]}
+            self.api.batch = self.api.full = {"solana/New": [self.launch("New")]}
+            self.run_bot("--new")
+            self.assertEqual(self.api.hooks, ["/hook2"])
+            # The crash goes to the same channel. If that channel is gone, the main one still works.
+            self.api.boosts = [{"chainId": "solana", "tokenAddress": "Main"}]
+            self.api.batch = self.api.full = {"solana/New": [self.launch("New", h1=-80)], "solana/Main": [pair("Main")]}
+            self.api.broken = {"/hook2"}
+            self.assertEqual(self.run_bot(), 1)
+            self.assertIn("DISCORD_WEBHOOK_LAUNCHED secret", self.log)
+            self.assertNotIn("/hook", self.log)
+            self.assertEqual(self.api.hooks, ["/hook2", "/hook"])
+            self.api.broken = set()
+            self.run_bot()
+            self.assertEqual(self.api.hooks, ["/hook2", "/hook", "/hook2"])
+            self.assertIn("DANGER", self.api.posts[2]["content"])
+            self.run_bot("--test")
+            self.assertEqual(self.api.hooks[3:5], ["/hook", "/hook2"])
 
     def test_launchpad_coins_need_more_trading_but_no_liquidity(self):
         pad = {"dexId": "pumpfun", "liquidity": None}

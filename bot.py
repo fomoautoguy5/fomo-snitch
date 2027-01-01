@@ -1,6 +1,7 @@
 """fomo-snitch: DexScreener + GeckoTerminal -> Discord token alerts.
 
 Alerts only: no wallet, no trading, no AI calls. Standard library only.
+JUST LAUNCHED alerts go to DISCORD_WEBHOOK_LAUNCHED if it is set, else to DISCORD_WEBHOOK.
 
     python bot.py             scan and send alerts to DISCORD_WEBHOOK
     python bot.py --dry-run   scan and print; sends and saves nothing
@@ -588,20 +589,30 @@ def send_test(webhook):
     message["allowed_mentions"] = {"parse": []}  # a test should not ping the server
     message["content"] = "✅ fomo-snitch is connected. This is a TEST with made-up numbers, not a coin alert."
     message["embeds"][0]["title"] = "TEST: this is what an alert looks like"
-    request_json(webhook, message)
+    for url in dict.fromkeys((webhook, launched_webhook(webhook))):
+        request_json(url, message)
 
 
 # ---------- Sending ----------
 
+def launched_webhook(webhook):
+    return os.environ.get("DISCORD_WEBHOOK_LAUNCHED", "").strip() or webhook
+
+
 def deliver(alerts, state, webhook, dry_run):
     """Send alerts and save each one that Discord accepts. Returns (sent, failed)."""
-    sent, failed = 0, 0
+    sent, failed, down = 0, 0, set()
     for tier, key, token, message in alerts:
         if dry_run:
             print(json.dumps(message, indent=2, ensure_ascii=False))
             continue
+        # A DANGER alert goes to the channel that had the coin's first alert.
+        launched = LAUNCHED in (tier, dig(state.get(key), "tier") if tier == DANGER else None)
+        url = launched_webhook(webhook) if launched else webhook
+        if url in down:
+            continue
         try:
-            request_json(webhook, message)
+            request_json(url, message)
         except Exception as err:
             # Not saved, so the next run tries this coin again.
             failed += 1
@@ -610,8 +621,9 @@ def deliver(alerts, state, webhook, dry_run):
             if code == 400:
                 continue  # only this message was rejected
             if code in (401, 403, 404):
-                print("ERROR: Discord refused the webhook. Update the DISCORD_WEBHOOK secret.")
-            break  # Discord is unreachable, so leave the rest for the next run
+                print(f"ERROR: Discord refused the webhook. Update the DISCORD_WEBHOOK{'_LAUNCHED' if url != webhook else ''} secret.")
+            down.add(url)  # leave this channel's other alerts for the next run
+            continue
         sent_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if tier == DANGER:
             state[key]["danger_at"] = sent_at

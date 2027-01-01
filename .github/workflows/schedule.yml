@@ -33,11 +33,13 @@ jobs:
         if: ${{ inputs.test_message }}
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_LAUNCHED: ${{ secrets.DISCORD_WEBHOOK_LAUNCHED }}
         run: python3 bot.py --test
 
       - name: Scan and alert
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_LAUNCHED: ${{ secrets.DISCORD_WEBHOOK_LAUNCHED }}
         run: python3 bot.py
 
       # After the main alerts, because GeckoTerminal's limit is per minute and the scan above uses it up.
@@ -47,6 +49,7 @@ jobs:
         timeout-minutes: 4
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_LAUNCHED: ${{ secrets.DISCORD_WEBHOOK_LAUNCHED }}
         run: sleep 65 && python3 bot.py --new
 
       - name: Save alerted coins
