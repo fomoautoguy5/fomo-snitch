@@ -1239,6 +1239,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:FKW3wBpn1xaYW86UpB784qyBLLjGYuP5CpMh9nkHeM5b": {
+    "alerted_at": "2027-01-01T19:54:39+00:00",
+    "liquidity": null,
+    "price": 4.499e-06,
+    "stats": {
+      "age_hours": 0.23626937435732948,
+      "buys": 574.0,
+      "h1": 65.81,
+      "on_launchpad": true,
+      "sells": 493.0,
+      "volume1": 36658.44
+    },
+    "symbol": "HERPES",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:FSFmMps51NDM4EK97aXg9JJ6TZw99xvcopitkynXpump": {
     "alerted_at": "2027-01-01T13:21:14+00:00",
     "liquidity": null,
