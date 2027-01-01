@@ -2186,6 +2186,7 @@
   },
   "solana:FSFmMps51NDM4EK97aXg9JJ6TZw99xvcopitkynXpump": {
     "alerted_at": "2027-01-01T13:21:14+00:00",
+    "danger_at": "2027-01-01T14:11:29+00:00",
     "liquidity": null,
     "price": 4.082e-06,
     "stats": {
@@ -2231,6 +2232,22 @@
       "volume1": 34540.33
     },
     "symbol": "EtherFolld",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:FYhEZmCWvvap18dhSnSwEKc6C9AYf7wuLWovQ9QGpump": {
+    "alerted_at": "2027-01-01T14:10:21+00:00",
+    "liquidity": null,
+    "price": 1.73e-05,
+    "stats": {
+      "age_hours": 0.16702725569407145,
+      "buys": 1259.0,
+      "h1": 822.0,
+      "on_launchpad": true,
+      "sells": 886.0,
+      "volume1": 65136.8
+    },
+    "symbol": "Rig",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
