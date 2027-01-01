@@ -727,6 +727,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:8bAHtxNpT4BEwAwUuRBNf1jaN8WKPJ9PmH9CZU2hqtcX": {
+    "alerted_at": "2027-01-01T23:00:33+00:00",
+    "liquidity": null,
+    "price": 3.366e-06,
+    "stats": {
+      "age_hours": 0.26567589051193663,
+      "buys": 829.0,
+      "h1": 96.55,
+      "on_launchpad": true,
+      "sells": 438.0,
+      "volume1": 25023.35
+    },
+    "symbol": "LARP",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8dwQYGt8wErWkgPyHxpEZFj7Rb2RUW56vw25tT8dpump": {
     "alerted_at": "2027-01-01T08:52:40+00:00",
     "liquidity": null,
