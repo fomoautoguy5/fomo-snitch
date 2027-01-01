@@ -1153,6 +1153,7 @@
   "solana:7WQswMhYjmN9v9k9DWaySwqujPSpbyikdQLX5tk6pump": {
     "alerted_at": "2027-01-01T16:04:21+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 4.118e-06,
     "stats": {
       "age_hours": 0.20473863608307308,
@@ -2032,6 +2033,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T14:49:24+00:00"
+  },
+  "solana:Bwwezx9Lj8Rf8zHRdoUSso1J5xNKMZ81duawoKKSpump": {
+    "alerted_at": "2027-01-01T16:18:31+00:00",
+    "liquidity": 12082.02,
+    "price": 3.96e-05,
+    "stats": {
+      "age_hours": 0.2221379733747906,
+      "buys": 1934.0,
+      "h1": 51.26,
+      "on_launchpad": false,
+      "sells": 1781.0,
+      "volume1": 66764.76
+    },
+    "symbol": "RETARD",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:C6frjjhoiWyiumg9yREFc8U89xe5kwvtqH3HPjXJpump": {
     "alerted_at": "2027-01-01T10:26:21+00:00",
