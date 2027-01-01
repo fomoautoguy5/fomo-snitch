@@ -628,6 +628,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BDNTHystfZsb28irpUcwmyumcqgmsaLZYYUWFBZhpump": {
+    "alerted_at": "2027-01-01T08:20:39+00:00",
+    "liquidity": 10264.26,
+    "price": 2.962e-05,
+    "stats": {
+      "age_hours": 0.13069943070411683,
+      "buys": 399.0,
+      "h1": 21.6,
+      "on_launchpad": false,
+      "sells": 333.0,
+      "volume1": 18652.99
+    },
+    "symbol": "Ekko",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:BaYV3wWRgwKkhGsVT4XLpeT5hQWHB3x2EewehuuApump": {
     "alerted_at": "2027-01-01T06:30:27+00:00",
     "danger_at": "2027-01-01T07:47:15+00:00",
