@@ -402,7 +402,7 @@ def classify(t):
             and traded and buys >= 50 and buys >= 0.9 * sells):
         return GRADUATED
     if (age is not None and age < 24
-            and at_least("liquidity", 40_000) and at_least("h1", 25)
+            and at_least("liquidity", 40_000) and between("h1", 25, TOO_LATE)
             and traded and buys >= 1.5 * sells):
         return 3
     if (at_least("liquidity", 50_000) and at_least("volume24", 100_000)
@@ -439,6 +439,9 @@ def looks_fake(t):
     return t["volume1"] is not None and trades >= 100 and t["volume1"] / trades < 10
 
 
+TOO_LATE = 300  # % in an hour. Of 38 EARLY SCOUT and JUST LAUNCHED coins past this, only 4 doubled after the alert
+
+
 def launch_ok(t):
     """Rules for JUST LAUNCHED, apart from age."""
     # The 5 minute check matters: many fake launches are traded by bots for a few minutes, then abandoned.
@@ -450,7 +453,7 @@ def launch_ok(t):
     else:
         big_enough = (t["liquidity"] or 0) >= 15_000 and t["volume1"] >= 15_000 and t["buys"] >= 75
     # Almost no sells can mean holders are unable to sell, and a rise above 1,000% is usually a fake price.
-    return (big_enough and 0 < t["h1"] <= 1000 and t["sells"] >= 20 and t["buys"] >= 1.1 * t["sells"]
+    return (big_enough and 0 < t["h1"] <= TOO_LATE and t["sells"] >= 20 and t["buys"] >= 1.1 * t["sells"]
             and t["buys5"] >= 10 and t["buys5"] >= t["sells5"])
 
 
@@ -627,7 +630,9 @@ def mega_spike(key, entry, t, scanned_pairs):
     note = f"🌋 Up {t['m5']:.0f}% in 5 minutes and {t['h1']:.0f}% in 1h"
     if num(dig(entry, "price")) and t["price"]:
         note += f"\n📊 {since_alert(entry, t)}"
-    return MEGA_SPIKE, key, t, build_message(t, MEGA_SPIKE, reason=note, warning=warnings(t, scanned_pairs, flags, locked))
+    message = build_message(t, MEGA_SPIKE, reason=note, warning=warnings(t, scanned_pairs, flags, locked))
+    # Past this it is news, not a chance to be early, so nobody is pinged.
+    return MEGA_SPIKE, key, t, without_ping(message) if t["h1"] > TOO_LATE else message
 
 
 def has_good_signs(entry, t, now):

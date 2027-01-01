@@ -47,13 +47,18 @@ class Tiers(unittest.TestCase):
 
     def test_early_scout(self):
         base = metrics(liquidity=40e3, volume24=None, h1=25, h6=None, h24=None, buys=15, age_hours=23.9)
-        self.check(base, 3, [{"h1": 5000}], [
+        self.check(base, 3, [{"h1": 300}], [
             {"age_hours": 24}, {"liquidity": 39_999}, {"h1": 24.9}, {"buys": 14}, {"buys": 0, "sells": 0}])
 
     def test_heads_up(self):
         base = metrics(liquidity=50e3, volume24=100e3, h1=10, h6=None, h24=None, age_hours=None)
         self.check(base, 4, [{"h1": 25}], [
             {"liquidity": 49_999}, {"volume24": 99_999}, {"h1": 9.9}, {"h1": 25.1}, {"buys": 10}])
+
+    def test_early_scout_is_not_sent_late(self):
+        base = metrics(liquidity=40e3, volume24=None, h6=None, h24=None, buys=150, sells=100, age_hours=5)
+        self.assertEqual(bot.classify({**base, "h1": 300}), 3)
+        self.assertIsNone(bot.classify({**base, "h1": 300.1}))
 
     def test_breakout(self):
         base = metrics(liquidity=50e3, volume24=100e3, h1=40, h6=None, h24=None, buys=115, sells=100, age_hours=72)
@@ -887,6 +892,7 @@ class EndToEnd(unittest.TestCase):
         self.api.burned = 1000
         self.assertEqual(at(1, 15, 1700), ["🌋 MEGA SPIKE"])
         self.assertIn("🌋 Up 15% in 5 minutes and 1700% in 1h", self.api.posts[0]["embeds"][0]["description"])
+        self.assertNotIn("@everyone", self.api.posts[0]["content"])  # already ran, so no ping
         self.assertEqual(len(at(1.1, 60, 1700)), 1)  # once per coin
         self.assertEqual(at(2.1, 60, 1700)[1:], ["📈 UP SINCE ALERT"])  # and it is watched from then on
         self.assertEqual(at(0.4, 5, -20)[2:], ["🔴 DANGER"])
@@ -1028,8 +1034,8 @@ class EndToEnd(unittest.TestCase):
     def test_launch_limits(self):
         base = metrics(liquidity=15e3, volume1=15e3, h1=0.1, buys=77, sells=70, buys5=10, sells5=10, on_launchpad=False)
         self.assertTrue(bot.launch_ok(base))
-        self.assertTrue(bot.launch_ok({**base, "h1": 1000, "buys": 75, "sells": 20}))
-        for change in ({"liquidity": 14_999}, {"liquidity": None}, {"volume1": 14_999}, {"h1": 0}, {"h1": 1001},
+        self.assertTrue(bot.launch_ok({**base, "h1": 300, "buys": 75, "sells": 20}))
+        for change in ({"liquidity": 14_999}, {"liquidity": None}, {"volume1": 14_999}, {"h1": 0}, {"h1": 301},
                        {"buys": 74, "sells": 20}, {"sells": 19}, {"sells": 71}, {"buys5": 9, "sells5": 0}, {"sells5": 11},
                        {"buys5": None}):
             self.assertFalse(bot.launch_ok({**base, **change}), change)
