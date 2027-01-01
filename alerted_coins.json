@@ -121,6 +121,14 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
+    "alerted_at": "2027-01-01T03:09:03+00:00",
+    "liquidity": 67011.21,
+    "price": 9.93e-05,
+    "symbol": "oracle",
+    "tier": 5,
+    "tier_name": "BREAKOUT"
+  },
   "solana:5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
     "alerted_at": "2027-01-01T01:55:15+00:00",
     "liquidity": 63209.13,
@@ -280,6 +288,7 @@
   },
   "solana:HiRV5665pb5cTEgYMYF9bQvU9D6BE5yrm3NShfA6URTk": {
     "alerted_at": "2027-01-01T02:55:13+00:00",
+    "danger_at": "2027-01-01T03:09:03+00:00",
     "liquidity": 21876.04,
     "milestone": 2,
     "price": 0.0001742,
