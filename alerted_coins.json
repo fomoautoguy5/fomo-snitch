@@ -472,6 +472,7 @@
   "solana:GsAMBQpDWuZZuRyC6yGTDWUWKscoCyFjfpazoTtqpump": {
     "alerted_at": "2027-01-01T04:34:15+00:00",
     "liquidity": 10674.14,
+    "milestone": 2,
     "price": 3.206e-05,
     "symbol": "AGENT4",
     "tier": 6,
