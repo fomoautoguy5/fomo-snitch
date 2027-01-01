@@ -87,6 +87,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump": {
+    "alerted_at": "2027-01-01T08:25:24+00:00",
+    "liquidity": null,
+    "price": 2.113e-05,
+    "stats": {
+      "age_hours": 0.17574680911170112,
+      "buys": 983.0,
+      "h1": 630.0,
+      "on_launchpad": true,
+      "sells": 647.0,
+      "volume1": 47893.11
+    },
+    "symbol": "Flywheel",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A8QBjY2yVws9YmHJGwwqH1y8hkGWzRvu5qtkEkuwJEyt": {
     "alerted_at": "2027-01-01T07:08:16+00:00",
     "liquidity": null,
