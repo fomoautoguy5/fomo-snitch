@@ -2401,6 +2401,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:DX9vJPtawgmMaxjQC5CC4cJ7D9Rn7T86mEZCJfVHpump": {
+    "alerted_at": "2027-01-01T16:31:29+00:00",
+    "liquidity": null,
+    "price": 1.332e-05,
+    "stats": {
+      "age_hours": 0.1754849602116479,
+      "buys": 931.0,
+      "h1": 476.0,
+      "on_launchpad": true,
+      "sells": 662.0,
+      "volume1": 52328.14
+    },
+    "symbol": "GAPE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DaCytW7UD5BqHYVcjCd2KtpEkRSkaNUWSj2UM1L8pump": {
     "alerted_at": "2027-01-01T16:05:24+00:00",
     "danger_at": "2027-01-01T16:16:00+00:00",
@@ -2728,6 +2744,22 @@
     "symbol": "FOREX",
     "tier": 11,
     "tier_name": "MEGA SPIKE"
+  },
+  "solana:F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW": {
+    "alerted_at": "2027-01-01T16:34:28+00:00",
+    "liquidity": 12004.61,
+    "price": 3.908e-05,
+    "stats": {
+      "age_hours": 0.2819767232735952,
+      "buys": 737.0,
+      "h1": 56.35,
+      "on_launchpad": false,
+      "sells": 846.0,
+      "volume1": 40188.12
+    },
+    "symbol": "KERMIT",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:FBZSpc9wtRWS1G9AuKGqXnQYUTwb61n78gBKchHRpump": {
     "alerted_at": "2027-01-01T15:53:26+00:00",
