@@ -276,6 +276,7 @@
   },
   "solana:CKjrv9gg7JmzK86L7W8sKdicCNzp1eyMufdB9VY74URm": {
     "alerted_at": "2027-01-01T03:56:56+00:00",
+    "danger_at": "2027-01-01T04:03:12+00:00",
     "liquidity": 19566.39,
     "price": 8.771e-05,
     "symbol": "SANCTUARY",
@@ -413,6 +414,7 @@
   },
   "solana:HgpbUa8VN7zakrznKGPLjy7BGukGnv5udFNhhxFrY56M": {
     "alerted_at": "2027-01-01T03:52:38+00:00",
+    "danger_at": "2027-01-01T04:03:13+00:00",
     "liquidity": 29727.75,
     "price": 1.853e-05,
     "symbol": "2027",
