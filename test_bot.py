@@ -63,11 +63,11 @@ class Tiers(unittest.TestCase):
         self.assertEqual(bot.classify({**base, "age_hours": 5, "buys": 150}), 3)
 
     def test_graduated(self):
-        base = metrics(liquidity=20e3, volume24=None, volume1=25e3, h1=10, h6=None, h24=None,
-                       buys=125, sells=100, age_hours=2, graduated_hours=3)
+        base = metrics(liquidity=10e3, volume24=None, volume1=10e3, h1=5, h6=None, h24=None,
+                       buys=90, sells=100, age_hours=2, graduated_hours=6)
         self.check(base, 6, [{"h1": 900}, {"graduated_hours": 0.1}, {"age_hours": 90}], [
-            {"graduated_hours": 3.1}, {"graduated_hours": None}, {"liquidity": 19_999}, {"volume1": 24_999},
-            {"volume1": None}, {"h1": 9.9}, {"buys": 124}, {"buys": 99, "sells": 10}])
+            {"graduated_hours": 6.1}, {"graduated_hours": None}, {"liquidity": 9_999}, {"volume1": 9_999},
+            {"volume1": None}, {"h1": 4.9}, {"buys": 89}, {"buys": 49, "sells": 10}])
         self.assertEqual(bot.classify({**base, "liquidity": 75e3, "h1": 25, "buys": 200}), 3)
 
     def test_danger_limits(self):
@@ -516,6 +516,18 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual([p["content"].split(":")[0] for p in self.api.posts],
                          ["👀 HEADS UP", "📈 UP SINCE ALERT", "📈 UP SINCE ALERT"])
         self.assertIn("Up 6.0x since the alert ($1.000 → $6.000)", self.api.posts[2]["embeds"][0]["description"])
+
+    def test_launchpad_coin_alerts_again_when_it_graduates(self):
+        busy = {"h1": {"buys": 300, "sells": 200}, "m5": {"buys": 10, "sells": 10}}
+        pad = {**self.launch("Pad", txns=busy, dexId="pumpfun"), "liquidity": None}
+        self.api.boosts = [{"chainId": "solana", "tokenAddress": "Pad"}]
+        self.api.new = {"solana": [self.new_pool("solana", "Pad", 20)]}
+        self.api.batch = self.api.full = {"solana/Pad": [pad]}
+        self.run_bot("--new")
+        self.api.batch = self.api.full = {"solana/Pad": [pad, self.launch("Pad", txns=busy, dexId="pumpswap")]}
+        self.run_bot()
+        self.run_bot()
+        self.assertEqual([p["content"].split(" (")[0] for p in self.api.posts], ["🆕 JUST LAUNCHED", "🎓 GRADUATED"])
 
     def test_launched_alerts_use_their_own_channel(self):
         second = bot.os.environ["DISCORD_WEBHOOK"] + "2"

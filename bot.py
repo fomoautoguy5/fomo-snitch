@@ -41,6 +41,9 @@ COIN_LISTS = ("token-boosts/latest", "token-boosts/top", "token-profiles/latest"
 # GeckoTerminal only finds the coins; every number still comes from DexScreener.
 GECKO_API = "https://api.geckoterminal.com/api/v2"
 GECKO_NETWORKS = {"solana": "solana", "bnb": "bsc", "base": "base", "ethereum": "eth", "monad": "monad"}
+# The 5 minute list catches Solana coins within minutes of graduating.
+TRENDING_LISTS = [(chain, network, "1h") for chain, network in GECKO_NETWORKS.items()]
+TRENDING_LISTS.insert(1, ("solana", "solana", "5m"))
 
 # Tiers are checked in number order. Later additions come after the original four.
 DANGER = 0
@@ -75,7 +78,7 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
              "If you hold it, decide if you want to take some profit. It can drop just as fast."),
     LAUNCHED: ("Under an hour old, going up, and people are still buying it.",
                "Most new coins die or are scams. Check you can sell it, and who holds the most."),
-    GRADUATED: ("Just moved from its launchpad to open trading, and it's pumping.",
+    GRADUATED: ("Recently moved from its launchpad to open trading, and it's going up.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
 }
 SEND_ORDER = (DANGER, PROFIT, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most important first
@@ -83,7 +86,7 @@ SEND_ORDER = (DANGER, PROFIT, 1, 2, 3, 5, 4, GRADUATED, LAUNCHED)  # most import
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
 LAUNCHPAD_SUFFIXES = ("pump", "bonk")  # Solana address endings, for when the launchpad pair is not listed
-GRADUATED_HOURS = 3
+GRADUATED_HOURS = 6
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
 NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
@@ -179,19 +182,19 @@ def fetch_active_tokens():
         for row in rows if isinstance(rows, list) else []:
             dex_chain = dig(row, "chainId")
             add(DEX_TO_FOMO.get(dex_chain, dex_chain), dig(row, "tokenAddress"))
-    for chain, network in GECKO_NETWORKS.items():
+    for chain, network, period in TRENDING_LISTS:
         try:
             # One attempt: the free limit is low, and the next run is only minutes away.
-            rows = dig(request_json(f"{GECKO_API}/networks/{network}/trending_pools?duration=1h", attempts=1), "data")
+            rows = dig(request_json(f"{GECKO_API}/networks/{network}/trending_pools?duration={period}", attempts=1), "data")
         except Exception as err:
             failures += 1
-            print(f"WARNING: {chain} trending list failed: {err}")
+            print(f"WARNING: {chain} {period} trending list failed: {err}")
             continue
         for row in rows if isinstance(rows, list) else []:
             # IDs look like "solana_<address>".
             token_id = dig(row, "relationships", "base_token", "data", "id")
             add(chain, token_id.partition("_")[2] if isinstance(token_id, str) else None)
-    if failures == len(COIN_LISTS) + len(GECKO_NETWORKS):
+    if failures == len(COIN_LISTS) + len(TRENDING_LISTS):
         raise RuntimeError("every coin list failed")
     return tokens
 
@@ -347,8 +350,8 @@ def classify(t):
             and between("h1", 25, 200) and traded and buys >= 1.15 * sells):
         return 5
     if (t.get("graduated_hours") is not None and t["graduated_hours"] <= GRADUATED_HOURS
-            and at_least("liquidity", 20_000) and at_least("volume1", 25_000) and at_least("h1", 10)
-            and traded and buys >= 100 and buys >= 1.25 * sells):
+            and at_least("liquidity", 10_000) and at_least("volume1", 10_000) and at_least("h1", 5)
+            and traded and buys >= 50 and buys >= 0.9 * sells):
         return GRADUATED
     return None
 
@@ -921,7 +924,9 @@ def main():
             continue
         matched += 1
         previous = dig(entry, "tier")
-        if should_alert(tier, previous):
+        # A coin first alerted on its launchpad (so without liquidity) is worth a second look once it graduates.
+        just_graduated = tier == GRADUATED and previous == LAUNCHED and not entry.get("liquidity")
+        if should_alert(tier, previous) or just_graduated:
             flags = scam_check(token)
             if tier in BLOCKED_TIERS and flags and flags[0]:
                 print(f"Blocked {key}: {', '.join(flags[0])}")
