@@ -1832,6 +1832,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:8QMjSMNUbPoBTvcN4RiLrV5T7dBaGSRyAwRLQvqPpump": {
+    "alerted_at": "2027-01-01T21:12:21+00:00",
+    "liquidity": 11455.74,
+    "price": 3.687e-05,
+    "stats": {
+      "age_hours": 0.0990866216023763,
+      "buys": 663.0,
+      "h1": 45.99,
+      "on_launchpad": false,
+      "sells": 242.0,
+      "volume1": 14792.9
+    },
+    "symbol": "TWEET",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump": {
     "alerted_at": "2027-01-01T03:50:35+00:00",
     "danger_at": "2027-01-01T05:50:16+00:00",
