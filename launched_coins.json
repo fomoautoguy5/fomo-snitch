@@ -38,5 +38,21 @@
     "symbol": "LeanWave",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:BaYV3wWRgwKkhGsVT4XLpeT5hQWHB3x2EewehuuApump": {
+    "alerted_at": "2027-01-01T06:30:27+00:00",
+    "liquidity": null,
+    "price": 3.783e-06,
+    "stats": {
+      "age_hours": 0.2992274409532547,
+      "buys": 734.0,
+      "h1": 120.0,
+      "on_launchpad": true,
+      "sells": 618.0,
+      "volume1": 41591.98
+    },
+    "symbol": "CHUNGUS",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
