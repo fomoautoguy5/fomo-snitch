@@ -2203,6 +2203,7 @@
   "solana:8bAHtxNpT4BEwAwUuRBNf1jaN8WKPJ9PmH9CZU2hqtcX": {
     "alerted_at": "2027-01-01T23:00:33+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 3.366e-06,
     "stats": {
       "age_hours": 0.26567589051193663,
