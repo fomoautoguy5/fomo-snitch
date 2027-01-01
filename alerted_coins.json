@@ -16,6 +16,7 @@
   "base:0x6a4a961618274d185ba3773aba749b1e7fe922bd": {
     "alerted_at": "2027-01-01T03:56:12+00:00",
     "liquidity": 58478.35,
+    "milestone": 2,
     "price": 0.0001087,
     "symbol": "QUADRA",
     "tier": 7,
@@ -313,6 +314,7 @@
     "alerted_at": "2027-01-01T06:50:21+00:00",
     "liquidity": 11639.35,
     "price": 3.477e-05,
+    "spike_at": "2027-01-01T07:00:27+00:00",
     "stats": {
       "age_hours": 0.16942728850576613,
       "buys": 1171.0,
