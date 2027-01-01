@@ -1362,6 +1362,7 @@
   },
   "solana:7FpeF9uF6H3aG2kQi4ZeZDnrrodCgdycysZU4HDepump": {
     "alerted_at": "2027-01-01T19:50:26+00:00",
+    "danger_at": "2027-01-01T20:03:52+00:00",
     "liquidity": null,
     "price": 8.356e-06,
     "stats": {
@@ -3619,6 +3620,7 @@
   },
   "solana:FKW3wBpn1xaYW86UpB784qyBLLjGYuP5CpMh9nkHeM5b": {
     "alerted_at": "2027-01-01T19:54:39+00:00",
+    "danger_at": "2027-01-01T20:03:52+00:00",
     "liquidity": null,
     "price": 4.499e-06,
     "stats": {
