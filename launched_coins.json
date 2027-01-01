@@ -1031,6 +1031,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DyPfFRtSqEVpw3DNzbRtWLxHNw8842bu4BHbfGBApump": {
+    "alerted_at": "2027-01-01T18:11:41+00:00",
+    "liquidity": null,
+    "price": 7.952e-06,
+    "stats": {
+      "age_hours": 0.23024264176686604,
+      "buys": 1225.0,
+      "h1": 162.0,
+      "on_launchpad": true,
+      "sells": 1050.0,
+      "volume1": 61740.97
+    },
+    "symbol": "GEEKED",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EJsyKVi7WD8ZrtHZV9569npjcDF19r8Xf3DQuerKpump": {
     "alerted_at": "2027-01-01T16:21:21+00:00",
     "liquidity": null,
