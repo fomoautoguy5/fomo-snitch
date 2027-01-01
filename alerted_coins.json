@@ -3791,6 +3791,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Fr6tZWDh5obLxakyCzrZqtEKX6zAtcgUGhygKsjpump": {
+    "alerted_at": "2027-01-01T19:57:23+00:00",
+    "liquidity": 12773.06,
+    "price": 4.452e-05,
+    "stats": {
+      "age_hours": 0.16011737419499292,
+      "buys": 565.0,
+      "h1": 66.64,
+      "on_launchpad": false,
+      "sells": 343.0,
+      "volume1": 11630.0
+    },
+    "symbol": "DUCK",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:GCuFaDQ1rocn8JewjhfFmjkpuU4bF8JLHJmV3BNTfvkD": {
     "alerted_at": "2027-01-01T17:56:19+00:00",
     "liquidity": 20961.55,
