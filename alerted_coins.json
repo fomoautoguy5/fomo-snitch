@@ -205,5 +205,13 @@
     "symbol": "faucet",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:Gk6PGiMhuWQ39mkH4CfR3CATBSKezksaq8sFHCTFcam5": {
+    "alerted_at": "2027-01-01T02:27:12+00:00",
+    "liquidity": 23274.35,
+    "price": 2.134e-05,
+    "symbol": "FREE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   }
 }
