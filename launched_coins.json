@@ -279,6 +279,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:FTe5WRzMcaXiwGH3Rq8iEJx1FP5nTjhTMiBCfdowpump": {
+    "alerted_at": "2027-01-01T10:04:18+00:00",
+    "liquidity": null,
+    "price": 6.378e-06,
+    "stats": {
+      "age_hours": 0.172310791876581,
+      "buys": 608.0,
+      "h1": 112.0,
+      "on_launchpad": true,
+      "sells": 463.0,
+      "volume1": 28861.29
+    },
+    "symbol": "FATIGUE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:FVo8ePXPcDxw9LG9QQrBcbVQqaGrGedEdJVq83VZpump": {
     "alerted_at": "2027-01-01T09:55:26+00:00",
     "liquidity": null,
