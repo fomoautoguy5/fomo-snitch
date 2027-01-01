@@ -203,6 +203,23 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:4CrXXoikBTsCu1kiXEcvvNjnNJ8MGtHJ2KTSSgA6pump": {
+    "alerted_at": "2027-01-01T06:24:20+00:00",
+    "danger_at": "2027-01-01T06:27:28+00:00",
+    "liquidity": null,
+    "price": 8.497e-06,
+    "stats": {
+      "age_hours": 0.22957284245226117,
+      "buys": 544.0,
+      "h1": 375.0,
+      "on_launchpad": true,
+      "sells": 353.0,
+      "volume1": 25593.63
+    },
+    "symbol": "Orsu",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
     "danger_at": "2027-01-01T03:35:14+00:00",
