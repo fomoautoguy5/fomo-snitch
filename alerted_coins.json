@@ -1655,6 +1655,7 @@
   },
   "solana:Bo34KYjx5D5Xnq3EBaS3YSX7t2RzHGfLUzi6o6kwpump": {
     "alerted_at": "2027-01-01T14:21:19+00:00",
+    "danger_at": "2027-01-01T14:38:26+00:00",
     "liquidity": null,
     "price": 8.417e-06,
     "stats": {
@@ -2677,7 +2678,7 @@
   "solana:Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
     "alerted_at": "2027-01-01T13:56:20+00:00",
     "liquidity": null,
-    "milestone": 2,
+    "milestone": 5,
     "price": 5.615e-06,
     "stats": {
       "age_hours": 0.44358535819583467,
