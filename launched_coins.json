@@ -439,6 +439,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7FpeF9uF6H3aG2kQi4ZeZDnrrodCgdycysZU4HDepump": {
+    "alerted_at": "2027-01-01T19:50:26+00:00",
+    "liquidity": null,
+    "price": 8.356e-06,
+    "stats": {
+      "age_hours": 0.16739943206310273,
+      "buys": 974.0,
+      "h1": 384.0,
+      "on_launchpad": true,
+      "sells": 703.0,
+      "volume1": 42505.66
+    },
+    "symbol": "FlyColony",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7NgdKANt4HV5TKFfmyx3d2aZ45MjsWAB4xwBmmFnpump": {
     "alerted_at": "2027-01-01T11:28:34+00:00",
     "liquidity": null,
