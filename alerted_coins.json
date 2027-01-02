@@ -2858,6 +2858,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8WnK5psDf7sXY1fCWB6LyLH5pkZfGfTqw2ChkpMbpump": {
+    "alerted_at": "2027-01-02T03:49:20+00:00",
+    "fast": true,
+    "liquidity": 9174.12395085333,
+    "price": 2.8670935748072464e-05,
+    "stats": {
+      "age_hours": 0.8371077777777778,
+      "buys": 71.0,
+      "h1": 13.942401033941554,
+      "on_launchpad": false,
+      "sells": 84.0,
+      "volume1": 5772.825760603118
+    },
+    "symbol": "Willow",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8XHaV9QayR7TuznHmPRwJe98JrZXTeW1iyqu9fRTUc55": {
     "alerted_at": "2027-01-01T03:02:58+00:00",
     "danger_at": "2027-01-01T04:58:15+00:00",
