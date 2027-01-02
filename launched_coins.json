@@ -567,6 +567,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4gorDhQCfwmgTA5mRQJSQxyjbfkhimHKZ37AAaKJpump": {
+    "alerted_at": "2027-01-02T07:47:42+00:00",
+    "liquidity": null,
+    "price": 5.614e-06,
+    "stats": {
+      "age_hours": 0.451823653711213,
+      "buys": 743.0,
+      "h1": 238.0,
+      "on_launchpad": true,
+      "sells": 585.0,
+      "volume1": 37657.87
+    },
+    "symbol": "RIS",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4gpxiZxG9ycK5F6Cf4LJN4UD78o1PRHA1JtbHPrhpump": {
     "alerted_at": "2027-01-02T07:36:28+00:00",
     "liquidity": null,
