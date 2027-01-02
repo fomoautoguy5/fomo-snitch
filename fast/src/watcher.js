@@ -265,15 +265,22 @@ export async function tick(s, io) {
   const active = Object.entries(s.coins).filter(([, c]) => age(c) < (PAPER_MINUTES + WATCH_MINUTES + 2) * MINUTE).slice(-50);
   const waiting = active.filter(([, c]) => !c.alert && age(c) < WATCH_MINUTES * MINUTE).slice(-30);
 
-  const [prices, backup, rows] = await Promise.all([
-    active.length ? load(s, io, "live price", `${LIVE_PRICE}?ids=${active.map(([m]) => m).join(",")}`) : null,
-    waiting.length ? load(s, io, "Jupiter coins", `https://lite-api.jup.ag/tokens/v2/search?query=${waiting.map(([m]) => m).join(",")}`) : null, 
+  // One Jupiter request brings prices and trades for every coin. Asking its price list as well used up the limit they share.
+  const ids = active.map(([m]) => m).join(",");
+  const jupiter = async () => {
+    const found = await load(s, io, "Jupiter coins", `https://lite-api.jup.ag/tokens/v2/search?query=${ids}`);
+    const have = new Set((Array.isArray(found) ? found : []).filter((r) => num(r?.usdPrice)).map((r) => r.id));
+    const missing = waiting.map(([m]) => m).filter((m) => !have.has(m)); // these still need a price for the crash check
+    return [found, missing.length ? await load(s, io, "live price", `${LIVE_PRICE}?ids=${missing.join(",")}`) : null];
+  };
+  const [[backup, prices], rows] = await Promise.all([
+    active.length ? jupiter() : [null, null],
     waiting.length ? load(s, io, "DexScreener", `${DEX}/tokens/v1/solana/${waiting.map(([m]) => m).join(",")}`) : null,
     // An early look, so a big wallet is on record before it starts selling.
     ...waiting.filter(([, c]) => !c.first && io.now() - (c.checked || 0) > 10_000).slice(0, 5).map(([m, c]) => checkScam(s, io, m, c)),
   ]);
   const spare = new Map((Array.isArray(backup) ? backup : []).map((r) => [r?.id, r]));
-  const price = (mint) => num(prices?.[mint]?.usdPrice) ?? num(spare.get(mint)?.usdPrice);
+  const price = (mint) => num(spare.get(mint)?.usdPrice) ?? num(prices?.[mint]?.usdPrice);
   for (const [mint, c] of active) {
     const p = price(mint);
     if (!p) continue;
@@ -285,7 +292,8 @@ export async function tick(s, io) {
   for (const [mint, c] of waiting) {
     const pairs = Array.isArray(rows) ? rows.filter((p) => p?.baseToken?.address === mint) : [];
     const second = summarizeJupiter(spare.get(mint), c, io.now()); // always read, to set its starting point early
-    const t = (pairs.length ? summarize(pairs, io.now()) : null) || second;
+    const first = pairs.length ? summarize(pairs, io.now()) : null;
+    const t = first && (passes(first) || !passes(second)) ? first : second; // whichever site shows it first
     if (t) c.symbol = t.symbol.slice(0, 40);
     if (!passes(t)) continue;
     c.passed ||= io.now();

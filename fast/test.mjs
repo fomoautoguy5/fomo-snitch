@@ -129,6 +129,20 @@ test("Jupiter takes over when DexScreener refuses, without counting launchpad tr
   assert.equal(s.coins[MINT].early.max, 1.25);
 });
 
+test("one Jupiter request is enough, and it can pass a coin before DexScreener does", async () => {
+  const s = newState(), w = world({ pools: [pool({ volume: { h1: 100, h24: 100 } })] });
+  const row = (volume, buys, sells, usdPrice) => [{ id: MINT, symbol: "TOK", graduatedPool: "P", usdPrice, liquidity: 10000, mcap: 20000,
+    stats5m: { numBuys: buys, numSells: sells }, stats1h: { buyVolume: volume, numBuys: buys, numSells: sells } }];
+  w.spare = row(50000, 900, 800, 0.00002);
+  await look(s, w, 2);
+  assert.equal(w.sent.length, 0);
+  w.spare = row(56000, 960, 840, 0.000025);
+  await look(s, w, 1);
+  assert.equal(w.sent.length, 1);
+  assert.equal(w.urls.filter((u) => u.includes("/price/v3")).length, 0);
+  assert.equal(w.urls.filter((u) => u.includes("/tokens/v2/")).length, 3);
+});
+
 test("rules", () => {
   const t = summarize([pool()], 1e12);
   assert.ok(passes(t));
