@@ -1447,6 +1447,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:ARVEsjRTb72UQsi9UrSU8aLzB8Ewa9134NpgRaYpump": {
+    "alerted_at": "2027-01-02T10:41:29+00:00",
+    "liquidity": null,
+    "price": 4.143e-06,
+    "stats": {
+      "age_hours": 0.17648304654492272,
+      "buys": 723.0,
+      "h1": 112.0,
+      "on_launchpad": true,
+      "sells": 496.0,
+      "volume1": 25300.87
+    },
+    "symbol": "Dihcoin",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:AWyuegv3BTLWukFvxgzbghX2kZoxpuNVEshBMmhpump": {
     "alerted_at": "2027-01-01T12:41:21+00:00",
     "liquidity": null,
