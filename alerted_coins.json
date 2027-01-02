@@ -5634,6 +5634,7 @@
     "alerted_at": "2027-01-02T07:11:54+00:00",
     "fast": true,
     "liquidity": 8213.869768690052,
+    "milestone": 2,
     "price": 2.544854720333073e-05,
     "stats": {
       "age_hours": 0.17384388888888888,
@@ -7781,6 +7782,22 @@
     "symbol": "TAR",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:tLqQ8GstJtgQSaMCw8PwTsmvmTxviNTvGAhax8Jpump": {
+    "alerted_at": "2027-01-02T07:18:18+00:00",
+    "liquidity": null,
+    "price": 7.041e-06,
+    "stats": {
+      "age_hours": 0.17189010130034552,
+      "buys": 948.0,
+      "h1": 149.0,
+      "on_launchpad": true,
+      "sells": 664.0,
+      "volume1": 41486.88
+    },
+    "symbol": "MyLovee2027",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:uoGmpEGmFyZHB28MmSRnEbtnr2peM45fV9UCmwhpump": {
     "alerted_at": "2027-01-01T23:38:25+00:00",
