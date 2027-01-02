@@ -16,7 +16,7 @@ const WATCH_MINUTES = 15; // how long a graduate can still get a fast alert
 const PAPER_MINUTES = 60;
 const NEW_MINUTES = 60; // how long a new pump.fun coin is followed
 const ALMOST_CAP = [12_000, 30_000]; // market cap in dollars; coins graduate near the top of this
-const ASK_LIMIT = 80; // coins per Jupiter request
+const ASK_LIMIT = 100; // coins per Jupiter request
 const LEVELS = [0.3, 0.5, 0.7, 0.8, 1.25, 1.5, 2, 3, 5, 10];
 const CHECKS = [1, 2, 3, 5, 10, 15, 30, 45, 60];
 
@@ -312,7 +312,8 @@ async function findAlmost(s, io, rows) {
     checks++;
     c.asked = now;
     const report = await load(s, io, "scam check", `${RUGCHECK}/tokens/${mint}/report`), signs = scamSigns(report);
-    if (!signs || (report.risks || []).some((x) => x?.level === "danger")) continue;
+    if (!signs || (report.risks || []).some((x) => x?.level === "danger")
+      || signs.some((w) => Number(/^Linked wallets got (\d+)%/.exec(w)?.[1]) >= 25)) continue; // bot.py calls these serious too
     recent.add(nameKey(r.symbol));
     s.almost[mint] = { symbol: String(r.symbol || "UNKNOWN").slice(0, 40), made: c.at, passed: c.passed, at: io.now(), price: num(r.usdPrice), cap: num(r.mcap), signs, late: pretendBuy(num(r.usdPrice), io.now()) };
     await io.save(); // saved before sending, so a restart can never send it twice
@@ -348,7 +349,7 @@ export async function tick(s, io) {
 
   // One Jupiter request brings prices and trades for every coin. Asking its price list as well used up the limit they share.
   const climbing = following(s, io.now()), tracked = Object.entries(s.almost || {}).filter(([, c]) => age(c) < (PAPER_MINUTES + 2) * MINUTE);
-  const ids = [...new Set([...waiting, ...climbing, ...active.reverse(), ...tracked].map(([m]) => m))].slice(0, ASK_LIMIT).join(",");
+  const ids = [...new Set([...waiting, ...climbing, ...tracked, ...active.reverse()].map(([m]) => m))].slice(0, ASK_LIMIT).join(",");
   const jupiter = async () => {
     const found = await load(s, io, "Jupiter coins", `https://lite-api.jup.ag/tokens/v2/search?query=${ids}`);
     const have = new Set((Array.isArray(found) ? found : []).filter((r) => num(r?.usdPrice)).map((r) => r.id));

@@ -177,6 +177,9 @@ test("no early post for scams, repeated names or coins that are not climbing", a
   addNew(s, "Bad", w.time);
   await look(s, w, 4);
   assert.equal(w.sent.length, 0);
+  w.report = report({ token: { supply: 100 }, insiderNetworks: [{ tokenAmount: 69 }] });
+  await look(s, w, 4);
+  assert.equal(w.sent.length, 0);
   w.report = report();
   w.spare = [climber("One", { symbol: "SAME" }), climber("Two", { symbol: "$same" })];
   for (const m of ["One", "Two"]) addNew(s, m, w.time);
@@ -188,12 +191,24 @@ test("no early post for scams, repeated names or coins that are not climbing", a
   assert.ok(almostPasses(climber("x")) && !almostPasses(undefined));
 });
 
+test("posted coins keep being tracked when many others are followed", async () => {
+  const s = newState(), w = world({ mints: null, spare: [climber("Hit")] });
+  addNew(s, "Hit", w.time);
+  await look(s, w, 1);
+  for (let i = 0; i < 60; i++) { addNew(s, `New${i}`, w.time); s.coins[`Grad${i}`] = { at: w.time - 20 * 60_000, seen: 0 }; }
+  w.spare = [climber("Hit", { usdPrice: 0.00003 })];
+  w.urls.length = 0;
+  await look(s, w, 1);
+  assert.ok(w.urls.find((u) => u.includes("/tokens/v2/")).includes("Hit"));
+  assert.equal(s.almost.Hit.late.max, 2);
+});
+
 test("new coins that go nowhere are forgotten, and requests stay small", async () => {
   const s = newState(), w = world({ mints: null });
   for (let i = 0; i < 300; i++) addNew(s, `Dead${i}`, w.time);
   await look(s, w, 1);
   const url = w.urls.find((u) => u.includes("/tokens/v2/"));
-  assert.ok(url.split(",").length <= 80);
+  assert.ok(url.split(",").length <= 100);
   await look(s, w, 4, 60_000);
   assert.equal(Object.keys(s.fresh).length, 0);
 });
