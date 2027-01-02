@@ -871,6 +871,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:6q7xfSw3XySb14JZWSSGXhJsQwcGSZhn2fQi52PApump": {
+    "alerted_at": "2027-01-02T10:09:25+00:00",
+    "liquidity": null,
+    "price": 2.919e-06,
+    "stats": {
+      "age_hours": 0.18763550142447152,
+      "buys": 1190.0,
+      "h1": 49.48,
+      "on_launchpad": true,
+      "sells": 838.0,
+      "volume1": 45538.72
+    },
+    "symbol": "ser",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7BzUAaGjvQQQEPceHwah6WCop96puEam3WchxNicpump": {
     "alerted_at": "2027-01-01T19:08:27+00:00",
     "liquidity": null,
