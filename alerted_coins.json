@@ -3382,6 +3382,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T12:43:25+00:00"
   },
+  "solana:8ATy8G1YGH2Qv2DXSDhFXo98qiku6rLkHtEuo1kGpump": {
+    "alerted_at": "2027-01-02T12:58:28+00:00",
+    "liquidity": null,
+    "price": 4.803e-06,
+    "stats": {
+      "age_hours": 0.17809705436229706,
+      "buys": 955.0,
+      "h1": 52.8,
+      "on_launchpad": true,
+      "sells": 774.0,
+      "volume1": 48138.08
+    },
+    "symbol": "xGames",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8BGfyZPzTLqsE5k267ovm4Sz9v6T7ay8QjGnsowCpump": {
     "alerted_at": "2027-01-02T00:59:24+00:00",
     "danger_at": "2027-01-02T01:07:36+00:00",
@@ -5357,6 +5373,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-02T02:26:17+00:00"
+  },
+  "solana:BpeeDo1k9eCTnp7kftrY1y1pLu3DTqv7dWGWkQ9BBwUc": {
+    "alerted_at": "2027-01-02T12:59:23+00:00",
+    "liquidity": 10230.53,
+    "price": 3.074e-05,
+    "stats": {
+      "age_hours": 0.6887658874856101,
+      "buys": 602.0,
+      "h1": 33.79,
+      "on_launchpad": false,
+      "sells": 495.0,
+      "volume1": 28671.61
+    },
+    "symbol": "BASK",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:BqEaBBRVp3JUrJB4nnnSSdQx5fab3s83LNrdxyExpump": {
     "alerted_at": "2027-01-01T15:28:26+00:00",
