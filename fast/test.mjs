@@ -154,7 +154,7 @@ const climber = (id, extra = {}) => ({ id, symbol: id, launchpad: "pump.fun", us
   stats5m: { priceChange: 200, numBuys: 60, numSells: 20, buyVolume: 4000, sellVolume: 2000 }, stats1h: { priceChange: 200, numBuys: 60, numSells: 20 }, ...extra });
 
 test("a new coin racing to graduation is posted once, seconds after it is made, without a ping", async () => {
-  const s = newState(), w = world({ mints: null, spare: [climber("New1", { mcap: 5000 })] });
+  const s = newState(), w = world({ mints: null, spare: [climber("New1", { mcap: 4000 })] });
   addNew(s, "New1", w.time);
   await look(s, w, 2);
   assert.equal(w.sent.length, 0);
@@ -185,8 +185,8 @@ test("no early post for scams, repeated names or coins that are not climbing", a
   for (const m of ["One", "Two"]) addNew(s, m, w.time);
   await look(s, w, 4);
   assert.equal(w.sent.length, 1);
-  for (const change of [{ mcap: 11999 }, { mcap: 30001 }, { graduatedPool: "P" }, { launchpad: "stonkfun" }, { usdPrice: null }, { stats5m: {} },
-    ...[{ priceChange: -1 }, { numBuys: 29 }, { numSells: 4 }, { numSells: 56 }, { buyVolume: 900 }, { numBuys: 700 }].map((x) => ({ stats5m: { ...climber("x").stats5m, ...x } }))])
+  for (const change of [{ mcap: 5999 }, { mcap: 30001 }, { graduatedPool: "P" }, { launchpad: "stonkfun" }, { usdPrice: null }, { stats5m: {} },
+    ...[{ priceChange: -1 }, { numBuys: 19, numSells: 10 }, { numSells: 2 }, { numSells: 56 }, { buyVolume: 900, sellVolume: 599 }, { numBuys: 700 }].map((x) => ({ stats5m: { ...climber("x").stats5m, ...x } }))])
     assert.ok(!almostPasses(climber("x", change)), JSON.stringify(change));
   assert.ok(almostPasses(climber("x")) && !almostPasses(undefined));
 });

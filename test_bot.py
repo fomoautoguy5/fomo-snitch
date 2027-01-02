@@ -600,7 +600,7 @@ class EndToEnd(unittest.TestCase):
     def test_about_to_graduate(self):
         row = lambda a, dex="pump-fun", cap="20000": {"attributes": {"fdv_usd": cap}, "relationships": {
             "base_token": {"data": {"id": f"solana_{a}"}}, "dex": {"data": {"id": dex}}}}
-        self.api.trending = {"solana": [row("War"), row("Out", dex="pumpswap"), row("Tiny", cap="3000"), row("../evil"), {}, None]}
+        self.api.trending = {"solana": [row("War"), row("Out", dex="pumpswap"), row("Tiny", cap="2900"), row("../evil"), {}, None]}
         self.api.batch = self.api.full = {"solana/War": [self.climbing("War")]}
         self.api.live = {"War": {"usdPrice": 0.00002}}
         graduated = bot.os.environ["DISCORD_WEBHOOK"] + "2"

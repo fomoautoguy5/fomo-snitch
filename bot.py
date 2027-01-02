@@ -110,7 +110,7 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
              "If you hold it, decide if you want to take some profit. It can drop just as fast."),
     LAUNCHED: ("Under an hour old, going up, and people are still buying it.",
                "Most new coins die or are scams. Check you can sell it, and who holds the most."),
-    ALMOST: ("Still on pump.fun, but close to graduating, and people are buying it fast.",
+    ALMOST: ("Still on pump.fun, climbing towards graduating, and people are buying it fast.",
              "It may never graduate, and many crash right before or after. Check it's still rising."),
     GRADUATED: ("Recently moved from its launchpad to open trading, and it's going up.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
@@ -138,7 +138,7 @@ GRADUATED_HOURS = 6
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
 NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
-ALMOST_CAP = (12_000, 30_000)  # market cap in dollars; coins graduate near the top of this
+ALMOST_CAP = (6_000, 30_000)  # market cap in dollars; coins start near 2K and graduate near 25K
 ALMOST_MAX_ALERTS = 2   # per scan, most traded first
 GRADUATED_MAX_ALERTS = 3  # per scan, most traded first; the rest get another chance a minute later
 NEW_MAX_ALERTS = 2      # per scan, most traded first
@@ -1476,8 +1476,8 @@ def almost_ok(t):
     """Rules for ABOUT TO GRADUATE. Age does not matter: old coins can wake up too."""
     if not t["on_launchpad"] or None in (t.get("market_cap"), t["m5"], t["volume5"], t["buys5"], t["sells5"]):
         return False
-    return (ALMOST_CAP[0] <= t["market_cap"] <= ALMOST_CAP[1] and t["m5"] > 0 and t["volume5"] >= 5_000
-            and t["buys5"] >= 50 and t["sells5"] >= 5 and t["buys5"] >= 1.1 * t["sells5"])
+    return (ALMOST_CAP[0] <= t["market_cap"] <= ALMOST_CAP[1] and t["m5"] > 0 and t["volume5"] >= 3_000
+            and t["buys5"] >= 30 and t["sells5"] >= 5 and t["buys5"] >= 1.1 * t["sells5"])
 
 
 def fast_bot_almost(now):

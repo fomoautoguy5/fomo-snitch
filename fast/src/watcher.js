@@ -15,7 +15,7 @@ const MINUTE = 60_000;
 const WATCH_MINUTES = 15; // how long a graduate can still get a fast alert
 const PAPER_MINUTES = 60;
 const NEW_MINUTES = 60; // how long a new pump.fun coin is followed
-const ALMOST_CAP = [12_000, 30_000]; // market cap in dollars; coins graduate near the top of this
+const ALMOST_CAP = [6_000, 30_000]; // market cap in dollars; coins start near 2K and graduate near 25K
 const ASK_LIMIT = 100; // coins per Jupiter request
 const LEVELS = [0.3, 0.5, 0.7, 0.8, 1.25, 1.5, 2, 3, 5, 10];
 const CHECKS = [1, 2, 3, 5, 10, 15, 30, 45, 60];
@@ -260,7 +260,7 @@ async function sameName(s, io, t) {
 export function almostPasses(r) {
   const x = r?.stats5m || {}, buys = num(x.numBuys) || 0, sells = num(x.numSells) || 0, volume = (num(x.buyVolume) || 0) + (num(x.sellVolume) || 0);
   return !!r && !r.graduatedPool && r.launchpad === "pump.fun" && num(r.usdPrice) > 0 && r.mcap >= ALMOST_CAP[0] && r.mcap <= ALMOST_CAP[1]
-    && num(x.priceChange) > 0 && volume >= 3000 && buys >= 30 && sells >= 5 && buys >= 1.1 * sells && volume / (buys + sells) >= 10;
+    && num(x.priceChange) > 0 && volume >= 1500 && buys >= 20 && sells >= 3 && buys >= 1.1 * sells && volume / (buys + sells) >= 10;
 }
 
 export function buildAlmost(r, signs, at, now) {
@@ -278,7 +278,7 @@ export function buildAlmost(r, signs, at, now) {
       title: heading, url: link, color: 0xffa500,
       description: [
         signs.length ? `**⚠️ Scam check: ${signs.slice(0, 5).join(", ")}**` : "**✅ Scam check found no red flags** (it can still crash)",
-        "ℹ️ Still on pump.fun, but close to graduating, and people are buying it fast.",
+        "ℹ️ Still on pump.fun, climbing towards graduating, and people are buying it fast.",
         "👉 It may never graduate, and many crash right before or after. Check it's still rising.",
         `🔥 Worth ${money(t.cap)} now, ${money(sum(five))} traded in 5 minutes. Most graduate at about $25K`,
         `🐣 Made ${seconds < 120 ? `${seconds} seconds` : `${Math.round(seconds / 60)} minutes`} ago`, ...tips(t),
@@ -292,7 +292,7 @@ export function buildAlmost(r, signs, at, now) {
 function following(s, now) {
   for (const [mint, c] of Object.entries(s.fresh || {})) {
     const minutes = (now - c.at) / MINUTE;
-    if (minutes > NEW_MINUTES || s.coins[mint] || (minutes > 3 && !(c.cap >= 3000)) || (minutes > 15 && !(c.cap >= 6000))) delete s.fresh[mint];
+    if (minutes > NEW_MINUTES || s.coins[mint] || (minutes > 3 && !(c.cap >= 3000)) || (minutes > 15 && !(c.cap >= 4000))) delete s.fresh[mint];
   }
   return Object.entries(s.fresh || {}).filter(([m]) => !s.almost?.[m]).sort(([, a], [, b]) => (b.cap ?? 2000) - (a.cap ?? 2000) || b.at - a.at).slice(0, 45);
 }
@@ -308,7 +308,7 @@ async function findAlmost(s, io, rows) {
     if (r.graduatedPool) { delete s.fresh[mint]; continue; } // the GRADUATED rules take over
     if (s.almost[mint] || !almostPasses(r)) continue;
     c.passed ||= now;
-    if (recent.has(nameKey(r.symbol)) || now - (c.asked || 0) < 9_000 || checks === 2) continue;
+    if (recent.has(nameKey(r.symbol)) || now - (c.asked || 0) < 4_000 || checks === 2) continue;
     checks++;
     c.asked = now;
     const report = await load(s, io, "scam check", `${RUGCHECK}/tokens/${mint}/report`), signs = scamSigns(report);
