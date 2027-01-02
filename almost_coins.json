@@ -14,5 +14,21 @@
     "symbol": "WI",
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
+  "solana:4q8Vxw6gJvGbH7wuGsYVppEiCPfJ6KKvBhD2Vvd2pump": {
+    "alerted_at": "2027-01-02T01:13:10+00:00",
+    "liquidity": null,
+    "price": 1.381e-05,
+    "stats": {
+      "age_hours": 105.05973952531815,
+      "buys": 518.0,
+      "h1": 717.0,
+      "on_launchpad": true,
+      "sells": 362.0,
+      "volume1": 24291.19
+    },
+    "symbol": "LiveWar",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   }
 }
