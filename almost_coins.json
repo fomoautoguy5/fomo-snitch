@@ -1,4 +1,20 @@
 {
+  "solana:4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump": {
+    "alerted_at": "2027-01-02T04:39:09+00:00",
+    "liquidity": null,
+    "price": 1.007e-05,
+    "stats": {
+      "age_hours": 1.1906499016947216,
+      "buys": 615.0,
+      "h1": 183.0,
+      "on_launchpad": true,
+      "sells": 458.0,
+      "volume1": 30352.52
+    },
+    "symbol": "WARPAD",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:4iceTLSRnvd4ib4BAJPsW2RvE3dHBSVDSMS7u7J4pump": {
     "alerted_at": "2027-01-02T01:11:11+00:00",
     "liquidity": null,
