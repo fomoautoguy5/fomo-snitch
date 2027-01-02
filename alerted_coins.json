@@ -999,6 +999,23 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:3uNM6kPk8QKut216se7wpJJ5gVhjycuJtgE5gCjjpump": {
+    "alerted_at": "2027-01-02T05:29:51+00:00",
+    "fast": true,
+    "liquidity": 8995.582884871585,
+    "price": 2.8999083404665483e-05,
+    "stats": {
+      "age_hours": 0.061109166666666666,
+      "buys": 116.0,
+      "h1": 26.93904765207673,
+      "on_launchpad": false,
+      "sells": 111.0,
+      "volume1": 6683.53865826306
+    },
+    "symbol": "GROKBOY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:3vFsu9K5CUFg3mkLj6ed4U73juoDospGca9aDm5CKmes": {
     "alerted_at": "2027-01-02T00:01:18+00:00",
     "danger_at": "2027-01-02T00:50:24+00:00",
@@ -6873,6 +6890,22 @@
       "volume1": 27765.32
     },
     "symbol": "fablevers\u200be",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:HW7eQjzvVsNo133e8npgsJ4j3Y1dbCCZ59zojrnvpump": {
+    "alerted_at": "2027-01-02T05:27:15+00:00",
+    "liquidity": null,
+    "price": 2.67e-06,
+    "stats": {
+      "age_hours": 0.2068374083439509,
+      "buys": 747.0,
+      "h1": 21.87,
+      "on_launchpad": true,
+      "sells": 493.0,
+      "volume1": 25260.26
+    },
+    "symbol": "Chair",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
