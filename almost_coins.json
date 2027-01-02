@@ -79,6 +79,22 @@
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   },
+  "solana:8WrXgtDLfaYDcppsDkRtwgzLDr6ZF748FpxH4MdYpump": {
+    "alerted_at": "2027-01-02T09:32:11+00:00",
+    "liquidity": null,
+    "price": 7.751e-06,
+    "stats": {
+      "age_hours": 17677.059959376587,
+      "buys": 318.0,
+      "h1": 372.0,
+      "on_launchpad": true,
+      "sells": 223.0,
+      "volume1": 16674.39
+    },
+    "symbol": "Kuromi",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:C7ftSymL3k8MKLfykGqwnvUAkLLscuZJ4EREcgcppump": {
     "alerted_at": "2027-01-02T04:03:11+00:00",
     "liquidity": null,
