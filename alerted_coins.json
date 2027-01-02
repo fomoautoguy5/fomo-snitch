@@ -1780,6 +1780,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:5dVMkbj1GRqDKVLM5fbq9L5ZHdf5WwBbCemKvgDgpump": {
+    "alerted_at": "2027-01-02T05:54:22+00:00",
+    "liquidity": null,
+    "price": 3.238e-06,
+    "stats": {
+      "age_hours": 0.30021244453059304,
+      "buys": 863.0,
+      "h1": 67.2,
+      "on_launchpad": true,
+      "sells": 712.0,
+      "volume1": 43912.28
+    },
+    "symbol": "MOTTY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump": {
     "alerted_at": "2027-01-01T22:27:46+00:00",
     "danger_at": "2027-01-01T22:54:21+00:00",
@@ -3679,6 +3695,23 @@
     "danger_at": "2027-01-01T01:43:01+00:00",
     "liquidity": 95236.94,
     "symbol": "NASA bill",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:9nPNCHoqzg9QG7ZxR3gXv4TgG8F5jrLN9Y7AKx7Qpump": {
+    "alerted_at": "2027-01-02T05:54:23+00:00",
+    "danger_at": "2027-01-02T06:00:51+00:00",
+    "liquidity": null,
+    "price": 4.324e-06,
+    "stats": {
+      "age_hours": 0.16743466675281524,
+      "buys": 964.0,
+      "h1": 123.0,
+      "on_launchpad": true,
+      "sells": 753.0,
+      "volume1": 43147.77
+    },
+    "symbol": "DAD",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -6134,6 +6167,22 @@
       "volume1": 34540.33
     },
     "symbol": "EtherFolld",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:FXfZyNMAqV14op5irUKTuWTefomEkNhTTpTWCEyHpump": {
+    "alerted_at": "2027-01-02T05:55:35+00:00",
+    "liquidity": null,
+    "price": 7.292e-06,
+    "stats": {
+      "age_hours": 0.1808779619137446,
+      "buys": 966.0,
+      "h1": 235.0,
+      "on_launchpad": true,
+      "sells": 593.0,
+      "volume1": 33167.18
+    },
+    "symbol": "AI",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
