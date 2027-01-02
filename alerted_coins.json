@@ -6228,6 +6228,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:EVEt75XK4erhocgK6jMEkc6kFz6tHKHmXYtJJ7PJeD9P": {
+    "alerted_at": "2027-01-02T09:45:15+00:00",
+    "fast": true,
+    "liquidity": 9184.832574487376,
+    "price": 3.0155716038744297e-05,
+    "stats": {
+      "age_hours": 0.14683194444444445,
+      "buys": 203.0,
+      "h1": 23.64044312330831,
+      "on_launchpad": false,
+      "sells": 250.0,
+      "volume1": 8953.825673872278
+    },
+    "symbol": "EVE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:EXA7w6WrNXXmWKy7k1MSSL1GvhkMyDUfue6P2zKhpump": {
     "alerted_at": "2027-01-01T12:00:27+00:00",
     "danger_at": "2027-01-01T19:48:18+00:00",
