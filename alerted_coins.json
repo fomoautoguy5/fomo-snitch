@@ -907,6 +907,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:3Hu3JjARhhsARTGvEZvaUhKNCN9ViGrqkL83TLJnpump": {
+    "alerted_at": "2027-01-02T05:02:57+00:00",
+    "liquidity": null,
+    "price": 4.194e-06,
+    "stats": {
+      "age_hours": 0.34125498718685576,
+      "buys": 586.0,
+      "h1": 115.0,
+      "on_launchpad": true,
+      "sells": 453.0,
+      "volume1": 25285.13
+    },
+    "symbol": "Ziggy",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:3Lpp6pTQsfz8dMyE1xo3Y3XrEHiRSM2gD2YhxPheniUR": {
     "alerted_at": "2027-01-01T07:44:14+00:00",
     "liquidity": 41184.19,
@@ -1367,6 +1383,7 @@
   },
   "solana:4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump": {
     "alerted_at": "2027-01-02T04:55:18+00:00",
+    "danger_at": "2027-01-02T05:03:16+00:00",
     "liquidity": 9987.57,
     "price": 2.945e-05,
     "stats": {
