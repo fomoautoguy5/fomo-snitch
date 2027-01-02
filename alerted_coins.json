@@ -5191,6 +5191,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T12:52:18+00:00"
   },
+  "solana:CpHUr5YaZPKQNRnit7ThVFJLcAyQyBy9Y3x1cEKeHTkW": {
+    "alerted_at": "2027-01-02T06:34:15+00:00",
+    "liquidity": 33707.02,
+    "price": 0.001274,
+    "stats": {
+      "age_hours": 1.274410781727897,
+      "buys": 1547.0,
+      "h1": 560.0,
+      "on_launchpad": false,
+      "sells": 887.0,
+      "volume1": 107127.3
+    },
+    "symbol": "RCEP",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T06:34:15+00:00"
+  },
   "solana:CqvASq6rCA6sSu6JNSHnRMieayDzHwH2ExGSd3sfRx8h": {
     "alerted_at": "2027-01-01T16:58:38+00:00",
     "liquidity": 21583.0,
