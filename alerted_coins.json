@@ -492,6 +492,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:26TwHtavqUTGrbTe8oC3omFMVKfWcmLznwEuo2w49GdL": {
+    "alerted_at": "2027-01-02T09:02:21+00:00",
+    "liquidity": 20221.39,
+    "price": 0.001282,
+    "stats": {
+      "age_hours": 0.960188227891922,
+      "buys": 2965.0,
+      "h1": 15772.0,
+      "on_launchpad": false,
+      "sells": 953.0,
+      "volume1": 114064.94
+    },
+    "symbol": "USFF",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T09:02:21+00:00"
+  },
   "solana:29Sga1aaBPAGpNfEk9Jqo8xmBLFh1fWkzTpTJt3Spump": {
     "alerted_at": "2027-01-01T14:31:42+00:00",
     "danger_at": "2027-01-01T14:44:19+00:00",
