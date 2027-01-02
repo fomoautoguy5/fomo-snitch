@@ -2551,6 +2551,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GX7NRjvWVeaKqFdd57UggKdBad8qiSNtVqGnuh6rHrMk": {
+    "alerted_at": "2027-01-02T10:23:16+00:00",
+    "liquidity": null,
+    "price": 1.038e-05,
+    "stats": {
+      "age_hours": 0.34080413785245683,
+      "buys": 1168.0,
+      "h1": 290.0,
+      "on_launchpad": true,
+      "sells": 982.0,
+      "volume1": 50292.76
+    },
+    "symbol": "cigcat",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Ga7CpScKpbdSMxczH954bXrTQKfkEL9q6mZN6iFqpump": {
     "alerted_at": "2027-01-02T00:41:21+00:00",
     "liquidity": null,
