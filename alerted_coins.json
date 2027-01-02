@@ -1863,6 +1863,24 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4zd7Q1f2t1vcEP84EMrTNtJgd2KdYi7wNeJtZmVrpump": {
+    "alerted_at": "2027-01-02T10:50:44+00:00",
+    "danger_at": "2027-01-02T10:51:21+00:00",
+    "fast": true,
+    "liquidity": 9111.78,
+    "price": 2.493e-05,
+    "stats": {
+      "age_hours": 0.01972111111111111,
+      "buys": 307.0,
+      "h1": 2.73,
+      "on_launchpad": false,
+      "sells": 219.0,
+      "volume1": 13295.4
+    },
+    "symbol": "Krillion",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:512LkhRZDrMhNiuDSgV2txuqb9FRGj2iY5NosiNnpump": {
     "alerted_at": "2027-01-01T11:25:22+00:00",
     "danger_at": "2027-01-01T11:34:19+00:00",
