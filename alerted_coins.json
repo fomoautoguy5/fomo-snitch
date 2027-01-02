@@ -3776,6 +3776,7 @@
   },
   "solana:Bh48nmLMaSCZGGhDZbRchUyweTdSvm3iUWkTvHM9pump": {
     "alerted_at": "2027-01-01T22:53:19+00:00",
+    "danger_at": "2027-01-02T01:37:15+00:00",
     "liquidity": 10785.31,
     "mega_at": "2027-01-01T23:41:17+00:00",
     "milestone": 10,
