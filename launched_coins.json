@@ -2391,6 +2391,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:HW7eQjzvVsNo133e8npgsJ4j3Y1dbCCZ59zojrnvpump": {
+    "alerted_at": "2027-01-02T05:27:15+00:00",
+    "liquidity": null,
+    "price": 2.67e-06,
+    "stats": {
+      "age_hours": 0.2068374083439509,
+      "buys": 747.0,
+      "h1": 21.87,
+      "on_launchpad": true,
+      "sells": 493.0,
+      "volume1": 25260.26
+    },
+    "symbol": "Chair",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
     "alerted_at": "2027-01-01T13:56:20+00:00",
     "liquidity": null,
