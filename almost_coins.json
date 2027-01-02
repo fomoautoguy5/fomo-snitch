@@ -175,6 +175,22 @@
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   },
+  "solana:HEj7x3kxEuMXmWgEfaLgq9mdSxfQP1gHxmic8spu8QGb": {
+    "alerted_at": "2027-01-02T11:01:12+00:00",
+    "liquidity": null,
+    "price": 6.022e-06,
+    "stats": {
+      "age_hours": 2052.917908450299,
+      "buys": 103.0,
+      "h1": 253.0,
+      "on_launchpad": true,
+      "sells": 52.0,
+      "volume1": 6135.27
+    },
+    "symbol": "SPAWN",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:HX2fEDf4ccBhhv4HsWJt29z2srpsDZR9TgsyoXmTpump": {
     "alerted_at": "2027-01-02T08:38:14+00:00",
     "liquidity": null,
