@@ -1100,6 +1100,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:3LWHLbg8s7RM4WeVqW7aSou1a6kicCp1kCgiNGp7pump": {
+    "alerted_at": "2027-01-02T12:28:23+00:00",
+    "liquidity": 18181.79,
+    "price": 5.246e-05,
+    "stats": {
+      "age_hours": 0.19321759071615008,
+      "buys": 326.0,
+      "h1": 15.73,
+      "on_launchpad": false,
+      "sells": 335.0,
+      "volume1": 19898.21
+    },
+    "symbol": "5IRED",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:3Lpp6pTQsfz8dMyE1xo3Y3XrEHiRSM2gD2YhxPheniUR": {
     "alerted_at": "2027-01-01T07:44:14+00:00",
     "liquidity": 41184.19,
