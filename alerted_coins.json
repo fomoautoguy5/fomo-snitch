@@ -3663,6 +3663,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:Avuer89eMypS9juvoG5cNq9WkxsSTcSB9XmqbFWbpump": {
+    "alerted_at": "2027-01-02T02:07:16+00:00",
+    "liquidity": 22010.89,
+    "price": 0.0001214,
+    "stats": {
+      "age_hours": 0.392389762600263,
+      "buys": 5004.0,
+      "h1": 402.0,
+      "on_launchpad": false,
+      "sells": 4484.0,
+      "volume1": 212891.58
+    },
+    "symbol": "Peace",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:Ax7NXikq79A9zm93VD22qGsyhEHEa3hZcaTwTx3usCTA": {
     "alerted_at": "2027-01-01T22:51:14+00:00",
     "liquidity": 16029.8,
