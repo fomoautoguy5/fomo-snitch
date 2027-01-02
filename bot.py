@@ -421,7 +421,7 @@ def early_graduate(t):
     hours, buys, sells = t.get("graduated_hours"), t["buys"], t["sells"]
     if None in (hours, t["liquidity"], t.get("volume1"), t["h1"], buys, sells, t.get("buys5")):
         return False
-    return (hours <= 1 and t["liquidity"] >= 8_000 and t["volume1"] >= 5_000 and t["h1"] > 0
+    return (hours <= 1 and t["liquidity"] >= 8_000 and t["volume1"] >= 1_000 and t["h1"] > 0
             and buys >= 30 and buys >= 0.8 * sells and t["buys5"] >= 10)
 
 

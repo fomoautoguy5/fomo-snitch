@@ -138,7 +138,7 @@ function socials(pair) {
 export function passes(t) {
   if (!t || [t.price, t.liquidity, t.volume1, t.h1, t.buys, t.sells, t.buys5].some((v) => v === null)) return false;
   const trades = t.buys + t.sells;
-  return !t.sidePool && t.liquidity >= 8000 && t.volume1 >= 5000 && t.h1 > 0 && t.buys >= 30 && t.buys >= 0.8 * t.sells && t.buys5 >= 10
+  return !t.sidePool && t.liquidity >= 8000 && t.volume1 >= 1000 && t.h1 > 0 && t.buys >= 30 && t.buys >= 0.8 * t.sells && t.buys5 >= 10
     && !(trades >= 100 && t.volume1 / trades < 10); // tiny trades: bots trading with themselves
 }
 

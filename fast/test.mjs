@@ -146,7 +146,8 @@ test("one Jupiter request is enough, and it can pass a coin before DexScreener d
 test("rules", () => {
   const t = summarize([pool()], 1e12);
   assert.ok(passes(t));
-  for (const change of [{ liquidity: 7999 }, { volume1: 4999 }, { h1: 0 }, { buys: 29 }, { sells: 126 }, { buys5: 9 }, { buys5: null }, { price: null }, { sidePool: true },
+  assert.ok(passes({ ...t, volume1: 1000, buys: 40, sells: 30 }));
+  for (const change of [{ liquidity: 7999 }, { volume1: 999 }, { h1: 0 }, { buys: 29 }, { sells: 126 }, { buys5: 9 }, { buys5: null }, { price: null }, { sidePool: true },
     { buys: 600, sells: 400 }]) assert.ok(!passes({ ...t, ...change }), JSON.stringify(change));
   assert.ok(!passes(summarize([pool({ dexId: "pumpfun" })], 1e12)));
   assert.ok(!passes(summarize([pool(), pool({ dexId: "meteoradbc", liquidity: null })], 1e12)));
