@@ -617,6 +617,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:2JgM3ZW2S5RBWHviek5HmUjWJXepE7BgPdaEVPxdpump": {
+    "alerted_at": "2027-01-02T10:48:35+00:00",
+    "fast": true,
+    "liquidity": 8147.561177469729,
+    "price": 2.5019136896865994e-05,
+    "stats": {
+      "age_hours": 1.4452277777777778,
+      "buys": 51.0,
+      "h1": 3.832055678892976,
+      "on_launchpad": false,
+      "sells": 26.0,
+      "volume1": 1504.8951270384714
+    },
+    "symbol": "SliTaz",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:2MRYVyyn7rgkePoJ27ea5NywAq5ozQGLpxRcRqYiUkDp": {
     "alerted_at": "2027-01-02T09:35:21+00:00",
     "liquidity": 18810.28,
