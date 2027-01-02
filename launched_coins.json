@@ -1367,6 +1367,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9zmbRiTLDixoAwTdGbRe6KYgypBoJBM1oX666PkGpump": {
+    "alerted_at": "2027-01-02T09:45:38+00:00",
+    "liquidity": null,
+    "price": 4.262e-06,
+    "stats": {
+      "age_hours": 0.6818404922882716,
+      "buys": 488.0,
+      "h1": 127.0,
+      "on_launchpad": true,
+      "sells": 381.0,
+      "volume1": 26384.46
+    },
+    "symbol": "FEFE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A8QBjY2yVws9YmHJGwwqH1y8hkGWzRvu5qtkEkuwJEyt": {
     "alerted_at": "2027-01-01T07:08:16+00:00",
     "liquidity": null,
