@@ -1726,6 +1726,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:5yUJebruHofKa9YH67qy4btgXHSVBAXBpXUuwBHNpump": {
+    "alerted_at": "2027-01-02T03:54:36+00:00",
+    "liquidity": null,
+    "price": 7.847e-06,
+    "stats": {
+      "age_hours": 0.23417008015844556,
+      "buys": 687.0,
+      "h1": 257.0,
+      "on_launchpad": true,
+      "sells": 444.0,
+      "volume1": 26199.09
+    },
+    "symbol": "Predators",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5zeUe153uwXYqh6oDSGLcdcWzQjwLQEYeDbi3nXypump": {
     "alerted_at": "2027-01-02T01:04:25+00:00",
     "liquidity": null,
@@ -2567,6 +2583,7 @@
     "alerted_at": "2027-01-02T03:47:50+00:00",
     "fast": true,
     "liquidity": 8607.520594489319,
+    "milestone": 2,
     "price": 2.7866622124627212e-05,
     "stats": {
       "age_hours": 0.24820333333333333,
