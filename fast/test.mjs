@@ -52,9 +52,8 @@ test("coins with warnings are left to bot.py, and a selling whale is never forgo
   assert.deepEqual(s.coins[MINT].signs, ["A wallet that held 36% has been selling"]);
 });
 
-test("no alert without a scam check, after a crash, or for a copycat", async () => {
-  for (const extra of [{ status: { rug: 500 } }, { status: { rug: 404 } }, { price: 0.00001 }, { report: {} },
-    { search: [{ baseToken: { address: "X", symbol: "$tok" }, liquidity: { usd: 50000 } }] }]) {
+test("no alert without a scam check or after a crash", async () => {
+  for (const extra of [{ status: { rug: 500 } }, { status: { rug: 404 } }, { price: 0.00001 }, { report: {} }]) {
     const w = world(extra);
     await look(newState(), w, 5);
     assert.equal(w.sent.length, 0, JSON.stringify(extra));
@@ -116,7 +115,7 @@ test("the live feed works without the blockchain sites", async () => {
 
 test("Jupiter takes over when DexScreener refuses, without counting launchpad trades", async () => {
   const s = newState(), w = world({ status: { dex: 429, jup: 429 } });
-  const row = (volume, buys, sells, usdPrice) => [{ id: MINT, symbol: "TOK", graduatedPool: "P", usdPrice, liquidity: 10000, mcap: 20000, createdAt: new Date(w.time - 6e5).toISOString(),
+  const row = (volume, buys, sells, usdPrice) => [{ id: MINT, symbol: "TOK", graduatedPool: "P", usdPrice, liquidity: 4500, mcap: 20000, createdAt: new Date(w.time - 6e5).toISOString(),
     stats5m: { numBuys: buys, numSells: sells }, stats1h: { buyVolume: volume / 2, sellVolume: volume / 2, numBuys: buys, numSells: sells } }];
   w.spare = row(50000, 900, 800, 0.00002);
   await look(s, w, 2);
@@ -131,7 +130,7 @@ test("Jupiter takes over when DexScreener refuses, without counting launchpad tr
 
 test("one Jupiter request is enough, and it can pass a coin before DexScreener does", async () => {
   const s = newState(), w = world({ pools: [pool({ volume: { h1: 100, h24: 100 } })] });
-  const row = (volume, buys, sells, usdPrice) => [{ id: MINT, symbol: "TOK", graduatedPool: "P", usdPrice, liquidity: 10000, mcap: 20000,
+  const row = (volume, buys, sells, usdPrice) => [{ id: MINT, symbol: "TOK", graduatedPool: "P", usdPrice, liquidity: 4500, mcap: 20000,
     stats5m: { numBuys: buys, numSells: sells }, stats1h: { buyVolume: volume, numBuys: buys, numSells: sells } }];
   w.spare = row(50000, 900, 800, 0.00002);
   await look(s, w, 2);
@@ -141,6 +140,14 @@ test("one Jupiter request is enough, and it can pass a coin before DexScreener d
   assert.equal(w.sent.length, 1);
   assert.equal(w.urls.filter((u) => u.includes("/price/v3")).length, 0);
   assert.equal(w.urls.filter((u) => u.includes("/tokens/v2/")).length, 3);
+});
+
+test("a clean coin with a bigger namesake is sent with a warning and without the gold banner", async () => {
+  const w = world({ search: [{ baseToken: { address: "X", symbol: "$tok" }, liquidity: { usd: 50000 } }] });
+  await look(newState(), w, 5);
+  assert.equal(w.sent.length, 1);
+  assert.match(w.sent[0].content, /^. GRADUATED/u);
+  assert.match(w.sent[0].embeds[0].description, /COPYCAT RISK: 1 bigger coin has this name\. Match the address!/);
 });
 
 test("rules", () => {
@@ -167,5 +174,5 @@ test("pretend trades and message safety", () => {
   for (const [minute, price] of [[1, 3], [3, 4.2], [20, 0.5], [70, 50]]) notePrice(e, price, minute * 60000);
   assert.deepEqual([e.max, e.min, e.hit[1.5], e.hit[2], e.hit[0.3], e.path[1], e.path[15]], [2.1, 0.25, 1, 3, 20, 1.5, 0.25]);
   const t = summarize([pool({ baseToken: { address: MINT, symbol: "@here\n[x](y)" } })], 1e12);
-  assert.match(buildMessage(t, { at: 1e12 }, 1, 1e12).content, /\\@here \\\[x\\\]\\\(y\\\)/);
+  assert.match(buildMessage(t, { at: 1e12 }, { total: 1, bigger: 0 }, 1e12).content, /\\@here \\\[x\\\]\\\(y\\\)/);
 });

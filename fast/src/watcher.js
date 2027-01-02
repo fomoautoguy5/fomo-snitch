@@ -120,7 +120,7 @@ export function summarizeJupiter(r, c, now) {
   const since = (k) => Math.max(0, hour[k] - c.base[k]), change = (num(r.usdPrice) / c.base.price - 1) * 100;
   const born = Date.parse(r.createdAt || r.firstPool?.createdAt || "");
   return {
-    address: r.id, symbol: String(r.symbol || "UNKNOWN"), price: num(r.usdPrice), liquidity: num(r.liquidity), cap: num(r.mcap) ?? num(r.fdv),
+    address: r.id, symbol: String(r.symbol || "UNKNOWN"), price: num(r.usdPrice), liquidity: num(r.liquidity) === null ? null : 2 * num(r.liquidity), /* it counts only one side of the pool */ cap: num(r.mcap) ?? num(r.fdv),
     volume24: day.volume, volume1: since("volume"), m5: now - c.at < 5 * MINUTE ? change : num(r.stats5m?.priceChange), h1: change, h6: null,
     buys: since("buys"), sells: since("sells"), buys5: Math.min(since("buys"), five.buys), sells5: Math.min(since("sells"), five.sells),
     ageHours: Number.isFinite(born) ? (now - born) / 3_600_000 : null, sidePool: false,
@@ -199,19 +199,20 @@ function tips(t) {
   ].map((l) => `**${l}**`);
 }
 
-export function buildMessage(t, c, smaller, now) {
+export function buildMessage(t, c, names, now) {
   // Symbols are chosen by strangers, so strip line breaks and escape markdown.
   const symbol = t.symbol.trim().replace(/\s+/g, " ").slice(0, 40).replace(/([\\*_~`|>[\]()<#@:])/g, "\\$1");
   const link = `https://fomo.family/tokens/solana/${t.address}`, heading = `🎓 GRADUATED (HIGH RISK): ${symbol} on solana`;
   const field = (name, value, inline = true) => ({ name, value, inline }), seconds = Math.round((now - c.at) / 1000);
   const up = t.m5 >= 30 ? `🎢 Already up ${t.m5.toFixed(0)}% in 5 minutes. It could drop right back` : t.h1 >= 100 ? `🎢 Already up ${t.h1.toFixed(0)}% in 1h. It could drop right back` : null;
+  const gold = !names.bigger, coins = (n, word) => `${n} ${word} coin${n === 1 ? " has" : "s have"} this name`;
   return {
-    content: `# 🌟 NO SCAM SIGNS FOUND 🌟\n${heading} @everyone`,
+    content: `${gold ? "# 🌟 NO SCAM SIGNS FOUND 🌟\n" : ""}${heading} @everyone`,
     allowed_mentions: { parse: ["everyone"] },
     embeds: [{
-      title: `🌟 ${heading}`, url: link, color: 0xffd700,
+      title: `${gold ? "🌟 " : ""}${heading}`, url: link, color: gold ? 0xffd700 : 0xe67e22,
       description: [
-        smaller ? `🪞 ${smaller} smaller coin${smaller === 1 ? " has" : "s have"} this name. Match the address` : null,
+        !gold ? `**⚠️ COPYCAT RISK: ${coins(names.bigger, "bigger")}. Match the address!**` : names.total ? `🪞 ${coins(names.total, "smaller")}. Match the address` : null,
         "### ✅ PASSED SCAM CHECK\n**No red flags found, liquidity locked 🔒** (insiders can still dump it)",
         up && `**${up}**`, t.liquidity < 20_000 ? `**🫧 Small pool (${money(t.liquidity)}). A few big sells can crash it**` : null,
         "ℹ️ Recently moved from its launchpad to open trading, and it's going up.",
@@ -301,13 +302,13 @@ export async function tick(s, io) {
     c.asked = io.now();
     const [signs, names] = await Promise.all([checkScam(s, io, mint, c), sameName(s, io, t)]);
     c.signs = signs;
-    if (!signs || signs.length || names.bigger) continue; // bot.py decides about coins with warnings
+    if (!signs || signs.length) continue; // bot.py decides about coins with warnings
     const live = price(mint);
     if (live && live <= 0.7 * t.price) continue; // already crashed
     c.alert = { at: io.now(), price: t.price, liquidity: t.liquidity, volume1: t.volume1, h1: t.h1, buys: t.buys, sells: t.sells, ageHours: t.ageHours, by: t.by || "DexScreener" };
     if (live) c.late = pretendBuy(live, io.now());
     await io.save(); // saved before sending, so a restart can never send it twice
-    c.alert.sent = await io.send(buildMessage(t, c, names.total, io.now()));
+    c.alert.sent = await io.send(buildMessage(t, c, names, io.now()));
   }
 
   for (const [mint, c] of Object.entries(s.coins)) if (age(c) > 3 * 24 * 60 * MINUTE) delete s.coins[mint];
