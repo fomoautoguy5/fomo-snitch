@@ -1812,6 +1812,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:78UeMuLeawxhJLdy7XkGMpfFmfmAH8eXBSCRaNHoQzEH": {
+    "alerted_at": "2027-01-02T00:19:33+00:00",
+    "liquidity": 22871.71,
+    "price": 0.0001317,
+    "stats": {
+      "age_hours": 0.08859256287415822,
+      "buys": 1894.0,
+      "h1": 233.0,
+      "on_launchpad": false,
+      "sells": 670.0,
+      "volume1": 64613.19
+    },
+    "symbol": "BTC",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T00:19:33+00:00"
+  },
   "solana:7BzUAaGjvQQQEPceHwah6WCop96puEam3WchxNicpump": {
     "alerted_at": "2027-01-01T19:08:27+00:00",
     "danger_at": "2027-01-01T19:53:19+00:00",
@@ -4561,6 +4578,7 @@
   },
   "solana:EuQZPPtT52pJmUcFavyLVwFsZFJK9oy7fHNqbQj7pump": {
     "alerted_at": "2027-01-01T23:33:16+00:00",
+    "danger_at": "2027-01-02T00:19:32+00:00",
     "liquidity": 21719.25,
     "price": 0.0001238,
     "spike_at": "2027-01-01T23:57:13+00:00",
