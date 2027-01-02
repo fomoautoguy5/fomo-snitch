@@ -2027,6 +2027,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:5dVXpCSvEnJw8WnkHfKJ153fYo31TmBgt2YEr7cApump": {
+    "alerted_at": "2027-01-02T10:34:17+00:00",
+    "danger_at": "2027-01-02T10:36:18+00:00",
+    "liquidity": null,
+    "price": 5.127e-06,
+    "stats": {
+      "age_hours": 0.17541507535510592,
+      "buys": 726.0,
+      "h1": 80.19,
+      "on_launchpad": true,
+      "sells": 398.0,
+      "volume1": 26476.35
+    },
+    "symbol": "IHG",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump": {
     "alerted_at": "2027-01-01T22:27:46+00:00",
     "danger_at": "2027-01-01T22:54:21+00:00",
@@ -2481,6 +2498,22 @@
     "symbol": "Max",
     "tier": 4,
     "tier_name": "HEADS UP"
+  },
+  "solana:6q7xfSw3XySb14JZWSSGXhJsQwcGSZhn2fQi52PApump": {
+    "alerted_at": "2027-01-02T10:09:25+00:00",
+    "liquidity": null,
+    "price": 2.919e-06,
+    "stats": {
+      "age_hours": 0.18763550142447152,
+      "buys": 1190.0,
+      "h1": 49.48,
+      "on_launchpad": true,
+      "sells": 838.0,
+      "volume1": 45538.72
+    },
+    "symbol": "ser",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:6qGHfdsTVU9KKhqwp5GzxYXBYwCXN4uPP6FPmmSmpump": {
     "alerted_at": "2027-01-02T03:01:53+00:00",
@@ -7350,6 +7383,22 @@
     "symbol": "UOAF",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:GX7NRjvWVeaKqFdd57UggKdBad8qiSNtVqGnuh6rHrMk": {
+    "alerted_at": "2027-01-02T10:23:16+00:00",
+    "liquidity": null,
+    "price": 1.038e-05,
+    "stats": {
+      "age_hours": 0.34080413785245683,
+      "buys": 1168.0,
+      "h1": 290.0,
+      "on_launchpad": true,
+      "sells": 982.0,
+      "volume1": 50292.76
+    },
+    "symbol": "cigcat",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:Ga7CpScKpbdSMxczH954bXrTQKfkEL9q6mZN6iFqpump": {
     "alerted_at": "2027-01-02T00:41:21+00:00",
