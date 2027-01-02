@@ -1018,6 +1018,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:49TmU8xfnVjvLbKPtKQR6gfTpQQ6KUzZbJ7aPRF2pump": {
+    "alerted_at": "2027-01-02T04:14:48+00:00",
+    "fast": true,
+    "liquidity": 9476.706044009035,
+    "price": 3.109324955539016e-05,
+    "stats": {
+      "age_hours": 0.10557944444444445,
+      "buys": 73.0,
+      "h1": 22.74793965608104,
+      "on_launchpad": false,
+      "sells": 90.0,
+      "volume1": 4102.5415665183245
+    },
+    "symbol": "GL",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4BsMbFy6d3R3oSDht5QvdLhtSmq43QdRd1MLVsWzpump": {
     "alerted_at": "2027-01-01T18:53:26+00:00",
     "danger_at": "2027-01-01T18:56:32+00:00",
