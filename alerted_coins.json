@@ -3551,6 +3551,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T07:39:18+00:00"
   },
+  "solana:AR2pm6b8X9Cd5sTNTDGRZJdFYqbh7aK2VkE6qcZSpump": {
+    "alerted_at": "2027-01-02T03:38:35+00:00",
+    "fast": true,
+    "liquidity": 9021.99879799248,
+    "price": 2.7723119604715636e-05,
+    "stats": {
+      "age_hours": 0.12825666666666666,
+      "buys": 122.0,
+      "h1": 36.52112114109829,
+      "on_launchpad": false,
+      "sells": 141.0,
+      "volume1": 6842.783653084036
+    },
+    "symbol": "LEBOMB",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:ASJKkHVURiRmYRHdtP1fTbMWUjUPdqX2TpVqgy8Epump": {
     "alerted_at": "2027-01-02T02:21:45+00:00",
     "danger_at": "2027-01-02T02:53:14+00:00",
@@ -5008,6 +5025,23 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:DndrpR4F4S1hHgn1ZUgaGS9v2TH8oVUNq3737hsy1B8q": {
+    "alerted_at": "2027-01-02T03:39:14+00:00",
+    "liquidity": 18685.61,
+    "price": 0.0001339,
+    "stats": {
+      "age_hours": 0.08874881870216793,
+      "buys": 1893.0,
+      "h1": 334.0,
+      "on_launchpad": false,
+      "sells": 1070.0,
+      "volume1": 87955.54
+    },
+    "symbol": "LEBOMB",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T03:39:14+00:00"
+  },
   "solana:DsuFHZZrkdBPao3uVBSnGHACGphxAvUuXyqtvYV6g34C": {
     "alerted_at": "2027-01-01T08:40:20+00:00",
     "liquidity": 36437.31,
@@ -5762,6 +5796,22 @@
     "symbol": "SKULLINU",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:Fj6ESQ34ePfwznDrwZ6RcjtaqHRktpPfJqRAkmaupump": {
+    "alerted_at": "2027-01-02T03:36:24+00:00",
+    "liquidity": null,
+    "price": 1.292e-05,
+    "stats": {
+      "age_hours": 0.17059224751260546,
+      "buys": 697.0,
+      "h1": 213.0,
+      "on_launchpad": true,
+      "sells": 563.0,
+      "volume1": 38620.98
+    },
+    "symbol": "UNLOCKER",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:Fk4TqrPYkcGbdChK5HWFY8X5xEd7UZbz5j6REkadpump": {
     "alerted_at": "2027-01-01T19:34:10+00:00",
