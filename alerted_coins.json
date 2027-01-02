@@ -1867,6 +1867,7 @@
     "alerted_at": "2027-01-02T06:31:52+00:00",
     "fast": true,
     "liquidity": 8538.628593074305,
+    "milestone": 2,
     "price": 2.715714763239029e-05,
     "stats": {
       "age_hours": 0.20167222222222222,
@@ -6496,6 +6497,22 @@
     "symbol": "DUCK",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:GAT1nAyLFwdX2hXejU4Npk7rTfAifxrFjTyZLkDZpump": {
+    "alerted_at": "2027-01-02T06:36:18+00:00",
+    "liquidity": null,
+    "price": 3.718e-06,
+    "stats": {
+      "age_hours": 0.17596037990517086,
+      "buys": 1013.0,
+      "h1": 30.93,
+      "on_launchpad": true,
+      "sells": 731.0,
+      "volume1": 43124.44
+    },
+    "symbol": "urgay",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:GBcXL8wVv2rpXQC7jtpco3wESHSpXVqZHxXUbrKapump": {
     "alerted_at": "2027-01-01T20:02:32+00:00",
