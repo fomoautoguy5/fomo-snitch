@@ -7680,6 +7680,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:J5RHJefzbEYb2Rs4VPbNqBFfakdgg5ZzZugit6m8pump": {
+    "alerted_at": "2027-01-02T08:42:19+00:00",
+    "liquidity": null,
+    "milestone": 2,
+    "price": 6.171e-06,
+    "stats": {
+      "age_hours": 0.6877145271168815,
+      "buys": 488.0,
+      "h1": 274.0,
+      "on_launchpad": true,
+      "sells": 390.0,
+      "volume1": 25229.55
+    },
+    "symbol": "Koko",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:KK2aUvGyNKjv4yvuY2ZUhfJHeZXao3QG9JrjJf2pump": {
     "alerted_at": "2027-01-02T06:15:29+00:00",
     "danger_at": "2027-01-02T06:17:23+00:00",
@@ -7967,6 +7984,23 @@
     "symbol": "PLETHORA",
     "tier": 11,
     "tier_name": "MEGA SPIKE"
+  },
+  "solana:j1niXfGLxkMgdgRiRwC14yf66GMeiDUYBQMchDeZ46c": {
+    "alerted_at": "2027-01-02T08:45:22+00:00",
+    "fast": true,
+    "liquidity": 8283.194111273879,
+    "price": 2.5957873356693208e-05,
+    "stats": {
+      "age_hours": 3.0910583333333332,
+      "buys": 69.0,
+      "h1": 15.251143734937035,
+      "on_launchpad": false,
+      "sells": 48.0,
+      "volume1": 5119.492981112911
+    },
+    "symbol": "SIP",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:jkoWdvtQ2Px49u3Fn6JbuzutaR7StwmGkBkWC8Spump": {
     "alerted_at": "2027-01-02T06:29:27+00:00",
