@@ -7113,6 +7113,23 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:spKkSboogiKfA9Ci82JGjpv37mZVEHxwnufWWQJpump": {
+    "alerted_at": "2027-01-02T04:48:26+00:00",
+    "fast": true,
+    "liquidity": 8784.07,
+    "price": 2.349e-05,
+    "stats": {
+      "age_hours": 0.013665277777777778,
+      "buys": 69.0,
+      "h1": 2.91,
+      "on_launchpad": false,
+      "sells": 60.0,
+      "volume1": 4268.06
+    },
+    "symbol": "TAR",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:uoGmpEGmFyZHB28MmSRnEbtnr2peM45fV9UCmwhpump": {
     "alerted_at": "2027-01-01T23:38:25+00:00",
     "danger_at": "2027-01-02T01:21:23+00:00",
