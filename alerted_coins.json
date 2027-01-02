@@ -2367,6 +2367,7 @@
   },
   "solana:8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
     "alerted_at": "2027-01-01T00:35:25+00:00",
+    "danger_at": "2027-01-02T00:29:16+00:00",
     "liquidity": 67457.25,
     "symbol": "2027",
     "tier": 4,
@@ -5087,6 +5088,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T17:46:21+00:00"
+  },
+  "solana:GEaLRPMSUQry1x3d5CMfa23bo4Qm9nYy47Zgo4aUpump": {
+    "alerted_at": "2027-01-02T00:29:17+00:00",
+    "liquidity": 13570.18,
+    "price": 5.218e-05,
+    "stats": {
+      "age_hours": 0.08720428586006164,
+      "buys": 453.0,
+      "h1": 109.0,
+      "on_launchpad": false,
+      "sells": 353.0,
+      "volume1": 13077.79
+    },
+    "symbol": "NYNM",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:GJK5PQrm8N2nuLJgQTS9ovezKvd2YNRLZKEvD974pump": {
     "alerted_at": "2027-01-01T18:57:31+00:00",
