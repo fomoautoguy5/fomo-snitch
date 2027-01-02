@@ -1383,6 +1383,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Abs42cpJ4VQrqjsKc3Hzmhpr59MVu6Xv46F9HYLspump": {
+    "alerted_at": "2027-01-02T08:34:25+00:00",
+    "liquidity": null,
+    "price": 5.127e-06,
+    "stats": {
+      "age_hours": 0.2078001152144538,
+      "buys": 592.0,
+      "h1": 142.0,
+      "on_launchpad": true,
+      "sells": 412.0,
+      "volume1": 26258.3
+    },
+    "symbol": "SKYPAD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:AhVLrG48b6XwsHDxYwwph1wgVCURx8tfjudu18M3pump": {
     "alerted_at": "2027-01-01T11:15:35+00:00",
     "liquidity": null,
