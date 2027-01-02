@@ -6255,6 +6255,22 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:FcJzwBkFih8vNTHc235xbA2dwxeCDM11T2WYzJ9Lpump": {
+    "alerted_at": "2027-01-02T06:14:24+00:00",
+    "liquidity": null,
+    "price": 2.858e-06,
+    "stats": {
+      "age_hours": 0.25067785335911646,
+      "buys": 946.0,
+      "h1": 24.2,
+      "on_launchpad": true,
+      "sells": 780.0,
+      "volume1": 53011.77
+    },
+    "symbol": "BLACKSHEEP",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:FduBg56YY3bVZr49M9jvv6EhLeyPa91bK35ubsDMpump": {
     "alerted_at": "2027-01-02T02:10:40+00:00",
     "danger_at": "2027-01-02T02:59:15+00:00",
@@ -6397,6 +6413,7 @@
   },
   "solana:GCdZQCpP8Nf77P9TYrSmTV6GpehUE6eXcqoYP3orpump": {
     "alerted_at": "2027-01-02T05:11:15+00:00",
+    "danger_at": "2027-01-02T06:15:28+00:00",
     "liquidity": null,
     "milestone": 5,
     "price": 3.663e-06,
@@ -7161,6 +7178,22 @@
       "volume1": 25665.4
     },
     "symbol": "Larry",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:KK2aUvGyNKjv4yvuY2ZUhfJHeZXao3QG9JrjJf2pump": {
+    "alerted_at": "2027-01-02T06:15:29+00:00",
+    "liquidity": 232388.5,
+    "price": 0.01342,
+    "stats": {
+      "age_hours": 0.11916452652878232,
+      "buys": 36.0,
+      "h1": 55802.0,
+      "on_launchpad": false,
+      "sells": 6.0,
+      "volume1": 111421.85
+    },
+    "symbol": "TACR",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
