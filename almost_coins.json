@@ -95,6 +95,22 @@
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   },
+  "solana:AAFnSs5PytizrLY1zFwS7rh394gDTuoDNLpHP7m9pump": {
+    "alerted_at": "2027-01-02T12:48:12+00:00",
+    "liquidity": null,
+    "price": 2.078e-05,
+    "stats": {
+      "age_hours": 34.136468761960664,
+      "buys": 140.0,
+      "h1": 281.0,
+      "on_launchpad": true,
+      "sells": 56.0,
+      "volume1": 9639.91
+    },
+    "symbol": "GG",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:BRrCbcekw6yxX74VWJfLB1oFjemL3RMSjPXvq3odpump": {
     "alerted_at": "2027-01-02T10:11:10+00:00",
     "liquidity": null,
