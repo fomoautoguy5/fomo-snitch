@@ -13,6 +13,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "base:0x696f9436b67233384889472cd7cd58a6fb5df4f1": {
+    "alerted_at": "2027-01-02T06:27:14+00:00",
+    "liquidity": 441528.02,
+    "price": 0.05264,
+    "stats": {
+      "age_hours": 11517.719818451935,
+      "buys": 287.0,
+      "h1": 10.34,
+      "on_launchpad": false,
+      "sells": 244.0,
+      "volume1": 63808.18
+    },
+    "symbol": "AVNT",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "base:0x6a4a961618274d185ba3773aba749b1e7fe922bd": {
     "alerted_at": "2027-01-01T03:56:12+00:00",
     "danger_at": "2027-01-01T13:04:18+00:00",
