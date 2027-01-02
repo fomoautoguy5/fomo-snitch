@@ -3720,6 +3720,7 @@
   },
   "solana:Avuer89eMypS9juvoG5cNq9WkxsSTcSB9XmqbFWbpump": {
     "alerted_at": "2027-01-02T02:07:16+00:00",
+    "danger_at": "2027-01-02T02:31:16+00:00",
     "liquidity": 22010.89,
     "price": 0.0001214,
     "spike_at": "2027-01-02T02:17:40+00:00",
@@ -4763,6 +4764,7 @@
   },
   "solana:DgKft4MgmQg3x3m4YqFn1cPmhxcR5jb19U23cJPepump": {
     "alerted_at": "2027-01-02T01:41:19+00:00",
+    "danger_at": "2027-01-02T02:31:17+00:00",
     "liquidity": null,
     "price": 4.933e-06,
     "stats": {
