@@ -3804,6 +3804,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:B5oSSQEiAeoHsCYViybuw8Finiik4kqFScE2QEqvJxo6": {
+    "alerted_at": "2027-01-02T02:47:11+00:00",
+    "fast": true,
+    "liquidity": 9034.15,
+    "price": 2.47e-05,
+    "stats": {
+      "age_hours": 0.10146472222222222,
+      "buys": 136.0,
+      "h1": 4.19,
+      "on_launchpad": false,
+      "sells": 144.0,
+      "volume1": 5827.38
+    },
+    "symbol": "DSI",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:B6NXsruTaMCZv8PR2v12H9kzknfjh5HAyHe7sUGmHxyR": {
     "alerted_at": "2027-01-01T01:44:59+00:00",
     "danger_at": "2027-01-01T03:40:19+00:00",
