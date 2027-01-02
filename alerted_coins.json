@@ -1574,6 +1574,7 @@
   },
   "solana:4gorDhQCfwmgTA5mRQJSQxyjbfkhimHKZ37AAaKJpump": {
     "alerted_at": "2027-01-02T07:47:42+00:00",
+    "danger_at": "2027-01-02T08:35:18+00:00",
     "liquidity": null,
     "price": 5.614e-06,
     "stats": {
@@ -4318,6 +4319,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Abs42cpJ4VQrqjsKc3Hzmhpr59MVu6Xv46F9HYLspump": {
+    "alerted_at": "2027-01-02T08:34:25+00:00",
+    "liquidity": null,
+    "price": 5.127e-06,
+    "stats": {
+      "age_hours": 0.2078001152144538,
+      "buys": 592.0,
+      "h1": 142.0,
+      "on_launchpad": true,
+      "sells": 412.0,
+      "volume1": 26258.3
+    },
+    "symbol": "SKYPAD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:AecaPAmB9r6hRaLV44sVCjLo5vdzpXC5vuJXs2Fhpump": {
     "alerted_at": "2027-01-01T14:52:19+00:00",
     "danger_at": "2027-01-01T14:58:29+00:00",
@@ -5168,6 +5185,23 @@
     "symbol": "SANCTUARY",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:CRnasWjyoydvytgE6Dakk7ukrXEnTLAxvFrCiNJNRJUV": {
+    "alerted_at": "2027-01-02T08:35:18+00:00",
+    "liquidity": 87541.62,
+    "price": 5.491e-05,
+    "stats": {
+      "age_hours": 0.04530606124136183,
+      "buys": 260.0,
+      "h1": 51.39,
+      "on_launchpad": false,
+      "sells": 180.0,
+      "volume1": 243843.37
+    },
+    "symbol": "P27",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T08:35:18+00:00"
   },
   "solana:CS4R7VAHsJFPepYEfsmS7ijhsKi3z24TjEgoJTG7pump": {
     "alerted_at": "2027-01-01T15:25:19+00:00",
