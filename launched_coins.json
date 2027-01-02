@@ -231,6 +231,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:2tFvQKFZBPBnEetEocvKSYUf2pfwiPrnJybVYi2uR9h7": {
+    "alerted_at": "2027-01-02T05:50:26+00:00",
+    "liquidity": null,
+    "price": 1.266e-05,
+    "stats": {
+      "age_hours": 0.2941929505268733,
+      "buys": 1543.0,
+      "h1": 226.0,
+      "on_launchpad": true,
+      "sells": 1054.0,
+      "volume1": 80768.12
+    },
+    "symbol": "Grok5",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2zwsfKQvJo3BcdNmGjamuuvrs4h6r5tp9prm6tEEpump": {
     "alerted_at": "2027-01-01T20:58:27+00:00",
     "liquidity": null,
