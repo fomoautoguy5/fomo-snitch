@@ -1799,6 +1799,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:FduBg56YY3bVZr49M9jvv6EhLeyPa91bK35ubsDMpump": {
+    "alerted_at": "2027-01-02T02:10:40+00:00",
+    "liquidity": null,
+    "price": 3.093e-06,
+    "stats": {
+      "age_hours": 0.22505385398864747,
+      "buys": 710.0,
+      "h1": 86.97,
+      "on_launchpad": true,
+      "sells": 550.0,
+      "volume1": 33812.15
+    },
+    "symbol": "LEANT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:FnJoNmHnsxEmwbV3uyevwedrTvEeSo7ntDLYcSnjM3oA": {
     "alerted_at": "2027-01-01T19:14:43+00:00",
     "liquidity": null,
