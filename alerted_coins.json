@@ -1299,6 +1299,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4JhvQ2q5zveBf8drygHQskV5BGnteJdwFpF817oXTZCQ": {
+    "alerted_at": "2027-01-02T12:11:01+00:00",
+    "liquidity": 23241.91,
+    "price": 0.0001942,
+    "stats": {
+      "age_hours": 0.08245465728971693,
+      "buys": 1300.0,
+      "h1": 483.0,
+      "on_launchpad": false,
+      "sells": 1064.0,
+      "volume1": 161964.64
+    },
+    "symbol": "ERRAND",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T12:11:01+00:00"
+  },
   "solana:4KUkHNmRqaNPUnw9r74ciXcrR71Ks4CqbK9fuGfPpump": {
     "alerted_at": "2027-01-01T15:13:16+00:00",
     "danger_at": "2027-01-01T15:24:24+00:00",
@@ -3711,6 +3728,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8rkTEV9xsMGvjwuVEpPCob7maz8kDxapgdHaq1LCpump": {
+    "alerted_at": "2027-01-02T12:08:18+00:00",
+    "liquidity": null,
+    "price": 4.747e-06,
+    "stats": {
+      "age_hours": 0.23477975845336915,
+      "buys": 547.0,
+      "h1": 189.0,
+      "on_launchpad": true,
+      "sells": 409.0,
+      "volume1": 26239.7
+    },
+    "symbol": "ERRAND",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8sxXWBdybdDgbT34Pea2Rj2L6vtvJUPkNEdgdNZopump": {
     "alerted_at": "2027-01-01T18:53:27+00:00",
     "danger_at": "2027-01-01T18:56:33+00:00",
@@ -5109,6 +5142,23 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-02T08:01:19+00:00"
+  },
+  "solana:Bf2B25p7SmGSFHxzuM5h1TEbopkuQQCHDL1UzR7epump": {
+    "alerted_at": "2027-01-02T12:07:19+00:00",
+    "danger_at": "2027-01-02T12:11:00+00:00",
+    "liquidity": null,
+    "price": 5.174e-06,
+    "stats": {
+      "age_hours": 0.3740322896507051,
+      "buys": 579.0,
+      "h1": 166.0,
+      "on_launchpad": true,
+      "sells": 473.0,
+      "volume1": 28127.92
+    },
+    "symbol": "Paperclip",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:Bh48nmLMaSCZGGhDZbRchUyweTdSvm3iUWkTvHM9pump": {
     "alerted_at": "2027-01-01T22:53:19+00:00",
