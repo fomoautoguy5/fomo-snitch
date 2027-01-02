@@ -7873,6 +7873,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:xYUS9QNJeQ5LuFxXfmuoZLNF53fwHQtFDjp6KBDpump": {
+    "alerted_at": "2027-01-02T07:31:19+00:00",
+    "liquidity": 1153397.26,
+    "price": 0.3284,
+    "stats": {
+      "age_hours": 0.713638288643625,
+      "buys": 139.0,
+      "h1": 1375420.0,
+      "on_launchpad": false,
+      "sells": 12.0,
+      "volume1": 569342.12
+    },
+    "symbol": "TACR",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:zaXj2Jd8dTgyhQQBdkrh1MFFhCdeDoyv4Jzm3ppJvki": {
     "alerted_at": "2027-01-01T10:41:46+00:00",
     "liquidity": 22459.25,
