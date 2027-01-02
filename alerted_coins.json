@@ -5629,6 +5629,23 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:DkmPSdAMACtJK4qY5oupgpsZqhgoPHjvUPD2bPbYpump": {
+    "alerted_at": "2027-01-02T07:11:54+00:00",
+    "fast": true,
+    "liquidity": 8213.869768690052,
+    "price": 2.544854720333073e-05,
+    "stats": {
+      "age_hours": 0.17384388888888888,
+      "buys": 34.0,
+      "h1": 16.826382285471887,
+      "on_launchpad": false,
+      "sells": 18.0,
+      "volume1": 1365.1254579375964
+    },
+    "symbol": "CHUNKYBOY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:DndrpR4F4S1hHgn1ZUgaGS9v2TH8oVUNq3737hsy1B8q": {
     "alerted_at": "2027-01-02T03:39:14+00:00",
     "liquidity": 18685.61,
