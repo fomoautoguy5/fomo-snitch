@@ -3294,6 +3294,22 @@
     "tier": 11,
     "tier_name": "MEGA SPIKE"
   },
+  "solana:AnRyZUdC3pa7SESWC8C1BExsa9qasnWKEcw1rKYrpump": {
+    "alerted_at": "2027-01-02T00:30:23+00:00",
+    "liquidity": 10446.1,
+    "price": 3.22e-05,
+    "stats": {
+      "age_hours": 0.06998873988787334,
+      "buys": 481.0,
+      "h1": 34.59,
+      "on_launchpad": false,
+      "sells": 145.0,
+      "volume1": 10565.05
+    },
+    "symbol": "X",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:AtoNnKErouWFZHhyLm9otwa9rW4doY9xyStubSHpump": {
     "alerted_at": "2027-01-01T22:39:18+00:00",
     "danger_at": "2027-01-01T22:49:13+00:00",
