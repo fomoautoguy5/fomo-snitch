@@ -1792,6 +1792,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:6G4oVJ1fiqUSp9aCMPpf95qRBZqQbuKqJASyMYh1LkA1": {
+    "alerted_at": "2027-01-02T02:28:17+00:00",
+    "liquidity": 23111.87,
+    "price": 0.0001311,
+    "stats": {
+      "age_hours": 0.11507277011871338,
+      "buys": 2854.0,
+      "h1": 233.0,
+      "on_launchpad": false,
+      "sells": 1238.0,
+      "volume1": 120050.55
+    },
+    "symbol": "blub",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T02:28:17+00:00"
+  },
   "solana:6HZ3vt7GmC2GisutZCDA6YKoKjZGHF27vqoQgCY9TMnu": {
     "alerted_at": "2027-01-01T22:07:16+00:00",
     "danger_at": "2027-01-01T22:10:23+00:00",
@@ -4535,6 +4552,23 @@
     "symbol": "DexPaid",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:D5eCdtxHPhWhK8vEt9zCNRneknMY2bFuc11DwFXpump": {
+    "alerted_at": "2027-01-02T02:27:09+00:00",
+    "fast": true,
+    "liquidity": 9821.342426439103,
+    "price": 3.258580318083752e-05,
+    "stats": {
+      "age_hours": 0.09171,
+      "buys": 109.0,
+      "h1": 1.1581194080326096,
+      "on_launchpad": false,
+      "sells": 116.0,
+      "volume1": 7767.466674020005
+    },
+    "symbol": "AFK",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:D9gGtMzAm6ET22VDGngLWWaojtpTWu4nH59MYsYfXVwa": {
     "alerted_at": "2027-01-01T16:19:41+00:00",
