@@ -1274,6 +1274,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4diuJyJEP5oat523pNLjrtyc5KGqw2YPuTp7foxkpump": {
+    "alerted_at": "2027-01-02T00:22:18+00:00",
+    "liquidity": 9974.68,
+    "price": 2.947e-05,
+    "stats": {
+      "age_hours": 0.19574234088261921,
+      "buys": 264.0,
+      "h1": 23.28,
+      "on_launchpad": false,
+      "sells": 210.0,
+      "volume1": 13398.65
+    },
+    "symbol": "KILROY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
     "danger_at": "2027-01-01T03:35:14+00:00",
