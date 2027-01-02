@@ -2368,6 +2368,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T12:43:25+00:00"
   },
+  "solana:8BGfyZPzTLqsE5k267ovm4Sz9v6T7ay8QjGnsowCpump": {
+    "alerted_at": "2027-01-02T00:59:24+00:00",
+    "liquidity": 9041.22,
+    "price": 2.487e-05,
+    "stats": {
+      "age_hours": 0.03714735296037462,
+      "buys": 173.0,
+      "h1": 4.57,
+      "on_launchpad": false,
+      "sells": 208.0,
+      "volume1": 11944.0
+    },
+    "symbol": "CEBOLLAH",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8BVKYDbbj23u7GCBuG4cUrspxTsJ5z9HRY1Mt8quPrfk": {
     "alerted_at": "2027-01-01T17:00:37+00:00",
     "danger_at": "2027-01-01T17:09:14+00:00",
