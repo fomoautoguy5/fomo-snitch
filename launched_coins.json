@@ -135,6 +135,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:29z7GTVWnRaWKGXtH7AZVo68YUupDr4kJqhqoYgWpump": {
+    "alerted_at": "2027-01-02T07:02:16+00:00",
+    "liquidity": null,
+    "price": 1.404e-05,
+    "stats": {
+      "age_hours": 0.2642577005094952,
+      "buys": 548.0,
+      "h1": 293.0,
+      "on_launchpad": true,
+      "sells": 357.0,
+      "volume1": 31574.67
+    },
+    "symbol": "GTA",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2VsiGUfuvp4xg3yoQfGUugDqErB9MJfN1Lef93xgpump": {
     "alerted_at": "2027-01-01T15:22:23+00:00",
     "liquidity": null,
