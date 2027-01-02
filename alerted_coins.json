@@ -2042,6 +2042,23 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:6qGHfdsTVU9KKhqwp5GzxYXBYwCXN4uPP6FPmmSmpump": {
+    "alerted_at": "2027-01-02T03:01:53+00:00",
+    "fast": true,
+    "liquidity": 8773.050435815563,
+    "price": 2.8326945865342403e-05,
+    "stats": {
+      "age_hours": 13408.924345277777,
+      "buys": 76.0,
+      "h1": 56.02364549792971,
+      "on_launchpad": false,
+      "sells": 43.0,
+      "volume1": 4792.163744691294
+    },
+    "symbol": "WW3",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:6xAsmhJuXgx3ajeZk3AS78sShApowtUtbV7JUdGHpump": {
     "alerted_at": "2027-01-01T23:43:22+00:00",
     "danger_at": "2027-01-01T23:50:20+00:00",
@@ -2261,6 +2278,22 @@
     "symbol": "WIF",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:7bJypHWpYCBLjQeFYmChZsgyFKE1eopMJhENyvSkpump": {
+    "alerted_at": "2027-01-02T02:59:41+00:00",
+    "liquidity": null,
+    "price": 1.887e-06,
+    "stats": {
+      "age_hours": 0.20324034339851804,
+      "buys": 683.0,
+      "h1": 15.52,
+      "on_launchpad": true,
+      "sells": 483.0,
+      "volume1": 28583.29
+    },
+    "symbol": "PEACE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:7bK4jRMa3aY85wJMQEQqWsmY9mmrRT32AFWZ23cBpump": {
     "alerted_at": "2027-01-01T19:39:09+00:00",
