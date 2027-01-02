@@ -2879,6 +2879,7 @@
   },
   "solana:7orVKPoKvmxwCGPkV1NBb9VSDMxvj28cZWaR4icspump": {
     "alerted_at": "2027-01-02T08:10:30+00:00",
+    "danger_at": "2027-01-02T08:18:16+00:00",
     "fast": true,
     "liquidity": 9358.19,
     "price": 2.649e-05,
@@ -5786,6 +5787,22 @@
       "volume1": 25361.89
     },
     "symbol": "COD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:DizozxZc4U6Eoz8cmti3NwkvdFo2iECimFTQ93aGpump": {
+    "alerted_at": "2027-01-02T08:15:21+00:00",
+    "liquidity": null,
+    "price": 5.96e-06,
+    "stats": {
+      "age_hours": 0.624485787153244,
+      "buys": 535.0,
+      "h1": 205.0,
+      "on_launchpad": true,
+      "sells": 409.0,
+      "volume1": 25363.5
+    },
+    "symbol": "ANVIL",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
