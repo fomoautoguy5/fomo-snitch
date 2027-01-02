@@ -2094,6 +2094,7 @@
   },
   "solana:6qGHfdsTVU9KKhqwp5GzxYXBYwCXN4uPP6FPmmSmpump": {
     "alerted_at": "2027-01-02T03:01:53+00:00",
+    "danger_at": "2027-01-02T04:08:17+00:00",
     "fast": true,
     "liquidity": 8773.050435815563,
     "mega_at": "2027-01-02T03:11:14+00:00",
