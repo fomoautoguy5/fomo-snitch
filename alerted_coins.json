@@ -1103,7 +1103,9 @@
   "solana:3LWHLbg8s7RM4WeVqW7aSou1a6kicCp1kCgiNGp7pump": {
     "alerted_at": "2027-01-02T12:28:23+00:00",
     "liquidity": 18181.79,
+    "mega_at": "2027-01-02T12:31:19+00:00",
     "price": 5.246e-05,
+    "spike_at": "2027-01-02T12:31:19+00:00",
     "stats": {
       "age_hours": 0.19321759071615008,
       "buys": 326.0,
@@ -3039,6 +3041,24 @@
     "symbol": "\u3046\u3055\u304e",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:7gP3K9r9sEVsi2qqWopyiu8DsUbrcLB4zofNFZ5qHe7m": {
+    "alerted_at": "2027-01-02T12:31:19+00:00",
+    "liquidity": 16346.6,
+    "mega_at": "2027-01-02T12:31:19+00:00",
+    "price": 1.132e-05,
+    "spike_at": "2027-01-02T12:31:19+00:00",
+    "stats": {
+      "age_hours": 0.05909912467002869,
+      "buys": 347.0,
+      "h1": 84.27,
+      "on_launchpad": false,
+      "sells": 328.0,
+      "volume1": 91443.15
+    },
+    "symbol": "SDM",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
   },
   "solana:7gWY2DgQHyG9faixawk2HmMsdpGwbbGU5w19ruy9pump": {
     "alerted_at": "2027-01-01T16:12:48+00:00",
