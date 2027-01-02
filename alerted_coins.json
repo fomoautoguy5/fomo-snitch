@@ -49,6 +49,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "base:0x9cb41fd9dc6891bae8187029461bfaadf6cc0c69": {
+    "alerted_at": "2027-01-02T12:27:18+00:00",
+    "liquidity": 209712.74,
+    "price": 9.823e-06,
+    "stats": {
+      "age_hours": 14178.654154431026,
+      "buys": 90.0,
+      "h1": 15.02,
+      "on_launchpad": false,
+      "sells": 55.0,
+      "volume1": 22149.76
+    },
+    "symbol": "noice",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "base:0xadfdb1da570f84d0f21b41cd6a40d8155a66948c": {
     "alerted_at": "2027-01-01T08:09:12+00:00",
     "liquidity": 221238.93,
