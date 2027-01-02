@@ -2208,6 +2208,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:7Y7x1BHSky1dVbYF6j61JXy4voS7eAiEjEJkfyb2pump": {
+    "alerted_at": "2027-01-02T02:34:40+00:00",
+    "liquidity": null,
+    "price": 3.205e-06,
+    "stats": {
+      "age_hours": 0.16737583465046352,
+      "buys": 763.0,
+      "h1": 44.99,
+      "on_launchpad": true,
+      "sells": 548.0,
+      "volume1": 33120.94
+    },
+    "symbol": "SERAPH",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump": {
     "alerted_at": "2027-01-01T08:37:38+00:00",
     "danger_at": "2027-01-01T08:44:17+00:00",
@@ -4590,6 +4606,7 @@
   },
   "solana:D5eCdtxHPhWhK8vEt9zCNRneknMY2bFuc11DwFXpump": {
     "alerted_at": "2027-01-02T02:27:09+00:00",
+    "danger_at": "2027-01-02T02:35:39+00:00",
     "fast": true,
     "liquidity": 9821.342426439103,
     "price": 3.258580318083752e-05,
