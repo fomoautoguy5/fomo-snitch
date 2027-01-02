@@ -3439,6 +3439,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:AechPzyckSzTBCUKeJAEN6sn953HuZykFk7g1HBxpump": {
+    "alerted_at": "2027-01-02T01:33:16+00:00",
+    "liquidity": 16208.79,
+    "price": 6.984e-05,
+    "stats": {
+      "age_hours": 0.4605605563190248,
+      "buys": 3444.0,
+      "h1": 192.0,
+      "on_launchpad": false,
+      "sells": 2012.0,
+      "volume1": 62753.79
+    },
+    "symbol": "LiveWar",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T01:33:16+00:00"
+  },
   "solana:AfAVzwz1m1wieeXu3w74AzqQvgisWN5WBPEkNTCtpump": {
     "alerted_at": "2027-01-01T11:34:20+00:00",
     "danger_at": "2027-01-01T21:36:17+00:00",
