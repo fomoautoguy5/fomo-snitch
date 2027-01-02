@@ -1415,6 +1415,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:CVJWeef1s5QBeqMmN6fJn5WydPrtN2S2xtPz5rMspump": {
+    "alerted_at": "2027-01-02T03:02:24+00:00",
+    "liquidity": null,
+    "price": 2.85e-06,
+    "stats": {
+      "age_hours": 0.1731321405039893,
+      "buys": 715.0,
+      "h1": 29.06,
+      "on_launchpad": true,
+      "sells": 564.0,
+      "volume1": 32839.32
+    },
+    "symbol": "GigaCat",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:CVUkpv5MBQgopPutZGcujM9TbjV17Ae5teU2x4Aypump": {
     "alerted_at": "2027-01-01T20:56:22+00:00",
     "liquidity": 18454.76,
