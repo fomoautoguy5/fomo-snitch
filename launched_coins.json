@@ -2679,6 +2679,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:jkoWdvtQ2Px49u3Fn6JbuzutaR7StwmGkBkWC8Spump": {
+    "alerted_at": "2027-01-02T06:29:27+00:00",
+    "liquidity": null,
+    "price": 4.175e-06,
+    "stats": {
+      "age_hours": 0.16961571660306718,
+      "buys": 916.0,
+      "h1": 91.25,
+      "on_launchpad": true,
+      "sells": 683.0,
+      "volume1": 32787.22
+    },
+    "symbol": "BTC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:vJ8TkLmKH38iJDTRZJ47VwBvMsRN212N2Kf9shYpump": {
     "alerted_at": "2027-01-01T09:50:20+00:00",
     "liquidity": null,
