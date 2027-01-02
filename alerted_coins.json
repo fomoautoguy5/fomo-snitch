@@ -1311,6 +1311,24 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4emkvbZEAqyjCCE38SSrduArgkQUKGMQfY7yjNMxpump": {
+    "alerted_at": "2027-01-02T01:24:33+00:00",
+    "danger_at": "2027-01-02T01:25:28+00:00",
+    "fast": true,
+    "liquidity": 20751.786789835005,
+    "price": 2.7791674075114142e-05,
+    "stats": {
+      "age_hours": 0.05301638888888889,
+      "buys": 87.0,
+      "h1": 26.699870488004397,
+      "on_launchpad": false,
+      "sells": 67.0,
+      "volume1": 5652.485337608276
+    },
+    "symbol": "RELIQUARY",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
     "danger_at": "2027-01-01T03:35:14+00:00",
@@ -3982,6 +4000,23 @@
     "symbol": "5Chan",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:CFJGzUCbCxdK3HiAZarKcJxgbDczXaWdtbLGNHa1VVvC": {
+    "alerted_at": "2027-01-02T01:25:29+00:00",
+    "liquidity": 21205.79,
+    "price": 0.0001714,
+    "stats": {
+      "age_hours": 0.08369782785574595,
+      "buys": 1836.0,
+      "h1": 458.0,
+      "on_launchpad": false,
+      "sells": 861.0,
+      "volume1": 125178.9
+    },
+    "symbol": "WWIII",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T01:25:29+00:00"
   },
   "solana:CGEaSbV9JYaRiEAogSNy17wrYXCKthYaJVqaovwTpump": {
     "alerted_at": "2027-01-01T19:25:21+00:00",
