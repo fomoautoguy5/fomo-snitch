@@ -1531,6 +1531,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:5xKVYeTawh6TCNtMJXTHeUnbJrirMW64SvVY4nCkpump": {
+    "alerted_at": "2027-01-02T00:18:25+00:00",
+    "liquidity": 10391.31,
+    "price": 3.178e-05,
+    "stats": {
+      "age_hours": 0.05888593978352017,
+      "buys": 290.0,
+      "h1": 30.57,
+      "on_launchpad": false,
+      "sells": 359.0,
+      "volume1": 20251.52
+    },
+    "symbol": "Missile",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5y1bsMyYqbAHYyGi12Ud1iH35ncjRnMVBtWeEPYxHZAu": {
     "alerted_at": "2027-01-01T08:09:34+00:00",
     "danger_at": "2027-01-01T08:17:19+00:00",
