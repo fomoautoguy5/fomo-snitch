@@ -7491,6 +7491,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GUj1Q34rS84km33UeKmHDSmRd18bv82T89LrMYqbzuM4": {
+    "alerted_at": "2027-01-02T11:10:22+00:00",
+    "liquidity": 28723.78,
+    "price": 3.804e-05,
+    "stats": {
+      "age_hours": 0.9725399576293098,
+      "buys": 592.0,
+      "h1": 571.0,
+      "on_launchpad": false,
+      "sells": 450.0,
+      "volume1": 60240.68
+    },
+    "symbol": "CREATE",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T11:10:22+00:00"
+  },
   "solana:GWuc3zw53dHcFfsTEhanvuEHfwFvxst3gdzAPQH7pump": {
     "alerted_at": "2027-01-01T08:40:21+00:00",
     "liquidity": 952799.36,
