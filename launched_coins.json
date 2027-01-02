@@ -1015,6 +1015,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:9jcK8xSHkxhJz83qyVzMrtA54LkDMaXBp4Qf6ftxpump": {
+    "alerted_at": "2027-01-02T03:34:18+00:00",
+    "liquidity": null,
+    "price": 8.371e-06,
+    "stats": {
+      "age_hours": 0.16732941899034712,
+      "buys": 1289.0,
+      "h1": 193.0,
+      "on_launchpad": true,
+      "sells": 966.0,
+      "volume1": 63893.29
+    },
+    "symbol": "WN",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:9ucJhm3158SbqLLwPzAzP3nDEYCvD68UUNLQMEqxpump": {
     "alerted_at": "2027-01-01T09:25:19+00:00",
     "liquidity": null,
