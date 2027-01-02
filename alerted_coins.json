@@ -3446,6 +3446,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8X7G7p36EKGnBk7JUgmP9GK5vaLSqfGfP2ePDPYyP6Bf": {
+    "alerted_at": "2027-01-02T10:43:23+00:00",
+    "liquidity": 22672.94,
+    "price": 0.0001185,
+    "stats": {
+      "age_hours": 0.6426309976975123,
+      "buys": 2777.0,
+      "h1": 310.0,
+      "on_launchpad": false,
+      "sells": 3307.0,
+      "volume1": 334064.38
+    },
+    "symbol": "GOAT\ud80c\udcf5",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T10:43:23+00:00"
+  },
   "solana:8XHaV9QayR7TuznHmPRwJe98JrZXTeW1iyqu9fRTUc55": {
     "alerted_at": "2027-01-01T03:02:58+00:00",
     "danger_at": "2027-01-01T04:58:15+00:00",
@@ -4368,6 +4385,22 @@
     "symbol": "LEBOMB",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:ARVEsjRTb72UQsi9UrSU8aLzB8Ewa9134NpgRaYpump": {
+    "alerted_at": "2027-01-02T10:41:29+00:00",
+    "liquidity": null,
+    "price": 4.143e-06,
+    "stats": {
+      "age_hours": 0.17648304654492272,
+      "buys": 723.0,
+      "h1": 112.0,
+      "on_launchpad": true,
+      "sells": 496.0,
+      "volume1": 25300.87
+    },
+    "symbol": "Dihcoin",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:AS24AUzStMTyKCf5vVpVYAMefQL7bxvLpSB4gTQBpump": {
     "alerted_at": "2027-01-02T07:34:41+00:00",
