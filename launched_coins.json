@@ -119,6 +119,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:26LV8vnTzHWfk9NRWEJqLboYmj5sgALXgKaRhCDhpump": {
+    "alerted_at": "2027-01-02T12:52:25+00:00",
+    "liquidity": null,
+    "price": 6.281e-06,
+    "stats": {
+      "age_hours": 0.6257984651459588,
+      "buys": 481.0,
+      "h1": 214.0,
+      "on_launchpad": true,
+      "sells": 356.0,
+      "volume1": 27159.04
+    },
+    "symbol": "DFB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:29Sga1aaBPAGpNfEk9Jqo8xmBLFh1fWkzTpTJt3Spump": {
     "alerted_at": "2027-01-01T14:31:42+00:00",
     "liquidity": null,
