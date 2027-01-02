@@ -727,6 +727,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:5dVXpCSvEnJw8WnkHfKJ153fYo31TmBgt2YEr7cApump": {
+    "alerted_at": "2027-01-02T10:34:17+00:00",
+    "liquidity": null,
+    "price": 5.127e-06,
+    "stats": {
+      "age_hours": 0.17541507535510592,
+      "buys": 726.0,
+      "h1": 80.19,
+      "on_launchpad": true,
+      "sells": 398.0,
+      "volume1": 26476.35
+    },
+    "symbol": "IHG",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5t8K8nE3X7JhLJAHWeMdJ8KqDodf7S4F3gZutybVpump": {
     "alerted_at": "2027-01-02T01:13:28+00:00",
     "liquidity": null,
