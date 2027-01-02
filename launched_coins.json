@@ -583,6 +583,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:6mFBTnr6GuzWpvwFNNLLfVtmnE62UNFbQUkWJfDYpump": {
+    "alerted_at": "2027-01-02T00:19:18+00:00",
+    "liquidity": null,
+    "price": 4.211e-06,
+    "stats": {
+      "age_hours": 0.4282908980051676,
+      "buys": 1370.0,
+      "h1": 113.0,
+      "on_launchpad": true,
+      "sells": 1015.0,
+      "volume1": 70325.1
+    },
+    "symbol": "ASS",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:7BzUAaGjvQQQEPceHwah6WCop96puEam3WchxNicpump": {
     "alerted_at": "2027-01-01T19:08:27+00:00",
     "liquidity": null,
