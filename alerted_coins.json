@@ -545,6 +545,7 @@
   },
   "solana:29n419Snr2pFg9s8wUqb9xAL4tnwF5Axr6qjjWLBpump": {
     "alerted_at": "2027-01-02T08:13:22+00:00",
+    "danger_at": "2027-01-02T09:34:18+00:00",
     "fast": true,
     "liquidity": 8883.170969093744,
     "mega_at": "2027-01-02T08:50:21+00:00",
