@@ -55,6 +55,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "bnb:0x7d7d7ac8476700e7b1baa97d52dd7d054c2affff": {
+    "alerted_at": "2027-01-02T07:22:34+00:00",
+    "liquidity": 25179.43,
+    "price": 1.099,
+    "stats": {
+      "age_hours": 0.17978762408097584,
+      "buys": 186.0,
+      "h1": 206.0,
+      "on_launchpad": false,
+      "sells": 54.0,
+      "volume1": 47753.97
+    },
+    "symbol": "Happy2027",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "bnb:0xf8a40ef58141b7954e96f24c59db3aa3d9447777": {
     "alerted_at": "2027-01-01T08:13:14+00:00",
     "liquidity": 304788.67,
