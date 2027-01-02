@@ -126,5 +126,21 @@
     "symbol": "CLUSTER",
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
+  "solana:j1niXfGLxkMgdgRiRwC14yf66GMeiDUYBQMchDeZ46c": {
+    "alerted_at": "2027-01-02T07:04:12+00:00",
+    "liquidity": null,
+    "price": 8.048e-06,
+    "stats": {
+      "age_hours": 1.4043630801969105,
+      "buys": 389.0,
+      "h1": 345.0,
+      "on_launchpad": true,
+      "sells": 285.0,
+      "volume1": 21127.38
+    },
+    "symbol": "SIP",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   }
 }
