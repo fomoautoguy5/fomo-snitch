@@ -4139,6 +4139,7 @@
   },
   "solana:9zmbRiTLDixoAwTdGbRe6KYgypBoJBM1oX666PkGpump": {
     "alerted_at": "2027-01-02T09:45:38+00:00",
+    "danger_at": "2027-01-02T10:07:30+00:00",
     "liquidity": null,
     "price": 4.262e-06,
     "stats": {
@@ -4474,6 +4475,23 @@
     "symbol": "SKYPAD",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:Ad3q1xPKwiDs5UNRU6118AyP1Y4UwptH8U1vUUYNyqZD": {
+    "alerted_at": "2027-01-02T10:07:30+00:00",
+    "liquidity": 17783.24,
+    "price": 1.498e-05,
+    "stats": {
+      "age_hours": 0.05856876247458988,
+      "buys": 372.0,
+      "h1": 163.0,
+      "on_launchpad": false,
+      "sells": 294.0,
+      "volume1": 62168.05
+    },
+    "symbol": "CIGCAT",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T10:07:30+00:00"
   },
   "solana:AecaPAmB9r6hRaLV44sVCjLo5vdzpXC5vuJXs2Fhpump": {
     "alerted_at": "2027-01-01T14:52:19+00:00",
