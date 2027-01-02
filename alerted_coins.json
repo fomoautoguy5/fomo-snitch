@@ -1636,6 +1636,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump": {
+    "alerted_at": "2027-01-02T01:23:19+00:00",
+    "liquidity": 187694.98,
+    "price": 0.002063,
+    "stats": {
+      "age_hours": 7465.55745765143,
+      "buys": 1109.0,
+      "h1": 12.39,
+      "on_launchpad": false,
+      "sells": 288.0,
+      "volume1": 11101.93
+    },
+    "symbol": "AgenC",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:5zeUe153uwXYqh6oDSGLcdcWzQjwLQEYeDbi3nXypump": {
     "alerted_at": "2027-01-02T01:04:25+00:00",
     "liquidity": null,
