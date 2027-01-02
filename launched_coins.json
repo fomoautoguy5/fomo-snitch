@@ -2919,6 +2919,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:HkMr6V9Y8EiAQGBdWpxb87nKDqv9rGPokXDL7DHapump": {
+    "alerted_at": "2027-01-02T11:31:17+00:00",
+    "liquidity": null,
+    "price": 7.979e-06,
+    "stats": {
+      "age_hours": 0.19029685980743832,
+      "buys": 658.0,
+      "h1": 298.0,
+      "on_launchpad": true,
+      "sells": 443.0,
+      "volume1": 31198.01
+    },
+    "symbol": "MOAB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:J5RHJefzbEYb2Rs4VPbNqBFfakdgg5ZzZugit6m8pump": {
     "alerted_at": "2027-01-02T08:42:19+00:00",
     "liquidity": null,
