@@ -528,6 +528,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:2Qqh9vSHY3y8SRAhM2p7aDNthk78T4mR26kqfh3Mpump": {
+    "alerted_at": "2027-01-02T00:49:13+00:00",
+    "fast": true,
+    "liquidity": 10522.940703572522,
+    "price": 2.4749855540243484e-05,
+    "stats": {
+      "age_hours": 1387.7705869444444,
+      "buys": 2285.0,
+      "h1": 25.99441108879312,
+      "on_launchpad": false,
+      "sells": 2849.0,
+      "volume1": 136147.19565624173
+    },
+    "symbol": "WAR",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:2Snt2qN4o9pibirV1Jb7Y9jCjwRTe3xDhbzP2xt4zmio": {
     "alerted_at": "2027-01-01T10:46:20+00:00",
     "liquidity": 29276.24,
@@ -4825,6 +4842,23 @@
     "symbol": "Kittles",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:FFrhQzoiZMajC6nkvC4dzD8qVAeKHGowHD3TGfxApump": {
+    "alerted_at": "2027-01-02T00:49:13+00:00",
+    "fast": true,
+    "liquidity": 9651.576060366771,
+    "price": 3.17830403576276e-05,
+    "stats": {
+      "age_hours": 0.0465425,
+      "buys": 134.0,
+      "h1": 23.183162972232086,
+      "on_launchpad": false,
+      "sells": 107.0,
+      "volume1": 7037.959304930722
+    },
+    "symbol": "PEACE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:FJTVW1ExKJmgQ4dBkBimLiq1SiiRMFP3qbH3f175cgx7": {
     "alerted_at": "2027-01-01T05:43:53+00:00",
