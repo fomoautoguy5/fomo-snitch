@@ -6019,6 +6019,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T08:40:20+00:00"
   },
+  "solana:DtsNBahct6FuDdGSsUFMSnDAeDynYPCFe9FX5tnEpump": {
+    "alerted_at": "2027-01-02T09:57:43+00:00",
+    "danger_at": "2027-01-02T10:01:33+00:00",
+    "liquidity": null,
+    "price": 5.016e-06,
+    "stats": {
+      "age_hours": 0.17047216726673975,
+      "buys": 682.0,
+      "h1": 130.0,
+      "on_launchpad": true,
+      "sells": 539.0,
+      "volume1": 34053.03
+    },
+    "symbol": "QUEEF",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Dw6jWCK37paFMkwtN6A3sw8vLHRB3aL6ZCmXMXUg8eSS": {
     "alerted_at": "2027-01-01T01:30:42+00:00",
     "danger_at": "2027-01-01T02:40:15+00:00",
