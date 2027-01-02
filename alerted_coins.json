@@ -530,8 +530,10 @@
     "alerted_at": "2027-01-02T08:13:22+00:00",
     "fast": true,
     "liquidity": 8883.170969093744,
+    "mega_at": "2027-01-02T08:50:21+00:00",
     "milestone": 5,
     "price": 2.5243371225878466e-05,
+    "spike_at": "2027-01-02T08:50:21+00:00",
     "stats": {
       "age_hours": 0.024906388888888888,
       "buys": 58.0,
@@ -7599,6 +7601,22 @@
     "symbol": "Chair",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:HX2fEDf4ccBhhv4HsWJt29z2srpsDZR9TgsyoXmTpump": {
+    "alerted_at": "2027-01-02T08:50:22+00:00",
+    "liquidity": 9216.4,
+    "price": 2.577e-05,
+    "stats": {
+      "age_hours": 2.683208645383517,
+      "buys": 51.0,
+      "h1": 10.23,
+      "on_launchpad": false,
+      "sells": 32.0,
+      "volume1": 2136.03
+    },
+    "symbol": "Koko",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:HXLdwdsXc2TTchnYvFoKDsNU6V7Er8WGPUEApwNit1bb": {
     "alerted_at": "2027-01-01T03:00:42+00:00",
