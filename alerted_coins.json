@@ -4147,6 +4147,7 @@
   "solana:C5ymDNkVnAqc6MPqGyFPRWMEKmh3kenzAnaZTorgpump": {
     "alerted_at": "2027-01-02T02:31:18+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 7.312e-06,
     "stats": {
       "age_hours": 0.17301960362328422,
