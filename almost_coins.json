@@ -63,6 +63,22 @@
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   },
+  "solana:7Fj6ywaQu2YzJ8vj6hkB2NmLm9L6onGz1YjyRg6ipump": {
+    "alerted_at": "2027-01-02T13:02:14+00:00",
+    "liquidity": null,
+    "price": 6.335e-06,
+    "stats": {
+      "age_hours": 16400.285361425413,
+      "buys": 82.0,
+      "h1": 166.0,
+      "on_launchpad": true,
+      "sells": 53.0,
+      "volume1": 4677.11
+    },
+    "symbol": "GROKGAMES",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:87xpq85DhzwwJ6Hg4NDAUxKnYERsg9uJQvCfmmjopump": {
     "alerted_at": "2027-01-02T01:19:10+00:00",
     "liquidity": null,
