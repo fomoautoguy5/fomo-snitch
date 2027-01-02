@@ -2224,6 +2224,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:7qs32JLywuBLu2tieogjSXQ6MfjtRHBjDsVT6aT4pump": {
+    "alerted_at": "2027-01-02T00:53:13+00:00",
+    "fast": true,
+    "liquidity": 10268.934017319763,
+    "price": 3.288507763203661e-05,
+    "stats": {
+      "age_hours": 0.13654083333333333,
+      "buys": 236.0,
+      "h1": 37.936433229862374,
+      "on_launchpad": false,
+      "sells": 293.0,
+      "volume1": 29660.91581351778
+    },
+    "symbol": "USWRE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:7vot5ePUwwmYK3oQme84nmAPB1S7ggcMkbC2gF2fpump": {
     "alerted_at": "2027-01-01T06:50:21+00:00",
     "danger_at": "2027-01-01T07:13:12+00:00",
