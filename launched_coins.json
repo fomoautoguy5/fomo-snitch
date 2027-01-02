@@ -2295,6 +2295,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:HDM9zKCQp9pL14i476BbVFKAG4wMkFMkD5SGbERjKQrL": {
+    "alerted_at": "2027-01-02T04:57:25+00:00",
+    "liquidity": null,
+    "price": 2.59e-06,
+    "stats": {
+      "age_hours": 0.19734990497430166,
+      "buys": 1360.0,
+      "h1": 11.91,
+      "on_launchpad": true,
+      "sells": 937.0,
+      "volume1": 57516.7
+    },
+    "symbol": "Omavix",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:HQ9BYgEGgpEQuagVRqJ13jS1rMSLPyitFtQBW5AQpump": {
     "alerted_at": "2027-01-01T10:19:28+00:00",
     "liquidity": null,
