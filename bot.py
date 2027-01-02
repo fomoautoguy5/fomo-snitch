@@ -25,9 +25,11 @@ from pathlib import Path
 
 API = "https://api.dexscreener.com"
 STATE_FILE = Path(__file__).resolve().parent / "alerted_coins.json"
-# The two scans run at the same time, so each file is only ever written by one of them.
+# The scans run at the same time, so each file is only ever written by one of them.
 LAUNCHED_FILE = Path(__file__).resolve().parent / "launched_coins.json"      # written by --new, read by both
 NEW_COINS_FILE = Path(__file__).resolve().parent / "recent_new_coins.json"  # --new's memory of the last hour
+ALMOST_FILE = Path(__file__).resolve().parent / "almost_coins.json"         # only used by --almost
+ALMOST_PAPER_FILE = Path(__file__).resolve().parent / "almost_trades.json"  # its pretend trades
 PAPER_FILE = Path(__file__).resolve().parent / "paper_trades.json"  # pretend trades, used to tune the rules
 BATCH_SIZE = 30
 LOOKUP_WORKERS = 5
@@ -66,6 +68,7 @@ MEGA_SPIKE = 11  # this and DONT_BUY can also be about a coin that was never ale
 DONT_BUY = 12    # a huge spike that fails the scam check
 FOLLOW_UPS = (DANGER, PROFIT, SPIKE, GOOD_SIGNS, MEGA_SPIKE, DONT_BUY)
 LAUNCHED = 7  # found by the separate --new scan, never by classify()
+ALMOST = 13   # found by the separate --almost scan
 TIERS = {
     DANGER: ("🔴 DANGER", 0x992D22),
     1: ("🟢 SAFE TREND", 0x2ECC71),
@@ -80,6 +83,7 @@ TIERS = {
     MEGA_SPIKE: ("🌋 MEGA SPIKE", 0xFF00AA),
     DONT_BUY: ("⛔ DON'T BUY", 0x000001),  # 0 would mean "no colour" to Discord
     LAUNCHED: ("🆕 JUST LAUNCHED (EXTREME RISK)", 0x95A5A6),
+    ALMOST: ("🔥 ABOUT TO GRADUATE (EXTREME RISK)", 0xFFA500),
 }
 MEANINGS = {  # top of each alert: (why it fired, what to check)
     DANGER: ("A coin you were alerted about is dropping hard or losing its liquidity.",
@@ -106,6 +110,8 @@ MEANINGS = {  # top of each alert: (why it fired, what to check)
              "If you hold it, decide if you want to take some profit. It can drop just as fast."),
     LAUNCHED: ("Under an hour old, going up, and people are still buying it.",
                "Most new coins die or are scams. Check you can sell it, and who holds the most."),
+    ALMOST: ("Still on pump.fun, but close to graduating, and people are buying it fast.",
+             "It may never graduate, and many crash right before or after. Check it's still rising."),
     GRADUATED: ("Recently moved from its launchpad to open trading, and it's going up.",
                 "The riskiest alert. Many of these crash fast, so check it's still rising."),
 }
@@ -114,6 +120,7 @@ CHANNELS = {  # optional secret for each kind of alert
     4: "DISCORD_WEBHOOK_CLIMBING",
     5: "DISCORD_WEBHOOK_CLIMBING",
     GRADUATED: "DISCORD_WEBHOOK_GRADUATED",
+    ALMOST: "DISCORD_WEBHOOK_GRADUATED",
     LAUNCHED: "DISCORD_WEBHOOK_LAUNCHED",
     DANGER: "DISCORD_WEBHOOK_UPDATES",
     PROFIT: "DISCORD_WEBHOOK_UPDATES",
@@ -122,7 +129,7 @@ CHANNELS = {  # optional secret for each kind of alert
     DONT_BUY: "DISCORD_WEBHOOK_UPDATES",
     GOOD_SIGNS: "DISCORD_WEBHOOK_UPDATES",
 }
-SEND_ORDER = (DANGER, DONT_BUY, MEGA_SPIKE, SPIKE, PROFIT, 1, 2, GRADUATED, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
+SEND_ORDER = (DANGER, DONT_BUY, MEGA_SPIKE, SPIKE, PROFIT, 1, 2, GRADUATED, ALMOST, 3, 5, 4, GOOD_SIGNS, LAUNCHED)  # most important first
 
 # A token graduates when it leaves its launchpad's bonding curve for a normal trading pool.
 LAUNCHPADS = {"pumpfun", "meteoradbc", "flapsh", "launchlab", "fourmeme", "moonshot"}
@@ -131,6 +138,8 @@ GRADUATED_HOURS = 6
 OLDEST_VALID_MS = 1_577_836_800_000    # 2020; DexScreener sometimes sends dates near 1970
 
 NEW_MINUTES = (10, 60)  # old enough to have survived the first dumps, young enough to be new
+ALMOST_CAP = (12_000, 30_000)  # market cap in dollars; coins graduate near the top of this
+ALMOST_MAX_ALERTS = 2   # per scan, most traded first
 GRADUATED_MAX_ALERTS = 3  # per scan, most traded first; the rest get another chance a minute later
 NEW_MAX_ALERTS = 2      # per scan, most traded first
 
@@ -152,7 +161,7 @@ EVM_RPC = {chain: f"https://{name}-rpc.publicnode.com" for chain, name in  # fre
            (("ethereum", "ethereum"), ("bnb", "bsc"), ("base", "base"))}
 YOUNG_HOURS = 7 * 24  # coins younger than this must have locked liquidity
 HONEYPOT_CHAINS = ("ethereum", "bnb", "base")
-BLOCKED_TIERS = (3, GRADUATED, LAUNCHED)  # new coins with a serious red flag are not alerted at all
+BLOCKED_TIERS = (3, GRADUATED, LAUNCHED, ALMOST)  # new coins with a serious red flag are not alerted at all
 COPYCAT_LIQUIDITY = 1_000  # smaller coins with the same name are ignored
 DANGER_H1 = -50         # percent price change in 1 hour; smaller dips are normal for these coins
 DANGER_PRICE = 0.5      # half the price at the alert, for slower falls
@@ -1407,6 +1416,13 @@ def track_paper(grouped, complete, now):
                      "flags": flags, "locked": liquidity_locked(t, flags), "path": {}, "hit": {}, "max": 1, "min": 1}
         added += 1
 
+    watched = update_prices(book, now)
+    save_state(book, PAPER_FILE)
+    print(f"Pretend trades: {added} new, {watched} being watched, {len(book)} in total")
+
+
+def update_prices(book, now):
+    """Note the live price of every pretend trade from the last hour. Returns how many there are."""
     active = [key for key, e in book.items() if now - e["at"] <= PAPER_MINUTES * 60 + 90]
     for i in range(0, len(active), 50):
         ids = [key.split(":", 1)[1] for key in active[i:i + 50]]
@@ -1417,8 +1433,7 @@ def track_paper(grouped, complete, now):
             price = num(dig(prices, address, "usdPrice"))
             if price:
                 note_price(book[f"solana:{address}"], price, now)
-    save_state(book, PAPER_FILE)
-    print(f"Pretend trades: {added} new, {len(active)} being watched, {len(book)} in total")
+    return len(active)
 
 
 def note_price(e, price, now):
@@ -1432,6 +1447,86 @@ def note_price(e, price, now):
     for check in PAPER_CHECKS:
         if str(check) not in e["path"] and minute >= check - 0.5:
             e["path"][str(check)] = round(times, 3)
+
+
+# ---------- About to graduate ----------
+
+def climbing_launchpad_coins():
+    """Solana addresses of any age, still on pump.fun, from what is trending right now."""
+    found, failures = {}, 0
+    for page in range(1, 6):
+        try:
+            rows = dig(request_json(f"{GECKO_API}/networks/solana/trending_pools?duration=5m&page={page}", attempts=1), "data")
+        except Exception as err:
+            failures += 1
+            print(f"WARNING: trending page {page} failed: {err}")
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            address = str(dig(row, "relationships", "base_token", "data", "id")).partition("_")[2]
+            # This list can be a minute behind, so let coins in from well under the limit.
+            if (dig(row, "relationships", "dex", "data", "id") == "pump-fun" and re.fullmatch(r"[A-Za-z0-9]+", address)
+                    and (num(dig(row, "attributes", "fdv_usd")) or 0) >= ALMOST_CAP[0] / 2):
+                found[address] = True
+    if failures == 5:
+        raise RuntimeError("every trending page failed")
+    return list(found)
+
+
+def almost_ok(t):
+    """Rules for ABOUT TO GRADUATE. Age does not matter: old coins can wake up too."""
+    if not t["on_launchpad"] or None in (t.get("market_cap"), t["m5"], t["volume5"], t["buys5"], t["sells5"]):
+        return False
+    return (ALMOST_CAP[0] <= t["market_cap"] <= ALMOST_CAP[1] and t["m5"] > 0 and t["volume5"] >= 5_000
+            and t["buys5"] >= 50 and t["sells5"] >= 5 and t["buys5"] >= 1.1 * t["sells5"])
+
+
+def scan_almost(webhook, dry_run):
+    """Alert pump.fun coins that are close to graduating, without a ping."""
+    now = time.time()
+    state = load_state(ALMOST_FILE)
+    addresses = climbing_launchpad_coins()
+    grouped, _ = fetch_pairs({"solana": addresses}) if addresses else ({}, set())
+    tokens = sorted(((key, summarize("solana", pairs, now)) for key, pairs in grouped.items()), key=lambda i: -(i[1]["volume5"] or 0))
+    day_ago = datetime.fromtimestamp(now - 86400, timezone.utc).isoformat()
+    # The same name is often launched many times in a row, so alert one per name per hour.
+    hour_ago = datetime.fromtimestamp(now - 3600, timezone.utc).isoformat()
+    names = {name_key(e.get("symbol")) for e in state.values() if str(e.get("alerted_at")) > hour_ago}
+    graduated = {**load_state(LAUNCHED_FILE), **load_state()}
+    alerts, passed = [], [(key, t) for key, t in tokens if almost_ok(t)]
+    for key, t in passed:
+        if (len(alerts) == ALMOST_MAX_ALERTS or str(dig(state.get(key), "alerted_at") or "") > day_ago or name_key(t["symbol"]) in names
+                or dig(graduated.get(key), "tier") == GRADUATED):
+            continue
+        flags, locked, blocked = check_coin(t, ALMOST)
+        if blocked:
+            print(f"Blocked {key}: {blocked}")
+            continue
+        names.add(name_key(t["symbol"]))
+        note = f"🔥 Worth {money(t['market_cap'])} now, {money(t['volume5'])} traded in 5 minutes. Most graduate at about $25K"
+        alerts.append((ALMOST, key, t, without_ping(build_message(t, ALMOST, reason=note, warning=warnings(t, [], flags, locked)))))
+    sent, failed = deliver(alerts, state, webhook, dry_run, ALMOST_FILE)
+    print(f"Found {len(addresses)} coins climbing on pump.fun, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
+    if not dry_run:
+        try:
+            track_almost(tokens, state, now)
+        except Exception as err:  # alerts matter more than statistics
+            print(f"WARNING: pretend trades failed: {type(err).__name__} {err}")
+    return 1 if failed else 0
+
+
+def track_almost(tokens, state, now):
+    """Pretend to buy every climbing pump.fun coin, alerted or not, to see which ones are worth an alert."""
+    book = {key: e for key, e in load_state(ALMOST_PAPER_FILE).items() if now - e["at"] < PAPER_DAYS * 86400}
+    for key, t in tokens:
+        if key not in book and t["on_launchpad"] and t["price"]:
+            numbers = ("market_cap", "volume1", "volume5", "m5", "h1", "buys", "sells", "buys5", "sells5", "age_hours")
+            book[key] = {"symbol": t["symbol"][:20], "at": round(now), "price": None, "listed": t["price"],
+                         "stats": {n: t.get(n) for n in numbers}, "path": {}, "hit": {}, "max": 1, "min": 1}
+        if key in book and key in state and "alert" not in book[key]:
+            book[key]["alert"] = {"at": state[key]["alerted_at"], "price": state[key]["price"]}
+    watched = update_prices(book, now)
+    save_state(book, ALMOST_PAPER_FILE)
+    print(f"Pretend trades: {watched} being watched, {len(book)} in total")
 
 
 # ---------- The fast bot ----------
@@ -1484,6 +1579,8 @@ def main():
 
     if "--new" in sys.argv:
         return scan_new_coins(webhook, dry_run)
+    if "--almost" in sys.argv:
+        return scan_almost(webhook, dry_run)
 
     # The main file is newer when a coin is in both, because follow-up alerts are saved there.
     state = {**load_state(LAUNCHED_FILE), **load_state()}

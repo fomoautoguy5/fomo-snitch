@@ -5,3 +5,4 @@ paper_trades.json
 .wrangler/
 node_modules/
 .dev.vars
+almost_trades.json

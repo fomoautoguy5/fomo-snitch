@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
 
-# The two jobs run side by side on separate machines, so GeckoTerminal's limit applies to each on its own.
+# The three jobs run side by side on separate machines, so GeckoTerminal's limit applies to each on its own.
 # A job never overlaps itself, and each one saves different files, so no coin is alerted twice.
 jobs:
   scan:
@@ -130,6 +130,53 @@ jobs:
         if: ${{ always() }}
         run: |
           git add launched_coins.json
+          if ! git diff --cached --quiet; then
+            message="Update alerted coins [skip ci]"
+          else
+            echo "No new alerts to save"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "$message"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $(( attempt * 2 ))
+          done
+          exit 1
+
+  almost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: fomo-snitch-almost
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Branch tip, not the triggering commit, so a queued run sees the newest state.
+          ref: ${{ github.ref_name }}
+
+      # Pretend trades, used to see if these alerts are any good.
+      - uses: actions/cache@v5
+        with:
+          path: almost_trades.json
+          key: almost-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: almost-
+
+      - name: Scan coins about to graduate
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_CLIMBING: ${{ secrets.DISCORD_WEBHOOK_CLIMBING }}
+          DISCORD_WEBHOOK_GRADUATED: ${{ secrets.DISCORD_WEBHOOK_GRADUATED }}
+          DISCORD_WEBHOOK_LAUNCHED: ${{ secrets.DISCORD_WEBHOOK_LAUNCHED }}
+          DISCORD_WEBHOOK_UPDATES: ${{ secrets.DISCORD_WEBHOOK_UPDATES }}
+        run: python3 bot.py --almost
+
+      - name: Save alerted coins
+        if: ${{ always() }}
+        run: |
+          git add almost_coins.json
           if ! git diff --cached --quiet; then
             message="Update alerted coins [skip ci]"
           else

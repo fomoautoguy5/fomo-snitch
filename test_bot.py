@@ -449,6 +449,8 @@ class EndToEnd(unittest.TestCase):
                       mock.patch.object(bot, "STATE_FILE", self.state),
                       mock.patch.object(bot, "NEW_COINS_FILE", self.state.with_name("new_coins.json")),
                       mock.patch.object(bot, "PAPER_FILE", self.state.with_name("paper.json")),
+                      mock.patch.object(bot, "ALMOST_FILE", self.state.with_name("almost.json")),
+                      mock.patch.object(bot, "ALMOST_PAPER_FILE", self.state.with_name("almost_paper.json")),
                       mock.patch.object(bot, "LAUNCHED_FILE", self.state.with_name("launched.json")),
                       mock.patch.dict("os.environ", {"DISCORD_WEBHOOK": base + "/hook", **dict.fromkeys(bot.CHANNELS.values(), "")}),
                       mock.patch.object(bot.time, "sleep")):
@@ -587,6 +589,51 @@ class EndToEnd(unittest.TestCase):
         return pair(address, age_hours=minutes / 60, liquidity=25e3, volume={"h24": volume, "h1": volume},
                     baseToken={"address": address, "symbol": symbol},
                     **{"txns": {"h1": {"buys": 200, "sells": 100}, "m5": {"buys": 10, "sells": 10}}, **changes})
+
+    def climbing(self, address, symbol="TOK", cap=20e3, **changes):
+        return pair(address, age_hours=58 * 24, dexId="pumpfun", liquidity=None, marketCap=cap, priceUsd="0.00002",
+                    baseToken={"address": address, "symbol": symbol}, **{"volume": {"h24": 3e4, "h1": 3e4, "m5": 9e3},
+                    "priceChange": {"m5": 40, "h1": 400}, "txns": {"h1": {"buys": 400, "sells": 250}, "m5": {"buys": 200, "sells": 100}}, **changes})
+
+    def test_about_to_graduate(self):
+        row = lambda a, dex="pump-fun", cap="20000": {"attributes": {"fdv_usd": cap}, "relationships": {
+            "base_token": {"data": {"id": f"solana_{a}"}}, "dex": {"data": {"id": dex}}}}
+        self.api.trending = {"solana": [row("War"), row("Out", dex="pumpswap"), row("Tiny", cap="3000"), row("../evil"), {}, None]}
+        self.api.batch = self.api.full = {"solana/War": [self.climbing("War")]}
+        self.api.live = {"War": {"usdPrice": 0.00002}}
+        graduated = bot.os.environ["DISCORD_WEBHOOK"] + "2"
+        with mock.patch.dict("os.environ", {"DISCORD_WEBHOOK_GRADUATED": graduated}):
+            self.assertEqual(self.run_bot("--almost", "--dry-run"), 0)
+            self.assertEqual(self.run_bot("--almost"), 0)
+            self.assertEqual(self.run_bot("--almost"), 0)  # once only
+        self.assertEqual(self.api.hooks, ["/hook2"])
+        post = self.api.posts[0]
+        self.assertEqual(post["content"], "🔥 ABOUT TO GRADUATE (EXTREME RISK): TOK on solana")  # no ping
+        self.assertEqual(post["allowed_mentions"], {"parse": []})
+        self.assertIn("Worth $20.00K now, $9.00K traded in 5 minutes", post["embeds"][0]["description"])
+        self.assertFalse(any("Out" in p or "Tiny" in p or "evil" in p for p in self.api.paths))
+        book = json.loads(self.state.with_name("almost_paper.json").read_text(encoding="utf-8"))
+        self.assertEqual(book["solana:War"]["alert"]["price"], 0.00002)
+        self.assertFalse(self.state.exists())  # so it still gets its own alert when it graduates
+
+    def test_about_to_graduate_limits(self):
+        row = lambda a: {"attributes": {"fdv_usd": "20000"}, "relationships": {"base_token": {"data": {"id": f"solana_{a}"}}, "dex": {"data": {"id": "pump-fun"}}}}
+        coins = {n: self.climbing(n, symbol=n[:2], volume={"h24": 3e4, "h1": 3e4, "m5": 9e3 + i}) for i, n in enumerate(("AaOne", "AaTwo", "Bb", "Cc"))}
+        self.api.trending = {"solana": [row(n) for n in coins]}
+        self.api.batch = self.api.full = {f"solana/{n}": [p] for n, p in coins.items()}
+        self.assertEqual(self.run_bot("--almost"), 0)
+        self.assertEqual(len(self.api.posts), 2)
+        self.assertEqual(self.run_bot("--almost"), 0)  # one of the two with the same name is skipped
+        self.assertEqual(len(self.api.posts), 3)
+        self.api.rugcheck = {"score": 99, "risks": [{"name": "Creator history of rugged tokens", "level": "danger"}]}
+        self.api.trending, self.api.batch = {"solana": [row("Dd")]}, {"solana/Dd": [self.climbing("Dd", symbol="Dd")]}
+        self.api.full = self.api.batch
+        self.assertEqual(self.run_bot("--almost"), 0)
+        self.assertIn("Blocked solana:Dd", self.log)
+        self.assertEqual(len(self.api.posts), 3)
+        self.api.broken = {"networks"}
+        with self.assertRaises(RuntimeError):
+            self.run_bot("--almost")
 
     def test_new_coin_is_watched_until_it_passes_then_alerts_once(self):
         quiet = {"txns": {"h1": {"buys": 5, "sells": 1}}}
@@ -1022,17 +1069,17 @@ class EndToEnd(unittest.TestCase):
         secrets = {name: main.replace("hook", name[16:]) for name in bot.CHANNELS.values()}
         with mock.patch.dict("os.environ", secrets):
             self.assertEqual({t: where(t, 7 if t in bot.FOLLOW_UPS else None) for t in bot.TIERS}, {
-                1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED",
+                1: "hook", 2: "hook", 3: "CLIMBING", 4: "CLIMBING", 5: "CLIMBING", 6: "GRADUATED", 7: "LAUNCHED", 13: "GRADUATED",
                 0: "UPDATES", 8: "UPDATES", 9: "UPDATES", 10: "UPDATES", 11: "UPDATES", 12: "UPDATES"})
             self.run_bot("--test")
             sent = {hook: post["content"].split("gets:** ")[1] for hook, post in zip(self.api.hooks, self.api.posts, strict=True)}
             self.assertEqual(sent, {
                 "/hook": "🟢 SAFE TREND, 🚀 FULL SIGNAL", "/CLIMBING": "🔭 EARLY SCOUT, ⚡ BREAKOUT, 👀 HEADS UP",
-                "/GRADUATED": "🎓 GRADUATED (HIGH RISK)", "/LAUNCHED": "🆕 JUST LAUNCHED (EXTREME RISK)",
+                "/GRADUATED": "🎓 GRADUATED (HIGH RISK), 🔥 ABOUT TO GRADUATE (EXTREME RISK)", "/LAUNCHED": "🆕 JUST LAUNCHED (EXTREME RISK)",
                 "/UPDATES": "🔴 DANGER, ⛔ DON'T BUY, 🌋 MEGA SPIKE, 🔥 SPIKING NOW, 📈 UP SINCE ALERT, 💪 GOOD SIGNS"})
         workflow = (Path(bot.__file__).parent / ".github/workflows/schedule.yml").read_text(encoding="utf-8")
         for name in {"DISCORD_WEBHOOK", *secrets}:
-            self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 3, name)
+            self.assertEqual(workflow.count(f"{name}: ${{{{ secrets.{name} }}}}"), 4, name)
 
     def test_launchpad_coin_alerts_again_when_it_graduates(self):
         busy = {"h1": {"buys": 300, "sells": 200}, "m5": {"buys": 10, "sells": 10}}
