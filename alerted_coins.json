@@ -15,6 +15,7 @@
   },
   "base:0x696f9436b67233384889472cd7cd58a6fb5df4f1": {
     "alerted_at": "2027-01-02T06:27:14+00:00",
+    "good_at": "2027-01-02T07:00:45+00:00",
     "liquidity": 441528.02,
     "price": 0.05264,
     "stats": {
@@ -6416,6 +6417,7 @@
   },
   "solana:FcJzwBkFih8vNTHc235xbA2dwxeCDM11T2WYzJ9Lpump": {
     "alerted_at": "2027-01-02T06:14:24+00:00",
+    "danger_at": "2027-01-02T07:00:44+00:00",
     "liquidity": null,
     "price": 2.858e-06,
     "stats": {
