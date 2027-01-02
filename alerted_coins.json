@@ -1320,6 +1320,22 @@
     "tier": 5,
     "tier_name": "BREAKOUT"
   },
+  "solana:4iceTLSRnvd4ib4BAJPsW2RvE3dHBSVDSMS7u7J4pump": {
+    "alerted_at": "2027-01-02T01:16:16+00:00",
+    "liquidity": null,
+    "price": 3.441e-06,
+    "stats": {
+      "age_hours": 0.17616242554452685,
+      "buys": 1511.0,
+      "h1": 13.18,
+      "on_launchpad": true,
+      "sells": 1205.0,
+      "volume1": 68590.69
+    },
+    "symbol": "WI",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4mEXiTPiuPA2kMNuqUQJiLqdwVCtjAyA8GSycS379Ldr": {
     "alerted_at": "2027-01-01T22:34:25+00:00",
     "liquidity": 26904.55,
@@ -1567,6 +1583,22 @@
     "symbol": "MEME",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:5t8K8nE3X7JhLJAHWeMdJ8KqDodf7S4F3gZutybVpump": {
+    "alerted_at": "2027-01-02T01:13:28+00:00",
+    "liquidity": null,
+    "price": 4.374e-06,
+    "stats": {
+      "age_hours": 0.22352536029285855,
+      "buys": 830.0,
+      "h1": 89.9,
+      "on_launchpad": true,
+      "sells": 753.0,
+      "volume1": 56523.61
+    },
+    "symbol": "MOAM",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:5xKVYeTawh6TCNtMJXTHeUnbJrirMW64SvVY4nCkpump": {
     "alerted_at": "2027-01-02T00:18:25+00:00",
@@ -2437,6 +2469,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8DsWB8Ws6zzgxaWeLbpvZk5Ab14MhbuoyFG9Wmf6pump": {
+    "alerted_at": "2027-01-02T01:09:32+00:00",
+    "liquidity": null,
+    "price": 4.402e-06,
+    "stats": {
+      "age_hours": 0.17606764501995512,
+      "buys": 530.0,
+      "h1": 157.0,
+      "on_launchpad": true,
+      "sells": 425.0,
+      "volume1": 25601.07
+    },
+    "symbol": "TRUMPDULLAH",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8GDWMkMYqy1Hi65thMap7yd65UZP2sMUJKv5mNivpump": {
     "alerted_at": "2027-01-01T13:55:26+00:00",
     "danger_at": "2027-01-01T14:02:25+00:00",
@@ -2495,6 +2543,23 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T23:28:19+00:00"
+  },
+  "solana:8PWxjHVDPzyqtL3zDTcCeJMpKcPXx7ZJWRcwH86Rpump": {
+    "alerted_at": "2027-01-02T01:16:19+00:00",
+    "fast": true,
+    "liquidity": 9120.124278995461,
+    "price": 2.9980493234831227e-05,
+    "stats": {
+      "age_hours": 0.017089166666666666,
+      "buys": 130.0,
+      "h1": 7.189192907874031,
+      "on_launchpad": false,
+      "sells": 145.0,
+      "volume1": 9370.656964823866
+    },
+    "symbol": "HOSSEIN",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:8Q6sxSMfpAyL7vdRfF2zWHH3Z4jyGbCEmM83meV5pump": {
     "alerted_at": "2027-01-01T23:25:26+00:00",
