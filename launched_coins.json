@@ -599,6 +599,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:5dVMkbj1GRqDKVLM5fbq9L5ZHdf5WwBbCemKvgDgpump": {
+    "alerted_at": "2027-01-02T05:54:22+00:00",
+    "liquidity": null,
+    "price": 3.238e-06,
+    "stats": {
+      "age_hours": 0.30021244453059304,
+      "buys": 863.0,
+      "h1": 67.2,
+      "on_launchpad": true,
+      "sells": 712.0,
+      "volume1": 43912.28
+    },
+    "symbol": "MOTTY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:5t8K8nE3X7JhLJAHWeMdJ8KqDodf7S4F3gZutybVpump": {
     "alerted_at": "2027-01-02T01:13:28+00:00",
     "liquidity": null,
@@ -1140,6 +1156,22 @@
       "volume1": 63893.29
     },
     "symbol": "WN",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:9nPNCHoqzg9QG7ZxR3gXv4TgG8F5jrLN9Y7AKx7Qpump": {
+    "alerted_at": "2027-01-02T05:54:23+00:00",
+    "liquidity": null,
+    "price": 4.324e-06,
+    "stats": {
+      "age_hours": 0.16743466675281524,
+      "buys": 964.0,
+      "h1": 123.0,
+      "on_launchpad": true,
+      "sells": 753.0,
+      "volume1": 43147.77
+    },
+    "symbol": "DAD",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
