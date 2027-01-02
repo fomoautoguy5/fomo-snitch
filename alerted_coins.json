@@ -3534,6 +3534,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8pmja8qf1CxVzErq6jTCFRrxiuaRATcq3BMakdTGzaRT": {
+    "alerted_at": "2027-01-02T10:03:14+00:00",
+    "liquidity": 15525.09,
+    "price": 9.579e-05,
+    "stats": {
+      "age_hours": 0.07815142591794332,
+      "buys": 831.0,
+      "h1": 202.0,
+      "on_launchpad": false,
+      "sells": 702.0,
+      "volume1": 67835.71
+    },
+    "symbol": "AOH",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T10:03:14+00:00"
+  },
   "solana:8qhncbyPqQFDWdiJcyydAn8DWMU17Hd1bnxpKvQgPs86": {
     "alerted_at": "2027-01-01T12:31:18+00:00",
     "danger_at": "2027-01-01T12:46:18+00:00",
