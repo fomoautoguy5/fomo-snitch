@@ -143,6 +143,22 @@
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   },
+  "solana:HX2fEDf4ccBhhv4HsWJt29z2srpsDZR9TgsyoXmTpump": {
+    "alerted_at": "2027-01-02T08:38:14+00:00",
+    "liquidity": null,
+    "price": 1.428e-05,
+    "stats": {
+      "age_hours": 2.4816798357168834,
+      "buys": 530.0,
+      "h1": 388.0,
+      "on_launchpad": true,
+      "sells": 393.0,
+      "volume1": 29610.18
+    },
+    "symbol": "Koko",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:j1niXfGLxkMgdgRiRwC14yf66GMeiDUYBQMchDeZ46c": {
     "alerted_at": "2027-01-02T07:04:12+00:00",
     "liquidity": null,
