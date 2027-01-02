@@ -2071,6 +2071,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:DtsNBahct6FuDdGSsUFMSnDAeDynYPCFe9FX5tnEpump": {
+    "alerted_at": "2027-01-02T09:57:43+00:00",
+    "liquidity": null,
+    "price": 5.016e-06,
+    "stats": {
+      "age_hours": 0.17047216726673975,
+      "buys": 682.0,
+      "h1": 130.0,
+      "on_launchpad": true,
+      "sells": 539.0,
+      "volume1": 34053.03
+    },
+    "symbol": "QUEEF",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:DyPfFRtSqEVpw3DNzbRtWLxHNw8842bu4BHbfGBApump": {
     "alerted_at": "2027-01-01T18:11:41+00:00",
     "liquidity": null,
