@@ -2215,6 +2215,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GAT1nAyLFwdX2hXejU4Npk7rTfAifxrFjTyZLkDZpump": {
+    "alerted_at": "2027-01-02T06:36:18+00:00",
+    "liquidity": null,
+    "price": 3.718e-06,
+    "stats": {
+      "age_hours": 0.17596037990517086,
+      "buys": 1013.0,
+      "h1": 30.93,
+      "on_launchpad": true,
+      "sells": 731.0,
+      "volume1": 43124.44
+    },
+    "symbol": "urgay",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:GCdZQCpP8Nf77P9TYrSmTV6GpehUE6eXcqoYP3orpump": {
     "alerted_at": "2027-01-02T05:11:15+00:00",
     "liquidity": null,
