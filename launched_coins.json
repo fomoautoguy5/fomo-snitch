@@ -2007,6 +2007,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:FnKrGhcFXDaPKY1gE4PG49F57x8YYjy4NUX8EdADpump": {
+    "alerted_at": "2027-01-02T04:27:20+00:00",
+    "liquidity": null,
+    "price": 5.568e-06,
+    "stats": {
+      "age_hours": 0.2241947858201133,
+      "buys": 512.0,
+      "h1": 169.0,
+      "on_launchpad": true,
+      "sells": 336.0,
+      "volume1": 25212.97
+    },
+    "symbol": "CLANK",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:GDHu7a2xozVxK9BDtBkPdzMpwGKSJ8Fyx26UAtSDpump": {
     "alerted_at": "2027-01-01T15:00:48+00:00",
     "liquidity": null,
