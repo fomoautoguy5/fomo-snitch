@@ -1533,6 +1533,7 @@
   },
   "solana:5xKVYeTawh6TCNtMJXTHeUnbJrirMW64SvVY4nCkpump": {
     "alerted_at": "2027-01-02T00:18:25+00:00",
+    "danger_at": "2027-01-02T00:21:14+00:00",
     "liquidity": 10391.31,
     "price": 3.178e-05,
     "stats": {
@@ -1785,6 +1786,22 @@
       "volume1": 26260.9
     },
     "symbol": "Tools",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:6mFBTnr6GuzWpvwFNNLLfVtmnE62UNFbQUkWJfDYpump": {
+    "alerted_at": "2027-01-02T00:19:18+00:00",
+    "liquidity": null,
+    "price": 4.211e-06,
+    "stats": {
+      "age_hours": 0.4282908980051676,
+      "buys": 1370.0,
+      "h1": 113.0,
+      "on_launchpad": true,
+      "sells": 1015.0,
+      "volume1": 70325.1
+    },
+    "symbol": "ASS",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
@@ -5899,6 +5916,7 @@
   "solana:uoGmpEGmFyZHB28MmSRnEbtnr2peM45fV9UCmwhpump": {
     "alerted_at": "2027-01-01T23:38:25+00:00",
     "liquidity": 11349.73,
+    "milestone": 2,
     "price": 3.707e-05,
     "spike_at": "2027-01-01T23:49:14+00:00",
     "stats": {
