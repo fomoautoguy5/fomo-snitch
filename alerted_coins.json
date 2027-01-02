@@ -3229,6 +3229,23 @@
     "tier": 4,
     "tier_name": "HEADS UP"
   },
+  "solana:9DVj9KBse9dapGd4u4McWvCpcDnRdTUQrCya8Y1Q7vWG": {
+    "alerted_at": "2027-01-02T04:39:22+00:00",
+    "liquidity": 16914.2,
+    "price": 1.161e-05,
+    "stats": {
+      "age_hours": 0.11123958958519829,
+      "buys": 901.0,
+      "h1": 89.22,
+      "on_launchpad": false,
+      "sells": 722.0,
+      "volume1": 188791.29
+    },
+    "symbol": "GOTE",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T04:39:22+00:00"
+  },
   "solana:9FosbPm9TqzJCyrryPAJ6khpnVmRE2xAgj5xxcdi5YdS": {
     "alerted_at": "2027-01-01T07:46:14+00:00",
     "liquidity": 24416.45,
@@ -6832,6 +6849,22 @@
     "symbol": "CINDERWAKE",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:PgcH5Jj2EUV92fBVBWphGNEFeaWkudM5vtNUxAqpump": {
+    "alerted_at": "2027-01-02T04:39:23+00:00",
+    "liquidity": 21509.26,
+    "price": 0.0001244,
+    "stats": {
+      "age_hours": 0.23290625625186495,
+      "buys": 368.0,
+      "h1": 69.22,
+      "on_launchpad": false,
+      "sells": 214.0,
+      "volume1": 20005.55
+    },
+    "symbol": "VETO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:PmDva5uVyBHWyuLX6rro1yCJaa3wwo7cTkH2yTNpump": {
     "alerted_at": "2027-01-01T13:42:18+00:00",
