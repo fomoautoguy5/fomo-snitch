@@ -526,6 +526,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:29n419Snr2pFg9s8wUqb9xAL4tnwF5Axr6qjjWLBpump": {
+    "alerted_at": "2027-01-02T08:13:22+00:00",
+    "fast": true,
+    "liquidity": 8883.170969093744,
+    "price": 2.5243371225878466e-05,
+    "stats": {
+      "age_hours": 0.024906388888888888,
+      "buys": 58.0,
+      "h1": 25.18239095372632,
+      "on_launchpad": false,
+      "sells": 60.0,
+      "volume1": 4524.708343170216
+    },
+    "symbol": "Greg",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:29z7GTVWnRaWKGXtH7AZVo68YUupDr4kJqhqoYgWpump": {
     "alerted_at": "2027-01-02T07:02:16+00:00",
     "danger_at": "2027-01-02T07:53:45+00:00",
