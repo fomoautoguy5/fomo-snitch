@@ -5669,6 +5669,23 @@
     "tier": 1,
     "tier_name": "SAFE TREND"
   },
+  "solana:DzZdMZz1Zj92GHT3dUhCAB1FVSxRUADP6tDTQCp4xMZa": {
+    "alerted_at": "2027-01-02T06:56:16+00:00",
+    "liquidity": 15929.55,
+    "price": 1.194e-05,
+    "stats": {
+      "age_hours": 0.04425503161218431,
+      "buys": 250.0,
+      "h1": 115.0,
+      "on_launchpad": false,
+      "sells": 242.0,
+      "volume1": 61189.6
+    },
+    "symbol": "GC",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T06:56:16+00:00"
+  },
   "solana:E2LAf7eT1JVUArWd2xgx3qg6viW3Pj9kisRas2WtpZhH": {
     "alerted_at": "2027-01-01T03:27:20+00:00",
     "danger_at": "2027-01-01T03:35:16+00:00",
