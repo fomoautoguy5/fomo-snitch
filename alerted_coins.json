@@ -2383,6 +2383,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:87xpq85DhzwwJ6Hg4NDAUxKnYERsg9uJQvCfmmjopump": {
+    "alerted_at": "2027-01-02T01:21:47+00:00",
+    "fast": true,
+    "liquidity": 8858.03,
+    "price": 2.363e-05,
+    "stats": {
+      "age_hours": 0.014678333333333333,
+      "buys": 203.0,
+      "h1": 3.38,
+      "on_launchpad": false,
+      "sells": 169.0,
+      "volume1": 10825.91
+    },
+    "symbol": "WARTV",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:89C238aQTvJs22v9yqUkKYQi9iPb2PwFBp282Z8gtFYd": {
     "alerted_at": "2027-01-01T19:45:40+00:00",
     "danger_at": "2027-01-01T21:17:28+00:00",
