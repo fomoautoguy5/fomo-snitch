@@ -889,6 +889,7 @@
   },
   "solana:3NQzwASXQCExZTriFzrgCUk52LWVJHkAVHPmTAvw2qNs": {
     "alerted_at": "2027-01-01T23:17:16+00:00",
+    "danger_at": "2027-01-02T00:09:30+00:00",
     "liquidity": null,
     "price": 3.63e-06,
     "stats": {
@@ -1582,6 +1583,22 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:6DcCrm6YWW7LcdrpzUhG7aBjn1o8Hjb61tL2wwcnpump": {
+    "alerted_at": "2027-01-02T00:08:26+00:00",
+    "liquidity": null,
+    "price": 5.457e-06,
+    "stats": {
+      "age_hours": 0.9922753276427587,
+      "buys": 423.0,
+      "h1": 197.0,
+      "on_launchpad": true,
+      "sells": 307.0,
+      "volume1": 25095.22
+    },
+    "symbol": "footy",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:6FuF6daoMU6EH18nA39c2UJfHQ2e4sPQRvYDRGBi5evH": {
     "alerted_at": "2027-01-01T23:45:23+00:00",
     "danger_at": "2027-01-01T23:47:29+00:00",
@@ -2162,6 +2179,7 @@
   "solana:86W7KXoUNhnwDi9S2u3AKbF6cS57Eh9Z8UdCEQ5fpump": {
     "alerted_at": "2027-01-01T23:59:14+00:00",
     "liquidity": 10103.44,
+    "milestone": 2,
     "price": 2.952e-05,
     "stats": {
       "age_hours": 30.968473380141788,
