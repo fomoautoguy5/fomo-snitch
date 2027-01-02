@@ -247,6 +247,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:3DCiMmj9qGqwiQhn3xu2reyuSD4KNU7expcTzRhGpump": {
+    "alerted_at": "2027-01-02T02:19:16+00:00",
+    "liquidity": null,
+    "price": 2.515e-06,
+    "stats": {
+      "age_hours": 0.37347276707490284,
+      "buys": 973.0,
+      "h1": 13.77,
+      "on_launchpad": true,
+      "sells": 828.0,
+      "volume1": 51728.31
+    },
+    "symbol": "IRONFENT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:3NQzwASXQCExZTriFzrgCUk52LWVJHkAVHPmTAvw2qNs": {
     "alerted_at": "2027-01-01T23:17:16+00:00",
     "liquidity": null,
