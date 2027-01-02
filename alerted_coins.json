@@ -8040,6 +8040,7 @@
   },
   "solana:j1niXfGLxkMgdgRiRwC14yf66GMeiDUYBQMchDeZ46c": {
     "alerted_at": "2027-01-02T08:45:22+00:00",
+    "danger_at": "2027-01-02T08:58:21+00:00",
     "fast": true,
     "liquidity": 8283.194111273879,
     "price": 2.5957873356693208e-05,
