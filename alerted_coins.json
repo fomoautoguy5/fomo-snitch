@@ -1341,6 +1341,7 @@
   },
   "solana:4iceTLSRnvd4ib4BAJPsW2RvE3dHBSVDSMS7u7J4pump": {
     "alerted_at": "2027-01-02T01:16:16+00:00",
+    "danger_at": "2027-01-02T02:08:22+00:00",
     "liquidity": null,
     "milestone": 2,
     "price": 3.441e-06,
