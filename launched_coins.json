@@ -455,6 +455,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump": {
+    "alerted_at": "2027-01-02T03:57:16+00:00",
+    "liquidity": null,
+    "price": 6.442e-06,
+    "stats": {
+      "age_hours": 0.49091361549165513,
+      "buys": 550.0,
+      "h1": 286.0,
+      "on_launchpad": true,
+      "sells": 429.0,
+      "volume1": 28036.09
+    },
+    "symbol": "WARPAD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4iceTLSRnvd4ib4BAJPsW2RvE3dHBSVDSMS7u7J4pump": {
     "alerted_at": "2027-01-02T01:16:16+00:00",
     "liquidity": null,
