@@ -2823,6 +2823,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:sirFuf5ei7Pw5yNhwiZaKQpMRyBje9fF3VEXxqcL5Jr": {
+    "alerted_at": "2027-01-02T07:49:07+00:00",
+    "liquidity": null,
+    "price": 3.334e-06,
+    "stats": {
+      "age_hours": 0.19461073292626274,
+      "buys": 1199.0,
+      "h1": 94.79,
+      "on_launchpad": true,
+      "sells": 728.0,
+      "volume1": 36315.41
+    },
+    "symbol": "INUCRYPTED",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:tLqQ8GstJtgQSaMCw8PwTsmvmTxviNTvGAhax8Jpump": {
     "alerted_at": "2027-01-02T07:18:18+00:00",
     "liquidity": null,
