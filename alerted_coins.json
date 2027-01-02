@@ -3295,6 +3295,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:8Thot6VR6JE6Yn5GwKQAvKur6Tq91yXSBKqExtgWpump": {
+    "alerted_at": "2027-01-02T08:55:37+00:00",
+    "liquidity": null,
+    "price": 5.112e-06,
+    "stats": {
+      "age_hours": 0.22006571955151027,
+      "buys": 638.0,
+      "h1": 199.0,
+      "on_launchpad": true,
+      "sells": 554.0,
+      "volume1": 34154.84
+    },
+    "symbol": "DTB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8WUHbm6582LAGJzXFwePBbBtVTDbj5G1XE4XY3Bopump": {
     "alerted_at": "2027-01-01T03:50:35+00:00",
     "danger_at": "2027-01-01T05:50:16+00:00",
@@ -6773,6 +6789,23 @@
     "symbol": "SKULLINU",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:FieZyu2SV3HiLdEH65gdnUwpyPTJwNCHDG7H8hVQqC1": {
+    "alerted_at": "2027-01-02T08:57:20+00:00",
+    "liquidity": 17445.01,
+    "price": 1.441e-05,
+    "stats": {
+      "age_hours": 0.054431683156225416,
+      "buys": 382.0,
+      "h1": 154.0,
+      "on_launchpad": false,
+      "sells": 294.0,
+      "volume1": 60635.69
+    },
+    "symbol": "GREG",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T08:57:20+00:00"
   },
   "solana:Fj6ESQ34ePfwznDrwZ6RcjtaqHRktpPfJqRAkmaupump": {
     "alerted_at": "2027-01-02T03:36:24+00:00",
