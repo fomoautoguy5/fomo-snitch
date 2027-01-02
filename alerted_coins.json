@@ -1527,6 +1527,7 @@
   },
   "solana:5C2PmN3aHgiXLysmsWafgQGiy3znLHt1MtAKvgjzpump": {
     "alerted_at": "2027-01-01T01:55:15+00:00",
+    "danger_at": "2027-01-02T01:36:36+00:00",
     "liquidity": 63209.13,
     "symbol": "$LEANBOY",
     "tier": 4,
