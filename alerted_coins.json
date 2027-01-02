@@ -4703,6 +4703,23 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:BbCK2wXejHvuxbTuwjg5HXapwgVndMDHERt7nkUg4AuR": {
+    "alerted_at": "2027-01-02T08:01:19+00:00",
+    "liquidity": 19452.35,
+    "price": 8.586e-05,
+    "stats": {
+      "age_hours": 0.1481065477927526,
+      "buys": 1568.0,
+      "h1": 200.0,
+      "on_launchpad": false,
+      "sells": 1843.0,
+      "volume1": 225319.21
+    },
+    "symbol": "ACN",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T08:01:19+00:00"
+  },
   "solana:Bh48nmLMaSCZGGhDZbRchUyweTdSvm3iUWkTvHM9pump": {
     "alerted_at": "2027-01-01T22:53:19+00:00",
     "danger_at": "2027-01-02T01:37:15+00:00",
