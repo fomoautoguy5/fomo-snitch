@@ -1806,6 +1806,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T08:47:30+00:00"
   },
+  "solana:6VjCk5MgfQYrjHYqBbGzsDVpQcRDHyah85H4UAZKApDL": {
+    "alerted_at": "2027-01-02T01:26:44+00:00",
+    "liquidity": 18139.0,
+    "price": 8.226e-05,
+    "stats": {
+      "age_hours": 0.07701065765486823,
+      "buys": 1681.0,
+      "h1": 110.0,
+      "on_launchpad": false,
+      "sells": 799.0,
+      "volume1": 70600.77
+    },
+    "symbol": "WARTV",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T01:26:44+00:00"
+  },
   "solana:6ZfS7XrSSTo3HEeTo7fcUXxNNxSYW6RP9Hawq4giB5TA": {
     "alerted_at": "2027-01-01T01:42:14+00:00",
     "danger_at": "2027-01-01T03:00:41+00:00",
