@@ -14,6 +14,9 @@ const COPYCAT_LIQUIDITY = 1000; // same as bot.py
 const MINUTE = 60_000;
 const WATCH_MINUTES = 15; // how long a graduate can still get a fast alert
 const PAPER_MINUTES = 60;
+const NEW_MINUTES = 60; // how long a new pump.fun coin is followed
+const ALMOST_CAP = [12_000, 30_000]; // market cap in dollars; coins graduate near the top of this
+const ASK_LIMIT = 80; // coins per Jupiter request
 const LEVELS = [0.3, 0.5, 0.7, 0.8, 1.25, 1.5, 2, 3, 5, 10];
 const CHECKS = [1, 2, 3, 5, 10, 15, 30, 45, 60];
 
@@ -65,6 +68,12 @@ async function rpc(s, io, method, params) {
 export function addGraduate(s, mint, now) {
   if (!/^[A-Za-z0-9]{3,60}$/.test(mint || "") || s.coins[mint]) return;
   s.coins[mint] = { at: now, seen: now, by: "feed" };
+}
+
+// Every new pump.fun coin, so the ones racing towards graduation are seen while they climb.
+export function addNew(s, mint, now) {
+  if (!/^[A-Za-z0-9]{3,60}$/.test(mint || "") || s.coins[mint]) return;
+  (s.fresh ||= {})[mint] = { at: now };
 }
 
 // The backup, in case the live feed drops out.
@@ -189,21 +198,31 @@ function tips(t) {
   let [buys, sells, label] = [t.buys5, t.sells5, "5m"];
   if (sells === null || buys + sells < 10) [buys, sells, label] = [t.buys, t.sells, "1h"];
   const share = buys / (buys + sells), hour = t.buys / (t.buys + t.sells), trades = `${buys} buys / ${sells} sells (${label})`;
-  const risk = Math.max((1 - 1 / (1 + t.h1 / 100)) / 2, 0.05), size = (t.liquidity / 2) * (0.05 / 0.95);
+  const risk = Math.max((1 - 1 / (1 + Math.max(t.h1, -90) / 100)) / 2, 0.05), size = (t.liquidity / 2) * (0.05 / 0.95);
   return [
     share < 0.45 ? `🔴 Sellers winning: ${trades}` : label === "5m" && share < hour - 0.05 ? `🟡 Buying slowing: ${trades}`
       : share < 0.55 ? `🟡 About even: ${trades}` : `🟢 Buyers winning: ${trades}`,
     `💰 Target: ${priceText(t.price * (1 + risk * 2))} (+${(risk * 200).toFixed(0)}%)`,
     `✂️ Cut loss: ${priceText(t.price * (1 - risk))} (-${(risk * 100).toFixed(0)}%)`,
-    `💧 Selling ~${money(size)}+ loses 5%+ to slippage`,
-  ].map((l) => `**${l}**`);
+    t.liquidity ? `💧 Selling ~${money(size)}+ loses 5%+ to slippage` : null,
+  ].filter(Boolean).map((l) => `**${l}**`);
+}
+
+function parts(t) {
+  // Symbols are chosen by strangers, so strip line breaks and escape markdown.
+  const symbol = t.symbol.trim().replace(/\s+/g, " ").slice(0, 40).replace(/([\\*_~`|>[\]()<#@:])/g, "\\$1");
+  const link = `https://fomo.family/tokens/solana/${t.address}`, field = (name, value, inline = true) => ({ name, value, inline });
+  return { symbol, link, fields: [
+    field("Token", symbol), field("Chain", "solana"), field("Liquidity", money(t.liquidity)), field("Market cap", money(t.cap)),
+    field("24h volume", money(t.volume24)), field("1h change", percent(t.h1)), field("6h change", percent(t.h6)),
+    field("1h buys / sells", `${t.buys} / ${t.sells}`), field("Age", t.ageHours === null ? "n/a" : `${t.ageHours.toFixed(1)} hours`),
+    field("Socials", t.socials), field("Contract address", `\`${t.address}\``, false), field("Open in fomo", link, false),
+  ] };
 }
 
 export function buildMessage(t, c, names, now) {
-  // Symbols are chosen by strangers, so strip line breaks and escape markdown.
-  const symbol = t.symbol.trim().replace(/\s+/g, " ").slice(0, 40).replace(/([\\*_~`|>[\]()<#@:])/g, "\\$1");
-  const link = `https://fomo.family/tokens/solana/${t.address}`, heading = `🎓 GRADUATED (HIGH RISK): ${symbol} on solana`;
-  const field = (name, value, inline = true) => ({ name, value, inline }), seconds = Math.round((now - c.at) / 1000);
+  const { symbol, link, fields } = parts(t), heading = `🎓 GRADUATED (HIGH RISK): ${symbol} on solana`;
+  const seconds = Math.round((now - c.at) / 1000);
   const up = t.m5 >= 30 ? `🎢 Already up ${t.m5.toFixed(0)}% in 5 minutes. It could drop right back` : t.h1 >= 100 ? `🎢 Already up ${t.h1.toFixed(0)}% in 1h. It could drop right back` : null;
   const gold = !names.bigger, coins = (n, word) => `${n} ${word} coin${n === 1 ? " has" : "s have"} this name`;
   return {
@@ -219,13 +238,7 @@ export function buildMessage(t, c, names, now) {
         "👉 The riskiest alert. Many of these crash fast, so check it's still rising.",
         `🎓 Graduated ${seconds < 120 ? `${seconds} seconds` : `${Math.round(seconds / 60)} minutes`} ago, ${money(t.volume1)} traded since`, ...tips(t),
       ].filter(Boolean).join("\n"),
-      fields: [
-        field("Token", symbol), field("Chain", "solana"), field("Liquidity", money(t.liquidity)), field("Market cap", money(t.cap)),
-        field("24h volume", money(t.volume24)), field("1h change", percent(t.h1)), field("6h change", percent(t.h6)),
-        field("1h buys / sells", `${t.buys} / ${t.sells}`), field("Age", t.ageHours === null ? "n/a" : `${t.ageHours.toFixed(1)} hours`),
-        field("Socials", t.socials), field("Contract address", `\`${t.address}\``, false), field("Open in fomo", link, false),
-      ],
-      footer: { text: "Formula based on this coin's numbers, not advice" }, timestamp: new Date(now).toISOString(),
+      fields, footer: { text: "Formula based on this coin's numbers, not advice" }, timestamp: new Date(now).toISOString(),
     }],
   };
 }
@@ -239,6 +252,73 @@ async function sameName(s, io, t) {
     if (a && a !== t.address && liq >= COPYCAT_LIQUIDITY && nameKey(p.baseToken.symbol) === key) others.set(a, Math.max(liq, others.get(a) || 0));
   }
   return { total: others.size, bigger: [...others.values()].filter((l) => l > t.liquidity).length };
+}
+
+// ---------- About to graduate ----------
+
+// The same rules as almost_ok() in bot.py, but a little easier, because these numbers are seconds old instead of minutes.
+export function almostPasses(r) {
+  const x = r?.stats5m || {}, buys = num(x.numBuys) || 0, sells = num(x.numSells) || 0, volume = (num(x.buyVolume) || 0) + (num(x.sellVolume) || 0);
+  return !!r && !r.graduatedPool && r.launchpad === "pump.fun" && num(r.usdPrice) > 0 && r.mcap >= ALMOST_CAP[0] && r.mcap <= ALMOST_CAP[1]
+    && num(x.priceChange) > 0 && volume >= 3000 && buys >= 30 && sells >= 5 && buys >= 1.1 * sells && volume / (buys + sells) >= 10;
+}
+
+export function buildAlmost(r, signs, at, now) {
+  const five = r.stats5m || {}, hour = r.stats1h || {}, day = r.stats24h || {}, sum = (x) => (num(x.buyVolume) || 0) + (num(x.sellVolume) || 0);
+  const t = {
+    address: r.id, symbol: String(r.symbol || "UNKNOWN"), price: num(r.usdPrice), liquidity: null, cap: num(r.mcap), volume24: sum(day),
+    h1: num(hour.priceChange) ?? num(five.priceChange), h6: num(r.stats6h?.priceChange), buys: num(hour.numBuys) || 0, sells: num(hour.numSells) || 0,
+    buys5: num(five.numBuys) || 0, sells5: num(five.numSells) || 0, ageHours: (now - at) / 3_600_000,
+    socials: [r.twitter && "X", r.telegram && "Telegram", r.website && "Website"].filter(Boolean).join(", ") || "None listed",
+  };
+  const { symbol, link, fields } = parts(t), heading = `🔥 ABOUT TO GRADUATE (EXTREME RISK): ${symbol} on solana`, seconds = Math.round((now - at) / 1000);
+  return {
+    content: heading, allowed_mentions: { parse: [] }, // no ping until these prove themselves
+    embeds: [{
+      title: heading, url: link, color: 0xffa500,
+      description: [
+        signs.length ? `**⚠️ Scam check: ${signs.slice(0, 5).join(", ")}**` : "**✅ Scam check found no red flags** (it can still crash)",
+        "ℹ️ Still on pump.fun, but close to graduating, and people are buying it fast.",
+        "👉 It may never graduate, and many crash right before or after. Check it's still rising.",
+        `🔥 Worth ${money(t.cap)} now, ${money(sum(five))} traded in 5 minutes. Most graduate at about $25K`,
+        `🐣 Made ${seconds < 120 ? `${seconds} seconds` : `${Math.round(seconds / 60)} minutes`} ago`, ...tips(t),
+      ].join("\n"),
+      fields, footer: { text: "Formula based on this coin's numbers, not advice" }, timestamp: new Date(now).toISOString(),
+    }],
+  };
+}
+
+// New coins worth asking about: the newest ones, and older ones that are still worth something. Biggest first.
+function following(s, now) {
+  for (const [mint, c] of Object.entries(s.fresh || {})) {
+    const minutes = (now - c.at) / MINUTE;
+    if (minutes > NEW_MINUTES || s.coins[mint] || (minutes > 3 && !(c.cap >= 3000)) || (minutes > 15 && !(c.cap >= 6000))) delete s.fresh[mint];
+  }
+  return Object.entries(s.fresh || {}).filter(([m]) => !s.almost?.[m]).sort(([, a], [, b]) => (b.cap ?? 2000) - (a.cap ?? 2000) || b.at - a.at).slice(0, 45);
+}
+
+async function findAlmost(s, io, rows) {
+  s.almost ||= {};
+  const now = io.now(), recent = new Set(Object.values(s.almost).filter((c) => now - c.at < 60 * MINUTE).map((c) => nameKey(c.symbol)));
+  let checks = 0;
+  for (const [mint, c] of Object.entries(s.fresh || {})) {
+    const r = rows.get(mint);
+    if (!r) continue;
+    c.cap = num(r.mcap) ?? c.cap;
+    if (r.graduatedPool) { delete s.fresh[mint]; continue; } // the GRADUATED rules take over
+    if (s.almost[mint] || !almostPasses(r)) continue;
+    c.passed ||= now;
+    if (recent.has(nameKey(r.symbol)) || now - (c.asked || 0) < 9_000 || checks === 2) continue;
+    checks++;
+    c.asked = now;
+    const report = await load(s, io, "scam check", `${RUGCHECK}/tokens/${mint}/report`), signs = scamSigns(report);
+    if (!signs || (report.risks || []).some((x) => x?.level === "danger")) continue;
+    recent.add(nameKey(r.symbol));
+    s.almost[mint] = { symbol: String(r.symbol || "UNKNOWN").slice(0, 40), made: c.at, passed: c.passed, at: io.now(), price: num(r.usdPrice), cap: num(r.mcap), signs, late: pretendBuy(num(r.usdPrice), io.now()) };
+    await io.save(); // saved before sending, so a restart can never send it twice
+    s.almost[mint].sent = await io.send(buildAlmost(r, signs, c.at, io.now()));
+  }
+  for (const [mint, c] of Object.entries(s.almost)) if (now - c.at > 3 * 24 * 60 * MINUTE) delete s.almost[mint];
 }
 
 // ---------- Pretend trades ----------
@@ -267,7 +347,8 @@ export async function tick(s, io) {
   const waiting = active.filter(([, c]) => !c.alert && age(c) < WATCH_MINUTES * MINUTE).slice(-30);
 
   // One Jupiter request brings prices and trades for every coin. Asking its price list as well used up the limit they share.
-  const ids = active.map(([m]) => m).join(",");
+  const climbing = following(s, io.now()), tracked = Object.entries(s.almost || {}).filter(([, c]) => age(c) < (PAPER_MINUTES + 2) * MINUTE);
+  const ids = [...new Set([...waiting, ...climbing, ...active.reverse(), ...tracked].map(([m]) => m))].slice(0, ASK_LIMIT).join(",");
   const jupiter = async () => {
     const found = await load(s, io, "Jupiter coins", `https://lite-api.jup.ag/tokens/v2/search?query=${ids}`);
     const have = new Set((Array.isArray(found) ? found : []).filter((r) => num(r?.usdPrice)).map((r) => r.id));
@@ -275,7 +356,7 @@ export async function tick(s, io) {
     return [found, missing.length ? await load(s, io, "live price", `${LIVE_PRICE}?ids=${missing.join(",")}`) : null];
   };
   const [[backup, prices], rows] = await Promise.all([
-    active.length ? jupiter() : [null, null],
+    ids ? jupiter() : [null, null],
     waiting.length ? load(s, io, "DexScreener", `${DEX}/tokens/v1/solana/${waiting.map(([m]) => m).join(",")}`) : null,
     // An early look, so a big wallet is on record before it starts selling.
     ...waiting.filter(([, c]) => !c.first && io.now() - (c.checked || 0) > 10_000).slice(0, 5).map(([m, c]) => checkScam(s, io, m, c)),
@@ -290,6 +371,9 @@ export async function tick(s, io) {
     if (c.late) notePrice(c.late, p, io.now());
   }
 
+  for (const [mint, c] of tracked) if (price(mint)) notePrice(c.late, price(mint), io.now());
+  await findAlmost(s, io, spare);
+
   for (const [mint, c] of waiting) {
     const pairs = Array.isArray(rows) ? rows.filter((p) => p?.baseToken?.address === mint) : [];
     const second = summarizeJupiter(spare.get(mint), c, io.now()); // always read, to set its starting point early
@@ -302,6 +386,7 @@ export async function tick(s, io) {
     c.asked = io.now();
     const [signs, names] = await Promise.all([checkScam(s, io, mint, c), sameName(s, io, t)]);
     c.signs = signs;
+    if (!signs) c.asked -= 6_000; // no answer: ask again at the next look
     if (!signs || signs.length) continue; // bot.py decides about coins with warnings
     const live = price(mint);
     if (live && live <= 0.7 * t.price) continue; // already crashed

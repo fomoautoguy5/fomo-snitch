@@ -1480,6 +1480,22 @@ def almost_ok(t):
             and t["buys5"] >= 50 and t["sells5"] >= 5 and t["buys5"] >= 1.1 * t["sells5"])
 
 
+def fast_bot_almost(now):
+    """(is it running, {token_keys it already alerted}). It sees new coins within seconds, so this scan leaves those to it."""
+    url = os.environ.get("FAST_ALERTS_URL", "").strip()
+    if not url:
+        return False, set()
+    try:
+        data = request_json(re.sub(r"/alerts$", "/almost", url), attempts=1, timeout=8)
+    except Exception as err:  # never the message: it could show the address
+        print(f"WARNING: the fast bot could not be read: {type(err).__name__} {getattr(err, 'code', None) or ''}")
+        return False, set()
+    sending = dig(data, "discord", "on") is True and dig(data, "discord", "status") == 200
+    coins = dig(data, "coins")
+    return (sending and now - (num(dig(data, "lastTick")) or 0) / 1000 < 120,
+            {token_key("solana", a) for a in coins} if isinstance(coins, dict) else set())
+
+
 def scan_almost(webhook, dry_run):
     """Alert pump.fun coins that are close to graduating, without a ping."""
     now = time.time()
@@ -1492,7 +1508,9 @@ def scan_almost(webhook, dry_run):
     hour_ago = datetime.fromtimestamp(now - 3600, timezone.utc).isoformat()
     names = {name_key(e.get("symbol")) for e in state.values() if str(e.get("alerted_at")) > hour_ago}
     graduated = {**load_state(LAUNCHED_FILE), **load_state()}
-    alerts, passed = [], [(key, t) for key, t in tokens if almost_ok(t)]
+    running, already = fast_bot_almost(now)
+    alerts, passed = [], [(key, t) for key, t in tokens if almost_ok(t) and key not in already
+                          and not (running and t["age_hours"] is not None and t["age_hours"] < 1)]
     for key, t in passed:
         if (len(alerts) == ALMOST_MAX_ALERTS or str(dig(state.get(key), "alerted_at") or "") > day_ago or name_key(t["symbol"]) in names
                 or dig(graduated.get(key), "tier") == GRADUATED):

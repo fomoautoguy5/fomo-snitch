@@ -1,7 +1,7 @@
 // node --test test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addGraduate, buildMessage, newState, notePrice, passes, scamSigns, summarize, tick } from "./src/watcher.js";
+import { addGraduate, addNew, almostPasses, buildMessage, newState, notePrice, passes, scamSigns, summarize, tick } from "./src/watcher.js";
 
 const MINT = "Abcpump";
 const report = (extra = {}) => ({ score: 1, risks: [], ...extra });
@@ -148,6 +148,54 @@ test("a clean coin with a bigger namesake is sent with a warning and without the
   assert.equal(w.sent.length, 1);
   assert.match(w.sent[0].content, /^. GRADUATED/u);
   assert.match(w.sent[0].embeds[0].description, /COPYCAT RISK: 1 bigger coin has this name\. Match the address!/);
+});
+
+const climber = (id, extra = {}) => ({ id, symbol: id, launchpad: "pump.fun", usdPrice: 0.000015, mcap: 15000,
+  stats5m: { priceChange: 200, numBuys: 60, numSells: 20, buyVolume: 4000, sellVolume: 2000 }, stats1h: { priceChange: 200, numBuys: 60, numSells: 20 }, ...extra });
+
+test("a new coin racing to graduation is posted once, seconds after it is made, without a ping", async () => {
+  const s = newState(), w = world({ mints: null, spare: [climber("New1", { mcap: 5000 })] });
+  addNew(s, "New1", w.time);
+  await look(s, w, 2);
+  assert.equal(w.sent.length, 0);
+  w.spare = [climber("New1")];
+  await look(s, w, 5);
+  assert.equal(w.sent.length, 1);
+  assert.equal(w.sent[0].content, "🔥 ABOUT TO GRADUATE (EXTREME RISK): New1 on solana");
+  assert.deepEqual(w.sent[0].allowed_mentions, { parse: [] });
+  assert.match(w.sent[0].embeds[0].description, /Worth \$15\.00K now, \$6\.00K traded in 5 minutes[^]*Made 10 seconds ago/);
+  assert.equal(s.almost.New1.sent, "sent");
+  w.spare = [climber("New1", { graduatedPool: "P", usdPrice: 0.00003 })];
+  addGraduate(s, "New1", w.time);
+  await look(s, w, 1);
+  assert.equal(s.almost.New1.late.max, 2);
+  assert.ok(!s.fresh.New1 && s.coins.New1); // it can still get its GRADUATED alert
+});
+
+test("no early post for scams, repeated names or coins that are not climbing", async () => {
+  const s = newState(), w = world({ mints: null, report: report({ risks: [{ name: "Creator history of rugged tokens", level: "danger" }] }), spare: [climber("Bad")] });
+  addNew(s, "Bad", w.time);
+  await look(s, w, 4);
+  assert.equal(w.sent.length, 0);
+  w.report = report();
+  w.spare = [climber("One", { symbol: "SAME" }), climber("Two", { symbol: "$same" })];
+  for (const m of ["One", "Two"]) addNew(s, m, w.time);
+  await look(s, w, 4);
+  assert.equal(w.sent.length, 1);
+  for (const change of [{ mcap: 11999 }, { mcap: 30001 }, { graduatedPool: "P" }, { launchpad: "stonkfun" }, { usdPrice: null }, { stats5m: {} },
+    ...[{ priceChange: -1 }, { numBuys: 29 }, { numSells: 4 }, { numSells: 56 }, { buyVolume: 900 }, { numBuys: 700 }].map((x) => ({ stats5m: { ...climber("x").stats5m, ...x } }))])
+    assert.ok(!almostPasses(climber("x", change)), JSON.stringify(change));
+  assert.ok(almostPasses(climber("x")) && !almostPasses(undefined));
+});
+
+test("new coins that go nowhere are forgotten, and requests stay small", async () => {
+  const s = newState(), w = world({ mints: null });
+  for (let i = 0; i < 300; i++) addNew(s, `Dead${i}`, w.time);
+  await look(s, w, 1);
+  const url = w.urls.find((u) => u.includes("/tokens/v2/"));
+  assert.ok(url.split(",").length <= 80);
+  await look(s, w, 4, 60_000);
+  assert.equal(Object.keys(s.fresh).length, 0);
 });
 
 test("rules", () => {

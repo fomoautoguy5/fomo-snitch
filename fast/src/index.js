@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import { addGraduate, newState, tick } from "./watcher.js";
+import { addGraduate, addNew, newState, tick } from "./watcher.js";
 
 const EVERY = 5000;
 const SAVE_EVERY = 60_000;
@@ -53,7 +53,7 @@ export class Watcher extends DurableObject {
     }
   }
 
-  // New coins are only followed as a heartbeat: one launches every few seconds, so silence means the feed is dead.
+  // New coins also work as a heartbeat: one launches every few seconds, so silence means the feed is dead.
   async connect() {
     if (this.feed && Date.now() - this.heard < FEED_SILENT) return;
     try { this.feed?.close(); } catch {}
@@ -81,10 +81,12 @@ export class Watcher extends DurableObject {
       ws.addEventListener("error", lost);
       ws.addEventListener("message", (e) => {
         this.heard = stats.heard = Date.now();
-        if (typeof e.data !== "string" || !e.data.includes('"migrat')) return;
+        if (typeof e.data !== "string") return;
         try {
           const m = JSON.parse(e.data);
           if (!m.mint) return;
+          if (m.txType === "create" && m.pool === "pump") return addNew(this.state, m.mint, Date.now());
+          if (!String(m.txType).startsWith("migrat")) return;
           stats.graduates++;
           addGraduate(this.state, m.mint, Date.now());
         } catch {}
@@ -130,10 +132,10 @@ export default {
   // Public coin data only. bot.py reads it so the same coin is not alerted twice.
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
-    if (path !== "/alerts" && path !== "/results") return new Response("Not found", { status: 404 });
+    if (!["/alerts", "/results", "/almost"].includes(path)) return new Response("Not found", { status: 404 });
     const s = await watcher(env).report();
-    const coins = path === "/results" ? s.coins : Object.fromEntries(Object.entries(s.coins)
+    const coins = path === "/results" ? s.coins : path === "/almost" ? s.almost || {} : Object.fromEntries(Object.entries(s.coins)
       .filter(([, c]) => c.alert?.sent === "sent").map(([m, c]) => [m, { symbol: c.symbol, ...c.alert }]));
-    return Response.json({ now: Date.now(), lastTick: s.lastTick, tickMs: s.tickMs, rpcOk: s.rpcOk, rpcFailed: s.rpcFailed, born: s.born, discord: s.discord, ok: s.ok, feed: s.feed, errors: s.errors, coins });
+    return Response.json({ now: Date.now(), lastTick: s.lastTick, tickMs: s.tickMs, rpcOk: s.rpcOk, rpcFailed: s.rpcFailed, born: s.born, discord: s.discord, ok: s.ok, feed: s.feed, errors: s.errors, following: Object.keys(s.fresh || {}).length, coins });
   },
 };

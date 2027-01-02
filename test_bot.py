@@ -366,6 +366,8 @@ class FakeApi(BaseHTTPRequestHandler):
         kind = self.path.split("/")[1]
         if kind in s.broken:
             return self.reply(400)
+        if kind == "almost":
+            return self.reply(200, s.almost)
         if kind == "fast":
             return self.reply(200, s.fast.pop(0) if s.fast else {"coins": {}})
         if self.path.endswith("/report"):
@@ -428,7 +430,7 @@ class EndToEnd(unittest.TestCase):
         self.api.paths, self.api.posts, self.api.hooks, self.api.attempts = [], [], [], 0
         self.api.broken, self.api.discord, self.api.extra = set(), 204, {}
         self.api.honeypot, self.api.burned = None, 1000
-        self.api.live, self.api.graduations, self.api.fast = {}, {}, []
+        self.api.live, self.api.graduations, self.api.fast, self.api.almost = {}, {}, [], {}
         self.api.rugcheck, self.api.goplus = {"score": 1, "risks": []}, {"holder_count": "9"}
         self.api.trending, self.api.search, self.api.new = {}, [], {}
         self.api.boosts = [{"chainId": "bsc", "tokenAddress": self.A}]
@@ -615,6 +617,22 @@ class EndToEnd(unittest.TestCase):
         book = json.loads(self.state.with_name("almost_paper.json").read_text(encoding="utf-8"))
         self.assertEqual(book["solana:War"]["alert"]["price"], 0.00002)
         self.assertFalse(self.state.exists())  # so it still gets its own alert when it graduates
+
+    def test_about_to_graduate_leaves_new_coins_to_the_fast_bot(self):
+        row = lambda a: {"attributes": {"fdv_usd": "20000"}, "relationships": {"base_token": {"data": {"id": f"solana_{a}"}}, "dex": {"data": {"id": "pump-fun"}}}}
+        young = lambda n: {**self.climbing(n, symbol=n), "pairCreatedAt": time.time() * 1000 - 6e5}
+        self.api.trending = {"solana": [row("Old"), row("Young"), row("Sent")]}
+        self.api.batch = self.api.full = {"solana/Old": [self.climbing("Old", symbol="Old")], "solana/Young": [young("Young")], "solana/Sent": [self.climbing("Sent", symbol="Sent")]}
+        self.api.almost = {"lastTick": time.time() * 1000, "discord": {"on": True, "status": 200}, "coins": {"Sent": {}}}
+        with mock.patch.dict("os.environ", {"FAST_ALERTS_URL": bot.API + "/alerts"}):
+            self.run_bot("--almost")
+            self.assertEqual([p["content"].split(": ")[1] for p in self.api.posts], ["Old on solana"])
+            self.api.almost["lastTick"] -= 300_000  # it stopped, so this scan takes over
+            self.run_bot("--almost")
+            self.assertEqual([p["content"].split(": ")[1] for p in self.api.posts], ["Old on solana", "Young on solana"])
+            self.api.broken = {"almost"}
+            self.assertEqual(self.run_bot("--almost"), 0)
+            self.assertNotIn("/almost", self.log)
 
     def test_about_to_graduate_limits(self):
         row = lambda a: {"attributes": {"fdv_usd": "20000"}, "relationships": {"base_token": {"data": {"id": f"solana_{a}"}}, "dex": {"data": {"id": "pump-fun"}}}}
