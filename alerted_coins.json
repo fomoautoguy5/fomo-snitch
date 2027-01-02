@@ -4089,6 +4089,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:AS24AUzStMTyKCf5vVpVYAMefQL7bxvLpSB4gTQBpump": {
+    "alerted_at": "2027-01-02T07:34:41+00:00",
+    "fast": true,
+    "liquidity": 8025.320745270177,
+    "price": 2.49930264525487e-05,
+    "stats": {
+      "age_hours": 0.7235238888888889,
+      "buys": 45.0,
+      "h1": 2.6605038744479614,
+      "on_launchpad": false,
+      "sells": 25.0,
+      "volume1": 2501.1000096950083
+    },
+    "symbol": "ACN",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:ASJKkHVURiRmYRHdtP1fTbMWUjUPdqX2TpVqgy8Epump": {
     "alerted_at": "2027-01-02T02:21:45+00:00",
     "danger_at": "2027-01-02T02:53:14+00:00",
