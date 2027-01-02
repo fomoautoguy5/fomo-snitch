@@ -7518,6 +7518,40 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:iwge2o8froE9ouhxKEX3vzh4hbaTgPnsRPY8HXr1XUH": {
+    "alerted_at": "2027-01-02T06:30:23+00:00",
+    "liquidity": 26553.69,
+    "mega_at": "2027-01-02T06:30:23+00:00",
+    "price": 3.184e-05,
+    "spike_at": "2027-01-02T06:30:23+00:00",
+    "stats": {
+      "age_hours": 0.13217808577749465,
+      "buys": 951.0,
+      "h1": 473.0,
+      "on_launchpad": false,
+      "sells": 772.0,
+      "volume1": 199809.03
+    },
+    "symbol": "PLETHORA",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
+  },
+  "solana:jkoWdvtQ2Px49u3Fn6JbuzutaR7StwmGkBkWC8Spump": {
+    "alerted_at": "2027-01-02T06:29:27+00:00",
+    "liquidity": null,
+    "price": 4.175e-06,
+    "stats": {
+      "age_hours": 0.16961571660306718,
+      "buys": 916.0,
+      "h1": 91.25,
+      "on_launchpad": true,
+      "sells": 683.0,
+      "volume1": 32787.22
+    },
+    "symbol": "BTC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:kYviW4zcJdkZ4ChbCurxr1aZPKCtSgWwLgqceqjpump": {
     "alerted_at": "2027-01-01T06:00:38+00:00",
     "liquidity": 81334.31,
