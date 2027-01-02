@@ -3313,6 +3313,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T15:57:28+00:00"
   },
+  "solana:9R4Fc4eGtVdc4hisGBCn3nt64q7xVrfKEZy32mHS6Nzr": {
+    "alerted_at": "2027-01-02T04:35:41+00:00",
+    "liquidity": 40516.69,
+    "price": 4.114e-05,
+    "stats": {
+      "age_hours": 0.8618672107987934,
+      "buys": 2220.0,
+      "h1": 319.0,
+      "on_launchpad": false,
+      "sells": 1202.0,
+      "volume1": 134577.46
+    },
+    "symbol": "AgenC",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T04:35:41+00:00"
+  },
   "solana:9TR7Kt1g5tqRE7WzfEXQdGNYWrRtxkaTaLKmCT4Fpump": {
     "alerted_at": "2027-01-01T13:07:15+00:00",
     "danger_at": "2027-01-01T13:30:26+00:00",
