@@ -7604,6 +7604,7 @@
   },
   "solana:HX2fEDf4ccBhhv4HsWJt29z2srpsDZR9TgsyoXmTpump": {
     "alerted_at": "2027-01-02T08:50:22+00:00",
+    "danger_at": "2027-01-02T08:54:39+00:00",
     "liquidity": 9216.4,
     "price": 2.577e-05,
     "stats": {
@@ -8188,6 +8189,24 @@
     "symbol": "TACR",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:zPZeroW6crdUm26yDqf2VF5A2L3RJWhqTvBVGKQpump": {
+    "alerted_at": "2027-01-02T08:54:40+00:00",
+    "liquidity": 223137.57,
+    "mega_at": "2027-01-02T08:54:40+00:00",
+    "price": 0.01221,
+    "spike_at": "2027-01-02T08:54:40+00:00",
+    "stats": {
+      "age_hours": 2925.303292905622,
+      "buys": 254.0,
+      "h1": 83.66,
+      "on_launchpad": false,
+      "sells": 79.0,
+      "volume1": 31788.86
+    },
+    "symbol": "TINA",
+    "tier": 11,
+    "tier_name": "MEGA SPIKE"
   },
   "solana:zaXj2Jd8dTgyhQQBdkrh1MFFhCdeDoyv4Jzm3ppJvki": {
     "alerted_at": "2027-01-01T10:41:46+00:00",
