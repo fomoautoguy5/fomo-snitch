@@ -4198,6 +4198,7 @@
   },
   "solana:AS24AUzStMTyKCf5vVpVYAMefQL7bxvLpSB4gTQBpump": {
     "alerted_at": "2027-01-02T07:34:41+00:00",
+    "danger_at": "2027-01-02T08:49:14+00:00",
     "fast": true,
     "liquidity": 8025.320745270177,
     "milestone": 2,
