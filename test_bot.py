@@ -653,6 +653,8 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(self.run_bot("--new"), 0)
         self.assertEqual(len(self.api.posts), 1)
         self.assertIn("JUST LAUNCHED", self.api.posts[0]["content"])
+        self.assertNotIn("@everyone", self.api.posts[0]["content"])
+        self.assertEqual(self.api.posts[0]["allowed_mentions"], {"parse": []})
         self.assertIn("Launched 20 minutes ago", self.api.posts[0]["embeds"][0]["description"])
 
         self.api.boosts = []  # the main scan now watches it for a crash

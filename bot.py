@@ -1380,8 +1380,8 @@ def scan_new_coins(webhook, dry_run):
             if token["on_launchpad"]:
                 note += "\n🐣 Still on its launchpad, not in open trading yet"
             message = build_message(token, LAUNCHED, reason=note, warning=warnings(token, [], flags, locked))
-            # Nearly all launchpad alerts crashed, so they are posted without a ping.
-            alerts.append((LAUNCHED, key, token, without_ping(message) if token["on_launchpad"] else message))
+            # Nearly all of these crash, so they are posted without a ping.
+            alerts.append((LAUNCHED, key, token, without_ping(message)))
     sent, failed = deliver(alerts, launched, webhook, dry_run, LAUNCHED_FILE)
     print(f"Watching {len(known)} new coins, {len(passed)} passed the rules, {sent} alerts sent, {failed} failed")
     return 1 if failed else 0
