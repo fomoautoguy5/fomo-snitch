@@ -1063,6 +1063,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:93gGz14Jy3gJxaqVvP7483oDVvC3mvK39XEF93p9pump": {
+    "alerted_at": "2027-01-02T05:45:24+00:00",
+    "liquidity": null,
+    "price": 2.922e-06,
+    "stats": {
+      "age_hours": 0.44500490241580537,
+      "buys": 707.0,
+      "h1": 8.03,
+      "on_launchpad": true,
+      "sells": 590.0,
+      "volume1": 36052.59
+    },
+    "symbol": "QIXIA",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:9J5uzuAMawcBgeHqeSkkXFEBkY89FfuEv6TBGEwgpump": {
     "alerted_at": "2027-01-01T09:49:15+00:00",
     "liquidity": null,
