@@ -928,6 +928,22 @@
     "tier": 3,
     "tier_name": "EARLY SCOUT"
   },
+  "solana:3vFsu9K5CUFg3mkLj6ed4U73juoDospGca9aDm5CKmes": {
+    "alerted_at": "2027-01-02T00:01:18+00:00",
+    "liquidity": null,
+    "price": 1.262e-05,
+    "stats": {
+      "age_hours": 0.1700863852765825,
+      "buys": 1440.0,
+      "h1": 297.0,
+      "on_launchpad": true,
+      "sells": 1106.0,
+      "volume1": 68971.68
+    },
+    "symbol": "mes",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:3y1mePoziv7g9eadcWLzUrY86udKM1VXHDi77mKQpump": {
     "alerted_at": "2027-01-01T21:24:25+00:00",
     "danger_at": "2027-01-01T21:31:21+00:00",
@@ -3920,6 +3936,23 @@
     "symbol": "dINU",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:D2BA16TPJiesm17Vk8VhXEEMNPuV38wchfXuJMbobo84": {
+    "alerted_at": "2027-01-02T00:03:20+00:00",
+    "liquidity": 17971.58,
+    "price": 0.0001179,
+    "stats": {
+      "age_hours": 0.4596049806806776,
+      "buys": 2008.0,
+      "h1": 420.0,
+      "on_launchpad": false,
+      "sells": 1844.0,
+      "volume1": 348319.16
+    },
+    "symbol": "FFC",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T00:03:20+00:00"
   },
   "solana:D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump": {
     "alerted_at": "2027-01-01T05:24:00+00:00",
