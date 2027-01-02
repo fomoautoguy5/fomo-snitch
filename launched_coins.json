@@ -567,6 +567,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:6dW8QDZy9X9UXTddaW1QeMmFtRxJ7UdoFX45CfKqpump": {
+    "alerted_at": "2027-01-02T00:37:22+00:00",
+    "liquidity": null,
+    "price": 2.22e-06,
+    "stats": {
+      "age_hours": 0.18415191955036586,
+      "buys": 633.0,
+      "h1": 37.8,
+      "on_launchpad": true,
+      "sells": 479.0,
+      "volume1": 31508.1
+    },
+    "symbol": "Faircoin",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:6k7aYmPAmoCsv2o4qfzaxDzs31tbk5hfQcQAMXn1pump": {
     "alerted_at": "2027-01-01T19:44:27+00:00",
     "liquidity": null,
