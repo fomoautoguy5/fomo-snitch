@@ -2601,9 +2601,10 @@
     "alerted_at": "2027-01-02T03:47:50+00:00",
     "fast": true,
     "liquidity": 8607.520594489319,
+    "mega_at": "2027-01-02T04:14:34+00:00",
     "milestone": 2,
     "price": 2.7866622124627212e-05,
-    "spike_at": "2027-01-02T04:02:38+00:00",
+    "spike_at": "2027-01-02T04:14:34+00:00",
     "stats": {
       "age_hours": 0.24820333333333333,
       "buys": 73.0,
@@ -5530,6 +5531,22 @@
     "symbol": "SAN",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:EvE7jf4dKaXw2GVfSGxtFguHMjmhw9B56FiJZrM4pump": {
+    "alerted_at": "2027-01-02T04:10:25+00:00",
+    "liquidity": null,
+    "price": 3.137e-06,
+    "stats": {
+      "age_hours": 0.17445369727081722,
+      "buys": 716.0,
+      "h1": 59.96,
+      "on_launchpad": true,
+      "sells": 547.0,
+      "volume1": 31371.16
+    },
+    "symbol": "COMBAT",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:EzY6CwMzUDE68LLcfYcgS9kkkzjQZjvmucJFVyYp6fe8": {
     "alerted_at": "2027-01-01T11:18:17+00:00",
