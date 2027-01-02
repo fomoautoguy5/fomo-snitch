@@ -1276,6 +1276,7 @@
   },
   "solana:4diuJyJEP5oat523pNLjrtyc5KGqw2YPuTp7foxkpump": {
     "alerted_at": "2027-01-02T00:22:18+00:00",
+    "danger_at": "2027-01-02T00:33:17+00:00",
     "liquidity": 9974.68,
     "price": 2.947e-05,
     "stats": {
@@ -4300,6 +4301,22 @@
     "symbol": "SEEDTHREE",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:DjManQEXnWiANSKP4QVRYs5WeuLLtnGaFMBgYvNgpump": {
+    "alerted_at": "2027-01-02T00:33:18+00:00",
+    "liquidity": 1286542.93,
+    "price": 0.408,
+    "stats": {
+      "age_hours": 9.374431946211391,
+      "buys": 2107.0,
+      "h1": 88.04,
+      "on_launchpad": false,
+      "sells": 584.0,
+      "volume1": 208241.35
+    },
+    "symbol": "P27",
+    "tier": 3,
+    "tier_name": "EARLY SCOUT"
   },
   "solana:DsuFHZZrkdBPao3uVBSnGHACGphxAvUuXyqtvYV6g34C": {
     "alerted_at": "2027-01-01T08:40:20+00:00",
