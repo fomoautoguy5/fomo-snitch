@@ -6246,6 +6246,7 @@
   },
   "solana:EVEt75XK4erhocgK6jMEkc6kFz6tHKHmXYtJJ7PJeD9P": {
     "alerted_at": "2027-01-02T09:45:15+00:00",
+    "danger_at": "2027-01-02T09:47:31+00:00",
     "fast": true,
     "liquidity": 9184.832574487376,
     "price": 3.0155716038744297e-05,
