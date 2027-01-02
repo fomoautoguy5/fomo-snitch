@@ -1975,6 +1975,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:EF9Fyu3da9YzG1J1F3Fv4ukkJ89ofyzEB9ietXsNpump": {
+    "alerted_at": "2027-01-02T07:24:24+00:00",
+    "liquidity": null,
+    "price": 4.48e-06,
+    "stats": {
+      "age_hours": 0.31435247461001076,
+      "buys": 1087.0,
+      "h1": 162.0,
+      "on_launchpad": true,
+      "sells": 842.0,
+      "volume1": 55759.72
+    },
+    "symbol": "BEETC",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:EJsyKVi7WD8ZrtHZV9569npjcDF19r8Xf3DQuerKpump": {
     "alerted_at": "2027-01-01T16:21:21+00:00",
     "liquidity": null,
