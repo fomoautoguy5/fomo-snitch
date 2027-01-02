@@ -4169,6 +4169,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T09:41:23+00:00"
   },
+  "solana:A31RQ6yykPVmQAfcwB3pjXF2KuZapvfMNMHD19k4pump": {
+    "alerted_at": "2027-01-02T09:52:27+00:00",
+    "liquidity": null,
+    "price": 6.125e-06,
+    "stats": {
+      "age_hours": 0.19156180646684434,
+      "buys": 551.0,
+      "h1": 257.0,
+      "on_launchpad": true,
+      "sells": 432.0,
+      "volume1": 27924.95
+    },
+    "symbol": "QDAY",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump": {
     "alerted_at": "2027-01-01T12:32:48+00:00",
     "danger_at": "2027-01-01T14:54:20+00:00",
@@ -6217,6 +6233,23 @@
     "symbol": "InuYear",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:EQLCUSd5VmJTLpGXHstmhYyW3upmukSvRBpXVUePmAoH": {
+    "alerted_at": "2027-01-02T09:52:40+00:00",
+    "fast": true,
+    "liquidity": 8226.55629336166,
+    "price": 2.5195643982753386e-05,
+    "stats": {
+      "age_hours": 0.27190916666666665,
+      "buys": 61.0,
+      "h1": 4.395403024040845,
+      "on_launchpad": false,
+      "sells": 60.0,
+      "volume1": 2771.6058105653283
+    },
+    "symbol": "AOH",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
   },
   "solana:EScBmpnctybzejPrjzP6QTqzzUqAySUrEEg6JZFV8B4P": {
     "alerted_at": "2027-01-01T04:09:14+00:00",
