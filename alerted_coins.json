@@ -2877,6 +2877,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:A2CnTJa5EZ4kyCjVXcijSQNaDKnmKTaHEn9nz7G6pump": {
+    "alerted_at": "2027-01-02T00:08:18+00:00",
+    "liquidity": 12099.33,
+    "price": 4.16e-05,
+    "stats": {
+      "age_hours": 0.06529211772812737,
+      "buys": 478.0,
+      "h1": 66.57,
+      "on_launchpad": false,
+      "sells": 130.0,
+      "volume1": 11447.69
+    },
+    "symbol": "BEGINNING",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:A2LJhN7W2VJNUx1Zkmhq9z4GMgc3cpdfrA4PpfAnSkuw": {
     "alerted_at": "2027-01-01T22:26:30+00:00",
     "liquidity": 16473.95,
@@ -4545,6 +4561,7 @@
   "solana:Ezg5RYGFCTYryrwd4nmKngLjQcyvGFbgccSVLFUypump": {
     "alerted_at": "2027-01-01T23:52:06+00:00",
     "liquidity": 9056.31,
+    "milestone": 2,
     "price": 2.369e-05,
     "stats": {
       "age_hours": 0.4130568953355153,
