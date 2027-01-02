@@ -1667,6 +1667,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4nCAoWv9areFZ6fgPhyHWS3YYd2PCV9fD5qsYYU9pump": {
+    "alerted_at": "2027-01-02T08:01:29+00:00",
+    "fast": true,
+    "liquidity": 9249.07,
+    "price": 2.599e-05,
+    "stats": {
+      "age_hours": 0.019285277777777776,
+      "buys": 135.0,
+      "h1": 13.09,
+      "on_launchpad": false,
+      "sells": 99.0,
+      "volume1": 6850.49
+    },
+    "symbol": "CHART",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4q8Vxw6gJvGbH7wuGsYVppEiCPfJ6KKvBhD2Vvd2pump": {
     "alerted_at": "2027-01-02T01:39:18+00:00",
     "danger_at": "2027-01-02T04:23:34+00:00",
