@@ -2524,6 +2524,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:85jVHF5L3GZjt7pQeQsgWh1XXryPUJZUQiiXttFSpump": {
+    "alerted_at": "2027-01-02T03:03:15+00:00",
+    "liquidity": 11237.23,
+    "price": 3.636e-05,
+    "stats": {
+      "age_hours": 0.020466455949677363,
+      "buys": 339.0,
+      "h1": 51.06,
+      "on_launchpad": false,
+      "sells": 386.0,
+      "volume1": 35310.21
+    },
+    "symbol": "WW3",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:86W7KXoUNhnwDi9S2u3AKbF6cS57Eh9Z8UdCEQ5fpump": {
     "alerted_at": "2027-01-01T23:59:14+00:00",
     "liquidity": 10103.44,
@@ -4380,6 +4396,22 @@
       "volume1": 39026.44
     },
     "symbol": "Zoe",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:CVJWeef1s5QBeqMmN6fJn5WydPrtN2S2xtPz5rMspump": {
+    "alerted_at": "2027-01-02T03:02:24+00:00",
+    "liquidity": null,
+    "price": 2.85e-06,
+    "stats": {
+      "age_hours": 0.1731321405039893,
+      "buys": 715.0,
+      "h1": 29.06,
+      "on_launchpad": true,
+      "sells": 564.0,
+      "volume1": 32839.32
+    },
+    "symbol": "GigaCat",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
