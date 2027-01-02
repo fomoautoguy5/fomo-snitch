@@ -1862,6 +1862,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:5mqwhzbKU6h35fATQSxzpK2eosRkGruP9vFziHwcpump": {
+    "alerted_at": "2027-01-02T06:31:52+00:00",
+    "fast": true,
+    "liquidity": 8538.628593074305,
+    "price": 2.715714763239029e-05,
+    "stats": {
+      "age_hours": 0.20167222222222222,
+      "buys": 97.0,
+      "h1": 1.8146611012826774,
+      "on_launchpad": false,
+      "sells": 84.0,
+      "volume1": 5818.88741004646
+    },
+    "symbol": "IPG",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:5t8K8nE3X7JhLJAHWeMdJ8KqDodf7S4F3gZutybVpump": {
     "alerted_at": "2027-01-02T01:13:28+00:00",
     "danger_at": "2027-01-02T01:20:29+00:00",
