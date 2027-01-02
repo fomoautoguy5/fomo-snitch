@@ -4305,7 +4305,9 @@
   "solana:DjManQEXnWiANSKP4QVRYs5WeuLLtnGaFMBgYvNgpump": {
     "alerted_at": "2027-01-02T00:33:18+00:00",
     "liquidity": 1286542.93,
+    "mega_at": "2027-01-02T00:34:15+00:00",
     "price": 0.408,
+    "spike_at": "2027-01-02T00:34:15+00:00",
     "stats": {
       "age_hours": 9.374431946211391,
       "buys": 2107.0,
