@@ -567,6 +567,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:4gpxiZxG9ycK5F6Cf4LJN4UD78o1PRHA1JtbHPrhpump": {
+    "alerted_at": "2027-01-02T07:36:28+00:00",
+    "liquidity": null,
+    "price": 7.882e-06,
+    "stats": {
+      "age_hours": 0.18227733578946856,
+      "buys": 725.0,
+      "h1": 251.0,
+      "on_launchpad": true,
+      "sells": 564.0,
+      "volume1": 39107.76
+    },
+    "symbol": "Xiaogui",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4iceTLSRnvd4ib4BAJPsW2RvE3dHBSVDSMS7u7J4pump": {
     "alerted_at": "2027-01-02T01:16:16+00:00",
     "liquidity": null,
