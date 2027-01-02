@@ -3348,6 +3348,7 @@
   },
   "solana:AnRyZUdC3pa7SESWC8C1BExsa9qasnWKEcw1rKYrpump": {
     "alerted_at": "2027-01-02T00:30:23+00:00",
+    "danger_at": "2027-01-02T00:52:21+00:00",
     "liquidity": 10446.1,
     "mega_at": "2027-01-02T00:36:19+00:00",
     "milestone": 2,
@@ -4739,7 +4740,7 @@
   "solana:Ezg5RYGFCTYryrwd4nmKngLjQcyvGFbgccSVLFUypump": {
     "alerted_at": "2027-01-01T23:52:06+00:00",
     "liquidity": 9056.31,
-    "milestone": 2,
+    "milestone": 5,
     "price": 2.369e-05,
     "stats": {
       "age_hours": 0.4130568953355153,
@@ -5624,6 +5625,7 @@
   },
   "solana:H4tQZ2KXB3d9wyHLMfowJmdpoVnCwGYEBGpSS6Akpump": {
     "alerted_at": "2027-01-02T00:41:03+00:00",
+    "danger_at": "2027-01-02T00:52:22+00:00",
     "liquidity": null,
     "price": 4.867e-06,
     "stats": {
