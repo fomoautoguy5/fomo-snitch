@@ -2429,6 +2429,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:76quzyaBweL3RnQ8CVumxeyNuMzHTxjUdnsXPE7PgCXc": {
+    "alerted_at": "2027-01-02T07:56:33+00:00",
+    "liquidity": 25725.25,
+    "price": 3.336e-05,
+    "stats": {
+      "age_hours": 0.8034354268842273,
+      "buys": 2703.0,
+      "h1": 511.0,
+      "on_launchpad": false,
+      "sells": 541.0,
+      "volume1": 64980.19
+    },
+    "symbol": "Katniss",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T07:56:33+00:00"
+  },
   "solana:78UeMuLeawxhJLdy7XkGMpfFmfmAH8eXBSCRaNHoQzEH": {
     "alerted_at": "2027-01-02T00:19:33+00:00",
     "liquidity": 22871.71,
