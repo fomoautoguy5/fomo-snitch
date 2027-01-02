@@ -1347,6 +1347,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump": {
+    "alerted_at": "2027-01-02T03:57:16+00:00",
+    "liquidity": null,
+    "price": 6.442e-06,
+    "stats": {
+      "age_hours": 0.49091361549165513,
+      "buys": 550.0,
+      "h1": 286.0,
+      "on_launchpad": true,
+      "sells": 429.0,
+      "volume1": 28036.09
+    },
+    "symbol": "WARPAD",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:4iSdYKdAHJ1vhFE4B28JxS5MY7d1fJjuDGw5zXAmtQwJ": {
     "alerted_at": "2027-01-01T03:09:03+00:00",
     "danger_at": "2027-01-01T03:35:14+00:00",
@@ -2585,6 +2601,7 @@
     "liquidity": 8607.520594489319,
     "milestone": 2,
     "price": 2.7866622124627212e-05,
+    "spike_at": "2027-01-02T04:02:38+00:00",
     "stats": {
       "age_hours": 0.24820333333333333,
       "buys": 73.0,
@@ -6281,6 +6298,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:GpNxUUm5Qzh1yHW9AmMo5fLD7angNBXehHQtYDTUpump": {
+    "alerted_at": "2027-01-02T04:02:38+00:00",
+    "liquidity": 9341.77,
+    "price": 2.597e-05,
+    "stats": {
+      "age_hours": 0.11285218040148418,
+      "buys": 184.0,
+      "h1": 11.82,
+      "on_launchpad": false,
+      "sells": 163.0,
+      "volume1": 7909.82
+    },
+    "symbol": "SIF",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:GqfKcCqbKLZ9mMw5iqLMXT8UkjNQp4oSHixAZv5kpump": {
     "alerted_at": "2027-01-01T18:35:47+00:00",
     "danger_at": "2027-01-01T19:11:19+00:00",
@@ -6541,6 +6574,22 @@
     "tier": 12,
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T09:45:48+00:00"
+  },
+  "solana:HCwqDATns3x55XPuvPMR5bDosvkLX1LzLzkRqacupump": {
+    "alerted_at": "2027-01-02T03:59:22+00:00",
+    "liquidity": null,
+    "price": 1.061e-05,
+    "stats": {
+      "age_hours": 0.1821317755513721,
+      "buys": 1439.0,
+      "h1": 65.47,
+      "on_launchpad": true,
+      "sells": 968.0,
+      "volume1": 69691.08
+    },
+    "symbol": "CLONE",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
   "solana:HQ9BYgEGgpEQuagVRqJ13jS1rMSLPyitFtQBW5AQpump": {
     "alerted_at": "2027-01-01T10:19:28+00:00",
