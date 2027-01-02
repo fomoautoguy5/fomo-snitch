@@ -1255,6 +1255,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:8rkTEV9xsMGvjwuVEpPCob7maz8kDxapgdHaq1LCpump": {
+    "alerted_at": "2027-01-02T12:08:18+00:00",
+    "liquidity": null,
+    "price": 4.747e-06,
+    "stats": {
+      "age_hours": 0.23477975845336915,
+      "buys": 547.0,
+      "h1": 189.0,
+      "on_launchpad": true,
+      "sells": 409.0,
+      "volume1": 26239.7
+    },
+    "symbol": "ERRAND",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:8tKBEeK4i16zvmJQN7LSeXtVRkBDU2ErQiq7DZPJpump": {
     "alerted_at": "2027-01-01T21:24:26+00:00",
     "liquidity": null,
