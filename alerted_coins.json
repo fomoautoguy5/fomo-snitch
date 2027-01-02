@@ -1372,6 +1372,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T22:34:25+00:00"
   },
+  "solana:4q8Vxw6gJvGbH7wuGsYVppEiCPfJ6KKvBhD2Vvd2pump": {
+    "alerted_at": "2027-01-02T01:39:18+00:00",
+    "liquidity": 9553.81,
+    "price": 2.673e-05,
+    "stats": {
+      "age_hours": 105.49437615010473,
+      "buys": 790.0,
+      "h1": 4.55,
+      "on_launchpad": false,
+      "sells": 636.0,
+      "volume1": 40690.77
+    },
+    "symbol": "LiveWar",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:4tcUUQCgdSpUqTRuyt8vYzoQKw2bWEw5J3uukgxxoTg5": {
     "alerted_at": "2027-01-01T14:44:20+00:00",
     "liquidity": 25979.41,
@@ -2438,6 +2454,7 @@
   },
   "solana:87xpq85DhzwwJ6Hg4NDAUxKnYERsg9uJQvCfmmjopump": {
     "alerted_at": "2027-01-02T01:21:47+00:00",
+    "danger_at": "2027-01-02T01:39:17+00:00",
     "fast": true,
     "liquidity": 8858.03,
     "price": 2.363e-05,
@@ -4921,6 +4938,22 @@
       "volume1": 41765.59
     },
     "symbol": "100M",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
+  "solana:EqGYqn3i7xS1QhaTx5fXWf1cePMW8xu2ZnJgMfEDpump": {
+    "alerted_at": "2027-01-02T01:39:18+00:00",
+    "liquidity": 9244.91,
+    "price": 2.544e-05,
+    "stats": {
+      "age_hours": 0.26548726121584576,
+      "buys": 149.0,
+      "h1": 7.59,
+      "on_launchpad": false,
+      "sells": 144.0,
+      "volume1": 9246.51
+    },
+    "symbol": "CLUSTER",
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
