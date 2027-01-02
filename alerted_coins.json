@@ -4405,6 +4405,7 @@
   },
   "solana:ARVEsjRTb72UQsi9UrSU8aLzB8Ewa9134NpgRaYpump": {
     "alerted_at": "2027-01-02T10:41:29+00:00",
+    "danger_at": "2027-01-02T10:50:22+00:00",
     "liquidity": null,
     "price": 4.143e-06,
     "stats": {
