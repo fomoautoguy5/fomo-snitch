@@ -159,6 +159,22 @@
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   },
+  "solana:VEwDrPgckR5zjtf6MFzivrKexMED7cEUtuth2S6pump": {
+    "alerted_at": "2027-01-02T08:52:11+00:00",
+    "liquidity": null,
+    "price": 8.812e-06,
+    "stats": {
+      "age_hours": 67.69441177540355,
+      "buys": 178.0,
+      "h1": 355.0,
+      "on_launchpad": true,
+      "sells": 119.0,
+      "volume1": 12026.1
+    },
+    "symbol": "Graveyard",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
   "solana:j1niXfGLxkMgdgRiRwC14yf66GMeiDUYBQMchDeZ46c": {
     "alerted_at": "2027-01-02T07:04:12+00:00",
     "liquidity": null,
