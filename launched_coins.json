@@ -1911,6 +1911,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:H4tQZ2KXB3d9wyHLMfowJmdpoVnCwGYEBGpSS6Akpump": {
+    "alerted_at": "2027-01-02T00:41:03+00:00",
+    "liquidity": null,
+    "price": 4.867e-06,
+    "stats": {
+      "age_hours": 0.36222339040703244,
+      "buys": 1144.0,
+      "h1": 150.0,
+      "on_launchpad": true,
+      "sells": 853.0,
+      "volume1": 60606.83
+    },
+    "symbol": "trenchcat",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:H834rHC4yZFeiRivzmCpKK4JidZMg38R8bBLLyuwPvFE": {
     "alerted_at": "2027-01-01T09:05:18+00:00",
     "liquidity": null,
