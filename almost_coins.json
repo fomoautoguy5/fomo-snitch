@@ -46,5 +46,21 @@
     "symbol": "WARTV",
     "tier": 13,
     "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
+  },
+  "solana:EqGYqn3i7xS1QhaTx5fXWf1cePMW8xu2ZnJgMfEDpump": {
+    "alerted_at": "2027-01-02T01:33:12+00:00",
+    "liquidity": null,
+    "price": 1.369e-05,
+    "stats": {
+      "age_hours": 0.16456689212057327,
+      "buys": 721.0,
+      "h1": 591.0,
+      "on_launchpad": true,
+      "sells": 681.0,
+      "volume1": 37918.35
+    },
+    "symbol": "CLUSTER",
+    "tier": 13,
+    "tier_name": "ABOUT TO GRADUATE (EXTREME RISK)"
   }
 }
