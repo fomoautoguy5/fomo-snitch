@@ -3630,6 +3630,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:ALnirAnG4sKja2E61VCqEWqFTZMFyHe4EBjrjqF12vmN": {
+    "alerted_at": "2027-01-02T04:30:59+00:00",
+    "liquidity": 24895.14,
+    "price": 0.0001968,
+    "stats": {
+      "age_hours": 0.46620347996552786,
+      "buys": 10120.0,
+      "h1": 537.0,
+      "on_launchpad": false,
+      "sells": 5111.0,
+      "volume1": 951490.37
+    },
+    "symbol": "SIF",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T04:30:59+00:00"
+  },
   "solana:ALvX6yMwYfxvzRhvYCrqubM2sBE1nwZPUfALRCgjpump": {
     "alerted_at": "2027-01-01T19:09:32+00:00",
     "danger_at": "2027-01-01T19:14:25+00:00",
