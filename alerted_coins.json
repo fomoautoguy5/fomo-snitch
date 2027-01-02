@@ -3315,6 +3315,7 @@
   "solana:8Thot6VR6JE6Yn5GwKQAvKur6Tq91yXSBKqExtgWpump": {
     "alerted_at": "2027-01-02T08:55:37+00:00",
     "liquidity": null,
+    "milestone": 2,
     "price": 5.112e-06,
     "stats": {
       "age_hours": 0.22006571955151027,
@@ -3325,6 +3326,22 @@
       "volume1": 34154.84
     },
     "symbol": "DTB",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
+  "solana:8VzL2rXjELhjujtETARwtamQg88FdPAqtHB4F1sXBZWc": {
+    "alerted_at": "2027-01-02T09:02:18+00:00",
+    "liquidity": null,
+    "price": 3.745e-06,
+    "stats": {
+      "age_hours": 0.19449038022094303,
+      "buys": 700.0,
+      "h1": 126.0,
+      "on_launchpad": true,
+      "sells": 427.0,
+      "volume1": 25320.97
+    },
+    "symbol": "CELL",
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
