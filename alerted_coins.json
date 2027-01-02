@@ -1701,6 +1701,7 @@
     "fast": true,
     "liquidity": 10217.33,
     "mega_at": "2027-01-02T11:16:23+00:00",
+    "milestone": 2,
     "price": 3.062e-05,
     "spike_at": "2027-01-02T11:16:23+00:00",
     "stats": {
