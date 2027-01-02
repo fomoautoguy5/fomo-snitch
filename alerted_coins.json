@@ -5799,6 +5799,23 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:CwgYrVCKtqvqCuozWPgt5n8ZHywJmqTQs16BMG6bWtPt": {
+    "alerted_at": "2027-01-02T11:44:27+00:00",
+    "liquidity": 25657.69,
+    "price": 2.745e-05,
+    "stats": {
+      "age_hours": 0.08321170767148335,
+      "buys": 561.0,
+      "h1": 347.0,
+      "on_launchpad": false,
+      "sells": 484.0,
+      "volume1": 151569.46
+    },
+    "symbol": "TREMP",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T11:44:27+00:00"
+  },
   "solana:Cx9JjVBbCxrYLwJsBC7att8GQhwo67BXMWGjbqjwpump": {
     "alerted_at": "2027-01-01T10:24:18+00:00",
     "danger_at": "2027-01-01T10:41:45+00:00",
