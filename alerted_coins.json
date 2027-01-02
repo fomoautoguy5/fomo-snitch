@@ -809,6 +809,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:2tFvQKFZBPBnEetEocvKSYUf2pfwiPrnJybVYi2uR9h7": {
+    "alerted_at": "2027-01-02T05:50:26+00:00",
+    "liquidity": null,
+    "price": 1.266e-05,
+    "stats": {
+      "age_hours": 0.2941929505268733,
+      "buys": 1543.0,
+      "h1": 226.0,
+      "on_launchpad": true,
+      "sells": 1054.0,
+      "volume1": 80768.12
+    },
+    "symbol": "Grok5",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:2zwsfKQvJo3BcdNmGjamuuvrs4h6r5tp9prm6tEEpump": {
     "alerted_at": "2027-01-01T20:58:27+00:00",
     "danger_at": "2027-01-01T21:48:29+00:00",
@@ -999,6 +1015,23 @@
     "symbol": "P27",
     "tier": 3,
     "tier_name": "EARLY SCOUT"
+  },
+  "solana:3rLENLJsL3X9m1hjZWnTnsvf4MYHeMtFLZ5gDnSAwPfk": {
+    "alerted_at": "2027-01-02T05:52:17+00:00",
+    "liquidity": 16931.3,
+    "price": 1.329e-05,
+    "stats": {
+      "age_hours": 0.08379472884866926,
+      "buys": 486.0,
+      "h1": 135.0,
+      "on_launchpad": false,
+      "sells": 411.0,
+      "volume1": 110888.7
+    },
+    "symbol": "AI",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T05:52:17+00:00"
   },
   "solana:3uNM6kPk8QKut216se7wpJJ5gVhjycuJtgE5gCjjpump": {
     "alerted_at": "2027-01-02T05:29:51+00:00",
