@@ -3790,6 +3790,23 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-02T02:34:23+00:00"
   },
+  "solana:Atm5RWhLaTbmCL8Zv4eRBSof1qrRF95hGtaqjjZvpump": {
+    "alerted_at": "2027-01-02T03:30:25+00:00",
+    "liquidity": 28885.75,
+    "price": 0.000202,
+    "stats": {
+      "age_hours": 1.4409931596120198,
+      "buys": 11046.0,
+      "h1": 218.0,
+      "on_launchpad": false,
+      "sells": 6344.0,
+      "volume1": 248031.55
+    },
+    "symbol": "WI",
+    "tier": 12,
+    "tier_name": "DON'T BUY",
+    "warned_at": "2027-01-02T03:30:25+00:00"
+  },
   "solana:AtoNnKErouWFZHhyLm9otwa9rW4doY9xyStubSHpump": {
     "alerted_at": "2027-01-01T22:39:18+00:00",
     "danger_at": "2027-01-01T22:49:13+00:00",
