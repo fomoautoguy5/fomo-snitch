@@ -1625,6 +1625,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:5YE3wKbTJouRucsHUKVbmwYfsMkhD8tL2Lj71Hgtpump": {
+    "alerted_at": "2027-01-02T03:21:21+00:00",
+    "liquidity": 83483.46,
+    "price": 0.0006938,
+    "stats": {
+      "age_hours": 366.2661293056276,
+      "buys": 3679.0,
+      "h1": 21.29,
+      "on_launchpad": false,
+      "sells": 241.0,
+      "volume1": 21533.66
+    },
+    "symbol": "P27",
+    "tier": 4,
+    "tier_name": "HEADS UP"
+  },
   "solana:5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump": {
     "alerted_at": "2027-01-01T22:27:46+00:00",
     "danger_at": "2027-01-01T22:54:21+00:00",
