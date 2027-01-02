@@ -4351,6 +4351,22 @@
     "tier": 6,
     "tier_name": "GRADUATED (HIGH RISK)"
   },
+  "solana:Bhhe58c9Vh3bs5qYghYqKjibMWMHqwNMjsJbpyzkpump": {
+    "alerted_at": "2027-01-02T05:16:40+00:00",
+    "liquidity": 10254.34,
+    "price": 3.13e-05,
+    "stats": {
+      "age_hours": 0.40434171828958726,
+      "buys": 74.0,
+      "h1": 35.58,
+      "on_launchpad": false,
+      "sells": 40.0,
+      "volume1": 2307.19
+    },
+    "symbol": "AEVO",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:BifQAmaWqigJEXmrGdz43a59QXZNVCvXsmPQxJiXpump": {
     "alerted_at": "2027-01-01T22:08:19+00:00",
     "danger_at": "2027-01-02T00:07:20+00:00",
