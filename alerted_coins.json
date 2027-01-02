@@ -3688,6 +3688,22 @@
     "tier_name": "DON'T BUY",
     "warned_at": "2027-01-01T18:03:57+00:00"
   },
+  "solana:8aVqsvd5aV7WAtpZLZ5mcLJpa97PfvWFHmA1JWSpEXMZ": {
+    "alerted_at": "2027-01-02T13:08:22+00:00",
+    "liquidity": 10391.3,
+    "price": 3.17e-05,
+    "stats": {
+      "age_hours": 0.4410378931628333,
+      "buys": 207.0,
+      "h1": 41.57,
+      "on_launchpad": false,
+      "sells": 134.0,
+      "volume1": 9843.04
+    },
+    "symbol": "AGENTEXE",
+    "tier": 6,
+    "tier_name": "GRADUATED (HIGH RISK)"
+  },
   "solana:8ahbJxwYwLfRkjpUWpxnn1T4stNXfQDjazU1Nykipump": {
     "alerted_at": "2027-01-02T02:01:20+00:00",
     "danger_at": "2027-01-02T02:23:39+00:00",
