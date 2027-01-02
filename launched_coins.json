@@ -1639,6 +1639,22 @@
     "tier": 7,
     "tier_name": "JUST LAUNCHED (EXTREME RISK)"
   },
+  "solana:Bf2B25p7SmGSFHxzuM5h1TEbopkuQQCHDL1UzR7epump": {
+    "alerted_at": "2027-01-02T12:07:19+00:00",
+    "liquidity": null,
+    "price": 5.174e-06,
+    "stats": {
+      "age_hours": 0.3740322896507051,
+      "buys": 579.0,
+      "h1": 166.0,
+      "on_launchpad": true,
+      "sells": 473.0,
+      "volume1": 28127.92
+    },
+    "symbol": "Paperclip",
+    "tier": 7,
+    "tier_name": "JUST LAUNCHED (EXTREME RISK)"
+  },
   "solana:Bo34KYjx5D5Xnq3EBaS3YSX7t2RzHGfLUzi6o6kwpump": {
     "alerted_at": "2027-01-01T14:21:19+00:00",
     "liquidity": null,
